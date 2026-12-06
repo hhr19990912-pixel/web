@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在本机把课程、直播等长录像，按标准剪成 60 到 90 秒竖屏短视频，定时发布到平台，再用播放数据回头改选题和剪辑标准。挑选、看片、授权发布和改标准仍由人来拍板。">
+  <meta name="theme-color" content="#0b0d13">
+  <title>视频剪辑 SOP 工作台 · 长录像到竖屏短视频 · 何浩然——AI产品经理进化中</title>
+  <link rel="stylesheet" href="../case.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="网站导航">
+    <a href="/">何浩然</a>
+    <a href="/#projects">返回个人项目</a>
+  </nav>
+  <main>
+    <header class="case-head">
+      <p class="case-meta">个人项目 · 已落地</p>
+      <h1>视频剪辑 SOP 工作台 · 长录像到竖屏短视频</h1>
+      <p class="case-deck">在本机把课程、直播等长录像，按标准剪成 60 到 90 秒竖屏短视频，定时发布到平台，再用播放数据回头改选题和剪辑标准。挑选、看片、授权发布和改标准仍由人来拍板。</p>
+    </header>
+    <dl class="highlights" aria-label="项目速览">
+      <div><dt>使用场景</dt><dd>长录像出竖屏短视频</dd></div>
+      <div><dt>工作方式</dt><dd>本地流程 · 人工关卡 · 定时发布</dd></div>
+      <div><dt>实现阶段</dt><dd>已落地</dd></div>
+    </dl>
+    <article>
+      <section>
+        <h2>从哪个问题切入</h2>
+        <p>课程、直播、访谈这类长录像，要变成能发的竖屏短视频，中间要经过选片、剪辑、文案、封面、发布和数据复盘。如果每一步都靠人手点，很难稳定按同一套标准做完，也很难用发布后的数据把标准改回去。这套工作台把流程、质量和具体工具分开：整理、复盘、剪辑、文案和封面等步骤交给 AI 执行，人只在挑选、看片、授权发布和同意改标准这几处拍板。</p>
+      </section>
+      <section>
+        <h2>关键设计</h2>
+        <p>工作流跑在本机。状态记在本地数据库，工作台只在本机浏览器打开，不是托管服务。页面上可以看每条视频进行到哪一步，并完成挑选、看片、选封面和授权发布。发布只走定时，不点立即发布；原始录像不会被删除。转写可以在本机完成，不必把录像传出去。监测默认只提醒，不自动拉起 AI。这套流程、标准和工具说明来自呆胶布公开分享的视频剪辑 SOP 模板，介绍在 <a href="https://daijiaobu.com/">daijiaobu.com</a>，源码在 <a href="https://github.com/CrazyGoudanli/video-clip-sop">GitHub</a>；这里写的是在本机部署后可日常使用的工作台。</p>
+      </section>
+      <section>
+        <h2>从长录像到定时发布</h2>
+        <ol>
+          <li>把长录像放进「待加工」，由流程完成整理、转写和复盘，并给出一批切片候选。</li>
+          <li>人工挑出要剪的片段；剪成 60 到 90 秒竖屏成片后，再看片、确认文案和封面，并授权发布。</li>
+          <li>到点定时发布，回填播放数据，提出改标准的建议；只有人同意后，才会改选题、文案或剪辑标准。</li>
+        </ol>
+      </section>
+      <section>
+        <h2>已做的验证与边界</h2>
+        <p>这是本机可运行的工作台：在搭载 Apple 芯片的 Mac 上启动本地服务，用浏览器打开看板。当前部署用于口播类内容，自动执行默认关闭，挑选、看片、选封面和确认发布仍由人在页面上完成。它不是公开演示，也不会把账号或成片放到网上。实际剪辑需要登录相应的剪辑工具，发布需要在指定浏览器里登录平台。环境检查会说明缺什么；自检用临时副本模拟流程，不改真实业务库。密钥、登录状态和平台密码不写进项目文件。</p>
+      </section>
+    </article>
+  </main>
+  <footer><a href="/#projects">浏览其他项目</a></footer>
+</body>
+</html>
