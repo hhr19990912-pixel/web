@@ -66,31 +66,85 @@ dialog img{display:block;width:100%;margin-top:22px;border-radius:12px}
 @media(max-width:430px){.intro-profile{gap:14px}.intro-profile img{width:86px}}
 .mobile-home{display:none}
 @media(max-width:649px){
-  :root{--gutter:clamp(18px,6vw,32px);background:#090b11}
-  html:has(dialog[open]){overflow:hidden}
-  body{overflow:visible;overscroll-behavior:auto}
+  :root{--gutter:clamp(14px,5vw,25px)}
   .stage,.dock{display:none}
-  .masthead{position:relative;inset:auto;margin-inline:var(--gutter);padding:calc(17px + env(safe-area-inset-top)) 0 14px;border-color:#2a3242}
+  .masthead{top:max(17px,env(safe-area-inset-top));padding-bottom:13px}
   .wordmark{font-size:20px}
-  .domain{font-size:12px;color:#aeb9cb}
-  .mobile-home{display:block;width:min(100% - 2 * var(--gutter),520px);margin:0 auto;padding:26px 0 max(34px,env(safe-area-inset-bottom))}
-  .mobile-intro{display:grid;grid-template-columns:1fr minmax(96px,38%);align-items:center;gap:12px;position:relative;isolation:isolate;padding:13px 0 22px}
-  .mobile-intro::before{content:"";position:absolute;z-index:-1;inset:-22px -14px auto 25%;height:220px;background:radial-gradient(ellipse at 70% 48%,#2037589c,#090b1100 70%);pointer-events:none}
-  .mobile-intro h1{font-size:clamp(32px,11vw,57px);font-weight:660;letter-spacing:-.06em;line-height:1.12}
-  .mobile-intro h1 span{display:block}
-  .mobile-intro h1 span:first-child{font-size:.68em;letter-spacing:0;margin-bottom:7px;color:#b6cae3}
-  .mobile-portrait{width:100%;height:auto;aspect-ratio:.88;display:block;object-fit:cover;object-position:50% 43%;border:1px solid #485770;border-radius:50% 50% 13px 13px;box-shadow:0 12px 36px #07112180}
-  .mobile-intro p{grid-column:1/-1;max-width:29em;font-size:15px;line-height:1.75;color:#c2ccdc}
-  .mobile-intro-link{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:13px;min-height:44px;padding:0 15px;border:1px solid #40506a;border-radius:24px;color:#ecf5ff;font-size:13px}
-  .mobile-links{display:grid;gap:10px;margin-top:11px}
-  .mobile-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:75px;padding:13px 16px;border:1px solid #303a4e;border-radius:13px;background:#121722}
-  .mobile-link h2{font-size:19px;line-height:1.3;font-weight:630;letter-spacing:-.02em}
-  .mobile-link p{font-size:13px;line-height:1.45;margin-top:4px;color:#aab7cb}
-  .mobile-link--projects{background:#c5d9f0;border-color:#c5d9f0;color:#142237}
-  .mobile-link--projects p{color:#364961}
-  .mobile-link--about{background:transparent;border-color:#242d3d}
-  .mobile-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #8195ac62;font-size:16px;line-height:1}
-  .mobile-home a:active{filter:brightness(.88)}
+  .domain{font-size:12px}
+  .mobile-home{
+    --card-w:min(82vw,475px);
+    --card-h:min(53vw,30svh,285px);
+    --stage-top:29svh;
+    display:block;position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#000;
+  }
+  .mobile-light,.mobile-floor,.mobile-reflections{position:absolute;pointer-events:none}
+  .mobile-light{
+    inset:0 0 auto;height:43%;overflow:hidden;
+    mask-image:linear-gradient(transparent 8%,#000 25%,#000 87%,transparent);
+    background:radial-gradient(ellipse at 89% 39%,#456eac83 0,#1b345d64 26%,#03070f20 63%,transparent 76%);
+  }
+  .mobile-light::before,.mobile-light::after{
+    content:"";position:absolute;width:116%;height:45%;left:-9%;top:15%;
+    border-radius:50%;border-bottom:1px solid #85baff88;
+    transform:rotate(-18deg);mask-image:linear-gradient(90deg,transparent 15%,#000 75%,transparent);
+    box-shadow:0 11px 22px -17px #7bb7ff;
+    animation:mobile-breathe 7s ease-in-out infinite alternate;
+  }
+  .mobile-light::after{top:21%;transform:rotate(-25deg);opacity:.38;animation-delay:-3.5s}
+  .mobile-floor{
+    inset:calc(var(--stage-top) + var(--card-h) - 12px) 0 12%;overflow:hidden;
+    background:radial-gradient(ellipse at 54% 4%,#21406a72,transparent 70%);
+    mask-image:linear-gradient(#000 0%,#000 62%,transparent 100%);
+  }
+  .mobile-floor::before{
+    content:"";position:absolute;left:-85%;right:-85%;top:-26%;height:125%;transform-origin:50% 0;
+    transform:perspective(160px) rotateX(44deg);opacity:.7;
+    background:repeating-linear-gradient(90deg,#51749a52 0px,#51749a52 1px,transparent 1px,transparent 33px),
+      repeating-linear-gradient(0deg,#52749665 0px,#52749665 1px,transparent 1px,transparent 14px);
+  }
+  .mobile-reflections{
+    inset:calc(var(--stage-top) + var(--card-h) - 6px) 0 auto;height:24%;
+    background:radial-gradient(ellipse 22px 3px at 24% 7%,#b4e0ffb2,transparent),
+      radial-gradient(ellipse 33px 22px at 24% 10%,#558edc74,transparent),
+      radial-gradient(ellipse 24px 3px at 72% 8%,#b4e0ffb2,transparent),
+      radial-gradient(ellipse 40px 24px at 72% 11%,#558edc74,transparent),
+      radial-gradient(ellipse 44px 2px at 42% 23%,#97c5fca6,transparent);
+    animation:mobile-breathe 6s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes mobile-breathe{from{opacity:.58}to{opacity:1}}
+  .mobile-track{
+    position:absolute;inset:var(--stage-top) 0 auto;display:flex;gap:10px;
+    padding:4px var(--gutter) 12px;overflow-x:auto;overscroll-behavior-inline:contain;
+    scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline-start:var(--gutter);
+  }
+  .mobile-track::after{content:"";flex:none;width:max(0px,calc(100vw - var(--card-w) - 2 * var(--gutter) - 10px))}
+  .mobile-track::-webkit-scrollbar{display:none}
+  .mobile-slide{width:var(--card-w);height:var(--card-h);flex:none;scroll-snap-align:start;perspective:460px}
+  .mobile-card{
+    position:relative;display:block;width:100%;height:100%;overflow:hidden;isolation:isolate;
+    border:1px solid #7e99c04f;border-radius:clamp(12px,4vw,21px);background:#071223;
+    transform:rotateY(var(--tilt,0deg)) scale(var(--scale,1));transform-origin:20% 50%;
+    box-shadow:0 10px 25px #0008;
+  }
+  .mobile-card > :is(canvas,img,video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+  .mobile-card img{z-index:-1}
+  .mobile-card video{visibility:hidden}
+  .mobile-card video.playing{visibility:visible}
+  .mobile-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#02050ce6,transparent 39%);pointer-events:none}
+  .mobile-card h2{position:absolute;left:14px;bottom:13px;z-index:1;font-size:clamp(20px,6vw,29px);line-height:1.2;font-weight:650}
+  .mobile-card .mobile-plus{position:absolute;right:12px;bottom:10px;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#070a10d9;font-size:22px}
+  .mobile-card:focus-visible{outline-offset:-4px}
+  .mobile-controls{
+    position:absolute;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 68px);left:0;right:0;
+    display:flex;justify-content:center;gap:10px;
+  }
+  .mobile-controls button{width:44px;height:44px;border:1px solid #525e70;border-radius:50%;background:#11151cd9;font-size:21px}
+  .mobile-controls button:disabled{opacity:.34;cursor:default}
+  .mobile-nav{
+    position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:var(--gutter);right:var(--gutter);
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:8px;border-top:1px solid #4a505c;
+  }
+  .mobile-nav a{display:grid;place-items:center;min-height:44px;font-size:clamp(12px,3.5vw,15px);white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -107,22 +161,16 @@ dialog img{display:block;width:100%;margin-top:22px;border-radius:12px}
   <section class="fallback" aria-label="个人网站栏目"></section>
 </main>
 <main class="mobile-home" aria-label="何浩然的个人网站">
-  <section class="mobile-intro" aria-labelledby="mobile-title">
-    <h1 id="mobile-title"><span>你好，我是</span><span>何浩然</span></h1>
-    <img class="mobile-portrait" src="./assets/hehaoran-portrait.png" width="1536" height="1536" alt="何浩然的头像">
-    <p>这里放着我写过的文章、做过的东西，还有一些没想完的问题。</p>
-    <a class="mobile-intro-link" href="#about">个人介绍 <span aria-hidden="true">↗</span></a>
-  </section>
-  <nav class="mobile-links" aria-label="个人网站栏目">
-    <a class="mobile-link mobile-link--projects" href="#projects">
-      <div><h2>个人项目</h2><p>工程 AI、证目和食相</p></div><span class="mobile-arrow" aria-hidden="true">↗</span>
-    </a>
-    <a class="mobile-link" href="#articles">
-      <div><h2>个人文章</h2><p>关于 AI、产品和动手实践</p></div><span class="mobile-arrow" aria-hidden="true">↗</span>
-    </a>
-    <a class="mobile-link mobile-link--about" href="#me">
-      <div><h2>关于我</h2><p>我为什么做这个网站</p></div><span class="mobile-arrow" aria-hidden="true">↗</span>
-    </a>
+  <div class="mobile-light" aria-hidden="true"></div>
+  <div class="mobile-floor" aria-hidden="true"></div>
+  <div class="mobile-reflections" aria-hidden="true"></div>
+  <section class="mobile-track" aria-label="横向浏览四个栏目"></section>
+  <div class="mobile-controls" aria-label="切换栏目">
+    <button id="mobile-prev" type="button" aria-label="上一个栏目">←</button>
+    <button id="mobile-next" type="button" aria-label="下一个栏目">→</button>
+  </div>
+  <nav class="mobile-nav" aria-label="个人网站栏目">
+    <a href="#about">个人介绍</a><a href="#projects">个人项目</a><a href="#articles">个人文章</a><a href="#me">关于我</a>
   </nav>
 </main>
 <footer class="dock">
@@ -1024,6 +1072,144 @@ function startRibbon(T) {
   handleVisibility();
   return controls;
 }
+
+function prepareMobile() {
+  const track = document.querySelector('.mobile-track');
+  const previous = document.querySelector('#mobile-prev');
+  const next = document.querySelector('#mobile-next');
+  let active = 0;
+  let frame = 0;
+  let lastPaint = 0;
+
+  const cards = media.map(item => {
+    const slide = document.createElement('article');
+    slide.className = 'mobile-slide';
+    const link = document.createElement('a');
+    link.className = 'mobile-card';
+    link.href = '#' + item.id;
+    const scene = motionScenes[item.id];
+    let context;
+    if (scene) {
+      const canvas = makeSurface();
+      canvas.setAttribute('aria-hidden','true');
+      context = canvas.getContext('2d');
+      const still = () => context.drawImage(scene.surface,0,0);
+      still();
+      scene.ready.then(still);
+      link.append(canvas);
+    } else {
+      const img = new Image();
+      img.alt = '';
+      img.src = item.poster;
+      link.append(img);
+    }
+    const heading = document.createElement('h2');
+    heading.textContent = item.title;
+    const plus = document.createElement('span');
+    plus.className = 'mobile-plus';
+    plus.setAttribute('aria-hidden','true');
+    plus.textContent = '+';
+    link.append(heading,plus);
+    slide.append(link);
+    track.append(slide);
+    return {item,slide,link,scene,context};
+  });
+
+  function offset(card) {
+    return card.slide.offsetLeft-cards[0].slide.offsetLeft;
+  }
+
+  function position() {
+    const x = track.scrollLeft;
+    let shortest = Infinity;
+    for (const [index,card] of cards.entries()) {
+      const distance = offset(card)-x;
+      if (Math.abs(distance) < shortest) {
+        shortest = Math.abs(distance);
+        active = index;
+      }
+      const bend = motion.matches ? 0 : Math.max(-1,Math.min(1,distance/card.slide.clientWidth));
+      card.link.style.setProperty('--tilt',`${bend * -17}deg`);
+      card.link.style.setProperty('--scale',1-.055*Math.abs(bend));
+    }
+    previous.disabled = active === 0;
+    next.disabled = active === cards.length-1;
+  }
+
+  function move(direction) {
+    const index = Math.max(0,Math.min(cards.length-1,active+direction));
+    track.scrollTo({left:offset(cards[index]),behavior:motion.matches?'instant':'smooth'});
+  }
+
+  function play(card) {
+    if (!card.video) {
+      const video = document.createElement('video');
+      video.loop = video.muted = video.playsInline = true;
+      video.preload = 'none';
+      video.setAttribute('aria-hidden','true');
+      video.src = card.item.video;
+      video.addEventListener('playing',()=>video.classList.add('playing'));
+      video.addEventListener('error',()=>video.classList.remove('playing'));
+      card.link.prepend(video);
+      card.video = video;
+    }
+    if (card.video.paused && !card.video.error) card.video.play().catch(() => {});
+  }
+
+  function syncPlayback() {
+    const playing = compact.matches && !motion.matches && !document.hidden && !dialog.open;
+    for (const [index,card] of cards.entries()) {
+      if (playing && index === active && card.item.video) play(card);
+      else if (card.video && !card.video.paused) card.video.pause();
+      if (motion.matches) card.video?.classList.remove('playing');
+    }
+    cancelAnimationFrame(frame);
+    if (playing) frame = requestAnimationFrame(paint);
+  }
+
+  function paint(time) {
+    frame = requestAnimationFrame(paint);
+    if (time-lastPaint < 42) return;
+    lastPaint = time;
+    const card = cards[active];
+    if (card.scene) {
+      card.scene.draw(time/1000);
+      card.context.drawImage(card.scene.surface,0,0);
+    }
+  }
+
+  function refresh() {
+    if (compact.matches) position();
+    syncPlayback();
+  }
+
+  track.addEventListener('scroll',() => {
+    const before = active;
+    position();
+    if (active !== before) syncPlayback();
+  },{passive:true});
+  previous.addEventListener('click',()=>move(-1));
+  next.addEventListener('click',()=>move(1));
+  document.querySelector('.wordmark').addEventListener('click',() => {
+    if (compact.matches) track.scrollTo({left:0,behavior:'instant'});
+  });
+  window.addEventListener('resize',refresh);
+  window.addEventListener('hashchange',syncPlayback);
+  dialog.addEventListener('close',syncPlayback);
+  document.addEventListener('visibilitychange',syncPlayback);
+  motion.addEventListener('change',refresh);
+  compact.addEventListener('change',refresh);
+  refresh();
+}
+
+let mobilePrepared = false;
+function bootMobile() {
+  if (!compact.matches || mobilePrepared) return;
+  mobilePrepared = true;
+  prepareMobile();
+}
+compact.addEventListener('change',bootMobile);
+bootMobile();
 
 let desktopLoading = false;
 function bootDesktop() {
