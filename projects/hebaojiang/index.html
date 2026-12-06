@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="读微信、支付宝和银行支付通知，把一笔支出自动记进账本，也支持账单导入、手记和语音录入。">
+  <meta name="theme-color" content="#0b0d13">
+  <title>荷包酱 · Android 支付通知记账 · 何浩然</title>
+  <link rel="stylesheet" href="../case.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="网站导航">
+    <a href="/">何浩然</a>
+    <a href="/#projects">返回个人项目</a>
+  </nav>
+  <main>
+    <header class="case-head">
+      <p class="case-meta">个人项目 · Android 测试版</p>
+      <h1>荷包酱 · Android 支付通知记账</h1>
+      <p class="case-deck">读微信、支付宝和银行支付通知，把一笔支出自动记进账本，也支持账单导入、手记和语音录入。</p>
+    </header>
+    <dl class="highlights" aria-label="项目速览">
+      <div><dt>使用场景</dt><dd>日常收支记账</dd></div>
+      <div><dt>记账方式</dt><dd>通知 · 导入 · 手记 · 语音</dd></div>
+      <div><dt>实现阶段</dt><dd>个人可用测试版</dd></div>
+    </dl>
+    <article>
+      <section>
+        <h2>从哪个问题切入</h2>
+        <p>记账最容易断在付款之后：钱已经扣了，还要再打开 App 填一遍。荷包酱把切入点放在支付通知上——微信、支付宝里带金额的「已支付」「已扣费」等提醒，以及部分银行通知，可以在本机读到后直接入账。旧账则靠微信、支付宝账单导入补齐，而不是要求用户从零手记。</p>
+      </section>
+      <section>
+        <h2>关键设计</h2>
+        <p>账本默认存在手机本地，不依赖第三方云账本。自动记账需要 Android 通知使用权；同一条通知会去重，避免重复记。没有金额的银行提醒（例如部分光大银行通知）不会当成一笔有效支出。除通知外，还保留账单导入、手动录入，以及走讯飞在线识别的语音录入——语音这一步需要联网，账本本身不因此上云。较新的版本支持可选地备份、恢复到自己的服务器，自动备份默认关闭。</p>
+      </section>
+      <section>
+        <h2>从一笔支付到月报复盘</h2>
+        <ol>
+          <li>付款后系统读到带金额的支付通知，写入账单；也可事后导入微信、支付宝账单，或用手记、语音补录。</li>
+          <li>在账单列表里查看、修改或删除单笔记录；首次打开出现的「示例数据」可在设置里清掉。</li>
+          <li>打开月报看本月支出结构、与上月对比、每日花费和主要去向，在设置里管理通知权限与备份开关。</li>
+        </ol>
+      </section>
+      <section>
+        <h2>已做的验证与边界</h2>
+        <p>目前以个人自用和内测为主，尚未上架应用商店。对外可试用的安装包放在 <a href="https://hebaojiang-download.pages.dev/">hebaojiang-download.pages.dev</a>（当前为 1.3.0）。自动记账依赖通知文案是否稳定、是否带金额；换机或重装仍建议用导入迁旧账。语音依赖讯飞在线服务，网络不可用时这一路不可用。备份是可选能力，默认不上云；真实机型上的通知兼容和长期使用稳定性还要继续验证。</p>
+      </section>
+    </article>
+  </main>
+  <footer><a href="/#projects">浏览其他项目</a></footer>
+</body>
+</html>
