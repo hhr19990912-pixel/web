@@ -26,7 +26,6 @@ button,a{color:inherit} a{text-decoration:none} button{font:inherit;cursor:point
 .sections a{color:#d1d0cb}
 .sections a:hover,.arrows button:hover{background:#30302e;color:#fff}
 .arrows button{min-width:44px;padding:0;font-size:18px;border:1px solid #393936;background:#101010}
-.veil{display:none}
 .loader{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:none;gap:6px;z-index:4;pointer-events:none;transition:opacity .4s}
 .webgl .loader{display:flex}
 .loader i{height:2px;width:44px;background:#fff;animation:dash 1s ease-in-out infinite}
@@ -65,18 +64,34 @@ dialog img{display:block;width:100%;margin-top:22px;border-radius:12px}
 .intro-profile img{flex:none;width:112px;height:auto;aspect-ratio:1;margin:0;object-fit:cover}
 .intro-profile p{margin:0}
 @media(max-width:430px){.intro-profile{gap:14px}.intro-profile img{width:86px}}
+.mobile-home{display:none}
 @media(max-width:649px){
-  :root{--gutter:20px}
-  .masthead{top:max(14px,env(safe-area-inset-top));padding-bottom:9px}
-  .dock{left:12px;right:12px;bottom:max(11px,env(safe-area-inset-bottom));padding-top:8px;gap:4px}
-  .sections{flex:1;justify-content:space-between;gap:0}
-  .sections a{padding-inline:7px;font-size:12px;white-space:nowrap}
-  .arrows{gap:3px}.arrows button{min-width:38px;width:38px}.wordmark{font-size:23px}
-  .veil{position:fixed;inset:0;display:block;z-index:3;pointer-events:none;background:linear-gradient(to bottom,#000 0%,#000 7%,#000b 12%,#0004 17%,#0000 22%),linear-gradient(to top,#000 0%,#000c 5%,#0007 10%,#0002 15%,#0000 26%)}
-  .fallback,.webgl .fallback:focus-within{inset:0;flex-direction:column;align-items:stretch;gap:20px;padding:110px 20px;touch-action:pan-y}
-  .fallback article{width:100%}
+  :root{--gutter:clamp(18px,6vw,32px);background:#090b11}
+  html:has(dialog[open]){overflow:hidden}
+  body{overflow:visible;overscroll-behavior:auto}
+  .stage,.dock{display:none}
+  .masthead{position:relative;inset:auto;margin-inline:var(--gutter);padding:calc(17px + env(safe-area-inset-top)) 0 14px;border-color:#2a3242}
+  .wordmark{font-size:20px}
+  .domain{font-size:12px;color:#aeb9cb}
+  .mobile-home{display:block;width:min(100% - 2 * var(--gutter),520px);margin:0 auto;padding:26px 0 max(34px,env(safe-area-inset-bottom))}
+  .mobile-intro{display:grid;grid-template-columns:1fr minmax(96px,38%);align-items:center;gap:12px;position:relative;isolation:isolate;padding:13px 0 22px}
+  .mobile-intro::before{content:"";position:absolute;z-index:-1;inset:-22px -14px auto 25%;height:220px;background:radial-gradient(ellipse at 70% 48%,#2037589c,#090b1100 70%);pointer-events:none}
+  .mobile-intro h1{font-size:clamp(32px,11vw,57px);font-weight:660;letter-spacing:-.06em;line-height:1.12}
+  .mobile-intro h1 span{display:block}
+  .mobile-intro h1 span:first-child{font-size:.68em;letter-spacing:0;margin-bottom:7px;color:#b6cae3}
+  .mobile-portrait{width:100%;height:auto;aspect-ratio:.88;display:block;object-fit:cover;object-position:50% 43%;border:1px solid #485770;border-radius:50% 50% 13px 13px;box-shadow:0 12px 36px #07112180}
+  .mobile-intro p{grid-column:1/-1;max-width:29em;font-size:15px;line-height:1.75;color:#c2ccdc}
+  .mobile-intro-link{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:13px;min-height:44px;padding:0 15px;border:1px solid #40506a;border-radius:24px;color:#ecf5ff;font-size:13px}
+  .mobile-links{display:grid;gap:10px;margin-top:11px}
+  .mobile-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:75px;padding:13px 16px;border:1px solid #303a4e;border-radius:13px;background:#121722}
+  .mobile-link h2{font-size:19px;line-height:1.3;font-weight:630;letter-spacing:-.02em}
+  .mobile-link p{font-size:13px;line-height:1.45;margin-top:4px;color:#aab7cb}
+  .mobile-link--projects{background:#c5d9f0;border-color:#c5d9f0;color:#142237}
+  .mobile-link--projects p{color:#364961}
+  .mobile-link--about{background:transparent;border-color:#242d3d}
+  .mobile-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #8195ac62;font-size:16px;line-height:1}
+  .mobile-home a:active{filter:brightness(.88)}
 }
-@media(max-width:370px){.sections a{padding-inline:4px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -88,9 +103,27 @@ dialog img{display:block;width:100%;margin-top:22px;border-radius:12px}
 </header>
 <main class="stage" aria-label="个人网站栏目">
   <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="veil" aria-hidden="true"></div>
   <div class="loader" aria-hidden="true"><i></i><i></i><i></i></div>
   <section class="fallback" aria-label="个人网站栏目"></section>
+</main>
+<main class="mobile-home" aria-label="何浩然的个人网站">
+  <section class="mobile-intro" aria-labelledby="mobile-title">
+    <h1 id="mobile-title"><span>你好，我是</span><span>何浩然</span></h1>
+    <img class="mobile-portrait" src="./assets/hehaoran-portrait.png" width="1536" height="1536" alt="何浩然的头像">
+    <p>这里放着我写过的文章、做过的东西，还有一些没想完的问题。</p>
+    <a class="mobile-intro-link" href="#about">个人介绍 <span aria-hidden="true">↗</span></a>
+  </section>
+  <nav class="mobile-links" aria-label="个人网站栏目">
+    <a class="mobile-link mobile-link--projects" href="#projects">
+      <div><h2>个人项目</h2><p>工程 AI、证目和食相</p></div><span class="mobile-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="mobile-link" href="#articles">
+      <div><h2>个人文章</h2><p>关于 AI、产品和动手实践</p></div><span class="mobile-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="mobile-link mobile-link--about" href="#me">
+      <div><h2>关于我</h2><p>我为什么做这个网站</p></div><span class="mobile-arrow" aria-hidden="true">↗</span>
+    </a>
+  </nav>
 </main>
 <footer class="dock">
   <nav class="sections" aria-label="个人网站栏目">
@@ -295,6 +328,7 @@ drawPortrait(0);
 drawOrbit(0);
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const compact = matchMedia('(max-width: 649px)');
 const stage = document.querySelector('.stage');
 const fallback = document.querySelector('.fallback');
 const dialog = document.querySelector('#panel');
@@ -303,29 +337,32 @@ const panel = document.querySelector('#panel-body');
 let ribbon;
 let opener;
 
-for (const item of media) {
-  const article = document.createElement('article');
-  const link = document.createElement('a');
-  const heading = document.createElement('h2');
-  if (item.poster) {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.alt = '';
-    img.src = item.poster;
-    item.image = img;
-    item.posterReady = img.decode().then(() => true, () => false);
-    link.append(img);
-  } else {
-    const artwork = motionScenes[item.id];
-    item.image = artwork.surface;
-    item.posterReady = artwork.ready;
-    link.append(item.image);
+function prepareDesktopCards() {
+  if (fallback.childElementCount) return;
+  for (const item of media) {
+    const article = document.createElement('article');
+    const link = document.createElement('a');
+    const heading = document.createElement('h2');
+    if (item.poster) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.alt = '';
+      img.src = item.poster;
+      item.image = img;
+      item.posterReady = img.decode().then(() => true, () => false);
+      link.append(img);
+    } else {
+      const artwork = motionScenes[item.id];
+      item.image = artwork.surface;
+      item.posterReady = artwork.ready;
+      link.append(item.image);
+    }
+    heading.textContent = item.title;
+    link.href = '#' + item.id;
+    link.append(heading);
+    article.append(link);
+    fallback.append(article);
   }
-  heading.textContent = item.title;
-  link.href = '#' + item.id;
-  link.append(heading);
-  article.append(link);
-  fallback.append(article);
 }
 
 function showPanel() {
@@ -725,7 +762,7 @@ function startRibbon(T) {
   }
 
   function handleVisibility() {
-    if (document.hidden) {
+    if (document.hidden || compact.matches) {
       cards.forEach(stopVideo);
       cancelAnimationFrame(frameId);
     } else if (!lost) {
@@ -843,7 +880,7 @@ function startRibbon(T) {
   }
 
   window.addEventListener('wheel', event => {
-    if (lost || dialog.open || event.ctrlKey) return;
+    if (lost || compact.matches || dialog.open || event.ctrlKey) return;
     const now = performance.now();
     const delta = (Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX)
       * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? vh : 1);
@@ -890,7 +927,7 @@ function startRibbon(T) {
     if (hit) openCard(hit);
   });
   window.addEventListener('keydown', event => {
-    if (lost || dialog.open || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.('input,textarea,[contenteditable]')) return;
+    if (lost || compact.matches || dialog.open || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.('input,textarea,[contenteditable]')) return;
     if (event.key === ' ' && event.target.closest?.('button,a')) return;
     const delta = {
       ArrowDown:100, ArrowRight:100, ArrowUp:-100, ArrowLeft:-100,
@@ -902,7 +939,15 @@ function startRibbon(T) {
   });
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (!lost) layout(); },100);
+    if (compact.matches) {
+      handleVisibility();
+      return;
+    }
+    resizeTimer = setTimeout(() => {
+      if (lost || compact.matches) return;
+      layout();
+      handleVisibility();
+    },100);
   });
   motion.addEventListener('change', () => {
     if (motion.matches) {
@@ -922,7 +967,7 @@ function startRibbon(T) {
   canvas.addEventListener('webglcontextrestored', () => {
     lost = false;
     ribbon = controls;
-    layout();
+    if (!compact.matches) layout();
     document.body.classList.add('webgl');
     handleVisibility();
   });
@@ -979,14 +1024,24 @@ function startRibbon(T) {
   return controls;
 }
 
-let bootExpired = false;
-const bootTimeout = setTimeout(() => {
-  bootExpired = true;
-  document.body.classList.add('ready');
-},8000);
-import('three').then(THREE => {
-  if (!bootExpired) ribbon = startRibbon(THREE);
-}).catch(() => document.body.classList.add('ready')).finally(() => clearTimeout(bootTimeout));
+let desktopLoading = false;
+function bootDesktop() {
+  if (compact.matches || ribbon || desktopLoading || document.body.classList.contains('webgl')) return;
+  prepareDesktopCards();
+  desktopLoading = true;
+  let expired = false;
+  const timeout = setTimeout(() => { expired = true; },8000);
+  import('three').then(THREE => {
+    if (!compact.matches && !expired) ribbon = startRibbon(THREE);
+  }).catch(() => {
+    // The accessible desktop cards stay available if WebGL cannot start.
+  }).finally(() => {
+    clearTimeout(timeout);
+    desktopLoading = false;
+  });
+}
+compact.addEventListener('change',bootDesktop);
+bootDesktop();
 </script>
 </body>
 </html>
