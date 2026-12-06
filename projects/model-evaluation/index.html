@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在本地浏览器里输入问题、评分标准和多份模型回答，调用 DeepSeek 逐项判定、给分和排名，并用 Excel 保存或恢复评测版本。">
+  <meta name="theme-color" content="#0b0d13">
+  <title>模型回答裁判器 · 本地模型评测工作台 · 何浩然——AI产品经理进化中</title>
+  <link rel="stylesheet" href="../case.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="网站导航">
+    <a href="/">何浩然</a>
+    <a href="/#projects">返回个人项目</a>
+  </nav>
+  <main>
+    <header class="case-head">
+      <p class="case-meta">个人项目 · 已落地</p>
+      <h1>模型回答裁判器 · 本地模型评测工作台</h1>
+      <p class="case-deck">在本地浏览器里输入问题、评分标准和多份模型回答，调用 DeepSeek 逐项判定、给分和排名，并用 Excel 保存或恢复评测版本。</p>
+    </header>
+    <dl class="highlights" aria-label="项目速览">
+      <div><dt>使用场景</dt><dd>模型回答对比评测</dd></div>
+      <div><dt>评测方式</dt><dd>本地网页 · DeepSeek 裁判 · Excel</dd></div>
+      <div><dt>实现阶段</dt><dd>已落地</dd></div>
+    </dl>
+    <article>
+      <section>
+        <h2>从哪个问题切入</h2>
+        <p>比较几个模型的回答时，真正费事的往往不是把回答贴在一起，而是按同一套标准逐项判定、留下证据，并把不同批次的评测保存下来。这个工作台不负责出题，也不替模型生成回答，只做「裁判」：由使用者提供原始问题、二元评分标准和多份回答，页面调用 DeepSeek，给出逐项判定、证据、分数和排名。</p>
+      </section>
+      <section>
+        <h2>关键设计</h2>
+        <p>页面分成四块：版本与导入导出、评测准备、评测执行、评测结果。可以同时维护多个评测版本，新建时可以选择拷贝上一版的问题、标准和回答，但不拷贝评测结果。每份回答单独请求、独立记录状态，成功结果按最终分排序，同分并列。解析采用严格失败：返回结构或分数对不上就标为解析失败，不自动补分或改字段。数据只留在当前页面内存里，关闭或刷新后，未导出的内容会消失；Excel 用来备份、恢复，也可以批量准备待评测内容。网页无需构建，用本地文件打开即可。</p>
+      </section>
+      <section>
+        <h2>从一次准备到评测结果</h2>
+        <ol>
+          <li>新建一个评测版本，填写问题、二元评分标准，并贴上各模型的回答。</li>
+          <li>评测尚未出结果的记录，查看排名、逐项理由和直接证据；需要时可以终止，或重新评测并覆盖旧结果。</li>
+          <li>把全部版本导出为 Excel 保存，或把以前的表格再导入，用校验通过的行恢复后继续评测。</li>
+        </ol>
+      </section>
+      <section>
+        <h2>已做的验证与边界</h2>
+        <p>裁判流程，以及多版本管理和 Excel 导入导出，已经在本地交付，打开页面就可以使用。自动化测试覆盖了版本管理、并发与终止、结果覆盖和表格导入导出；本地浏览器验收覆盖了多版本操作、键盘操作和窄屏布局。它不是托管服务，也没有公开演示地址。评测需要可用的 DeepSeek 接口，以及在本地配置的 API Key。密钥写在前端，只适合个人在受控环境使用，不要带着密钥公开部署。刷新页面会丢掉未导出的数据。带公式或宏的 Excel 导入会被拒绝，以免破坏已有数据。</p>
+      </section>
+    </article>
+  </main>
+  <footer><a href="/#projects">浏览其他项目</a></footer>
+</body>
+</html>
