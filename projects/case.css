@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --background: #0b0d13;
+  --surface: #111520;
+  --text: #f0f1f5;
+  --secondary: #b9c0cf;
+  --border: #32394a;
+  --accent: #aedaff;
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--background); line-height: 1.75; }
+a { color: var(--accent); text-underline-offset: .26em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-nav, main, footer { width: min(920px, calc(100% - 40px)); margin-inline: auto; }
+.site-nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 70px; border-bottom: 1px solid var(--border); font-size: .93rem; }
+.site-nav a:first-child { color: var(--text); font-weight: 650; text-decoration: none; }
+.case-head { padding-block: clamp(42px, 8vw, 96px) 34px; }
+.case-meta { color: var(--accent); font-size: .875rem; margin: 0 0 14px; }
+h1 { font-size: clamp(2rem, 5.7vw, 4.35rem); line-height: 1.16; letter-spacing: -.04em; text-wrap: balance; margin: 0; }
+.case-deck { max-width: 42em; color: var(--secondary); font-size: clamp(1rem, 2vw, 1.22rem); margin: 20px 0 0; }
+.highlights { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 0 0 44px; border-block: 1px solid var(--border); }
+.highlights div { padding: 16px 18px; }
+.highlights div + div { border-left: 1px solid var(--border); }
+.highlights dt { color: var(--secondary); font-size: .85rem; }
+.highlights dd { font-size: clamp(1rem, 2.5vw, 1.48rem); font-weight: 660; margin: 4px 0 0; overflow-wrap: anywhere; }
+article { max-width: 47rem; }
+article section { padding-block: 23px; border-top: 1px solid var(--border); }
+h2 { font-size: clamp(1.25rem, 4vw, 1.6rem); line-height: 1.4; margin: 0; }
+p { margin: 12px 0 0; }
+article p, ol { color: var(--secondary); }
+ol { margin: 12px 0 0; padding-left: 1.5em; }
+li + li { margin-top: 8px; }
+footer { border-top: 1px solid var(--border); padding-block: 22px 40px; font-size: .92rem; margin-top: 16px; }
+@media (max-width: 530px) {
+  .highlights { display: block; margin-bottom: 30px; }
+  .highlights div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; }
+  .highlights div + div { border-left: 0; border-top: 1px solid var(--border); }
+  .highlights dd { margin: 0; text-align: right; }
+}

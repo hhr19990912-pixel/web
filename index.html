@@ -48,11 +48,13 @@ dialog .close{position:sticky;top:0;z-index:1;float:right;border:1px solid #4242
 dialog .close:hover{background:#30302e}
 dialog ul{list-style:none;padding:0;margin-top:20px}
 dialog li{border-top:1px solid var(--line);padding:14px 0}
-.project-list h2{font-size:19px;font-weight:600;line-height:1.45}
-.project-list .project-period{display:block;margin-top:4px;color:var(--muted);font-size:13px}
-.project-list p{margin-top:8px}
-.project-list .project-result{color:var(--ink)}
-dialog a{text-decoration:underline;text-underline-offset:4px}
+.case-links li{padding:0}
+.case-links a{position:relative;display:block;padding:14px 25px 14px 0;text-decoration:none}
+.case-links a::after{content:"↗";position:absolute;right:0;top:15px;color:var(--muted)}
+.case-links a span{display:block;font-size:16px;font-weight:600}
+.case-links a small{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.5}
+.case-links a:hover span,.case-links a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+dialog a{text-underline-offset:4px}
 dialog .article-list li{padding:0}
 dialog .article-list a{display:block;padding:13px 0;text-decoration:none;line-height:1.55}
 dialog .article-list a span{font-weight:600}
@@ -130,30 +132,12 @@ dialog img{display:block;width:100%;margin-top:22px;border-radius:12px}
   </ul>
 </template>
 <template id="projects">
-  <ul class="project-list">
-    <li>
-      <h2>商务造价与变更索赔智能体</h2>
-      <span class="project-period">2025.07 至 2026.11</span>
-      <p>面向商务合约和造价团队，我主导设计智能体，帮助查找变更索赔证据、核对结算量差和价差，以及对标历史成本。合同条款由规则校验，清单金额由程序计算，关键结论由造价人员确认。</p>
-      <p class="project-result">在 10 个重点项目完成试点验收，结算初核与成本对标耗时下降约 60%。</p>
-    </li>
-    <li>
-      <h2>施工方案与技术标智能编审助手</h2>
-      <span class="project-period">2024.07 至 2025.06</span>
-      <p>我主导规划内网编审助手，复用工程知识库生成带出处的方案和技术标初稿，再用规则检查漏项及前后参数是否一致。工程师可在 Word 中审阅和修订，终审由总工完成。</p>
-      <p class="project-result">在 12 个在建项目及投标中心落地，专项施工方案初稿编制耗时下降 45%–50%。</p>
-    </li>
-    <li>
-      <h2>企业建筑工程知识助手</h2>
-      <span class="project-period">2023.08 至 2024.06</span>
-      <p>我主导构建内网知识库并接入企业微信，方便工程技术人员查现行规范、标准图集和企业工法。检索时校验规范版本和访问权限，回答附上原文出处。</p>
-      <p class="project-result">从 50 人试点推广到 450 多名技术人员，查规范和企业标准的平均耗时下降超过 50%。</p>
-    </li>
-    <li>
-      <h2>AI 拍照记餐</h2>
-      <span class="project-period">小组项目 · 规划中</span>
-      <p>用照片估算餐食的菜名、份量和热量，确认后记入饮食记录。</p>
-    </li>
+  <ul class="case-links">
+    <li><a href="/projects/construction-cost-agent/"><span>商务造价与变更索赔智能体</span><small>跨文档取证、逐行初核与高风险人工确认</small></a></li>
+    <li><a href="/projects/construction-drafting/"><span>施工方案与技术标智能编审助手</span><small>带原文出处的初稿与提审前检查</small></a></li>
+    <li><a href="/projects/construction-knowledge/"><span>企业建筑工程知识助手</span><small>在企微查现行规范、标准图集和企业工法</small></a></li>
+    <li><a href="/projects/zhengmu/"><span>证目</span><small>围绕案件的多轮证据管理与庭前应对 · 团队原型</small></a></li>
+    <li><a href="/projects/shixiang/"><span>食相</span><small>从拍照记餐到饮食结构复盘 · 交互原型</small></a></li>
   </ul>
 </template>
 <template id="me">
