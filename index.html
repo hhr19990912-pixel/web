@@ -44,11 +44,14 @@ dialog{position:fixed;inset:0;margin:auto;width:min(650px,calc(100% - 32px));max
 dialog::backdrop{background:#000b;backdrop-filter:blur(12px)}
 dialog h1{font-size:clamp(28px,5vw,43px);font-weight:550;letter-spacing:-.065em;line-height:1.15;padding-right:48px}
 dialog p{margin-top:18px;line-height:1.75;color:#d4d3cf;font-size:15px}
-dialog .close{position:absolute;top:16px;right:16px;border:1px solid #42423f;border-radius:50%;width:44px;height:44px;background:transparent;font-size:23px}
+dialog .close{position:sticky;top:0;z-index:1;float:right;border:1px solid #42423f;border-radius:50%;width:44px;height:44px;background:#101010;font-size:23px}
 dialog .close:hover{background:#30302e}
 dialog ul{list-style:none;padding:0;margin-top:20px}
 dialog li{border-top:1px solid var(--line);padding:14px 0}
-dialog li small{display:block;margin-top:6px;color:var(--muted);line-height:1.6}
+.project-list h2{font-size:19px;font-weight:600;line-height:1.45}
+.project-list .project-period{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.project-list p{margin-top:8px}
+.project-list .project-result{color:var(--ink)}
 dialog a{text-decoration:underline;text-underline-offset:4px}
 dialog img{display:block;width:100%;margin-top:22px;border-radius:12px}
 @media(max-width:649px){
@@ -90,14 +93,38 @@ dialog img{display:block;width:100%;margin-top:22px;border-radius:12px}
   <h1 id="panel-title"></h1><div id="panel-body"></div>
 </dialog>
 <template id="about">
-  <p>你好，我是 HR。这里是我的个人网站，用来收录我写的文章和正在做的项目。</p>
+  <p>你好，我是何浩然，一名深耕建筑工程行业的 AI 产品经理。2023 年 8 月至 2026 年 11 月，我在陕西有色建设有限公司负责内部 AI 产品，从工程知识检索做起，逐步拓展到施工方案编审、商务造价与变更索赔。</p>
+  <p>我擅长把工程师日常查资料、审方案、核清单的工作拆成可落地的产品流程，并和总工办、投标、造价及研发团队一起推进试点、评测和推广。</p>
+  <p>我关注 AI 输出能不能被人核对。查规范时保留原文出处，核清单时用程序计算，涉及审批和签字的环节由专业人员确认。</p>
 </template>
 <template id="articles">
   <p>文章还未发布。</p>
 </template>
 <template id="projects">
-  <ul>
-    <li>AI 拍照记餐 <small>小组项目，规划中。用照片估算餐食的菜名、份量和热量，确认后记入饮食记录。</small></li>
+  <ul class="project-list">
+    <li>
+      <h2>商务造价与变更索赔智能体</h2>
+      <span class="project-period">2025.07 至 2026.11</span>
+      <p>面向商务合约和造价团队，我主导设计智能体，帮助查找变更索赔证据、核对结算量差和价差，以及对标历史成本。合同条款由规则校验，清单金额由程序计算，关键结论由造价人员确认。</p>
+      <p class="project-result">在 10 个重点项目完成试点验收，结算初核与成本对标耗时下降约 60%。</p>
+    </li>
+    <li>
+      <h2>施工方案与技术标智能编审助手</h2>
+      <span class="project-period">2024.07 至 2025.06</span>
+      <p>我主导规划内网编审助手，复用工程知识库生成带出处的方案和技术标初稿，再用规则检查漏项及前后参数是否一致。工程师可在 Word 中审阅和修订，终审由总工完成。</p>
+      <p class="project-result">在 12 个在建项目及投标中心落地，专项施工方案初稿编制耗时下降 45%–50%。</p>
+    </li>
+    <li>
+      <h2>企业建筑工程知识助手</h2>
+      <span class="project-period">2023.08 至 2024.06</span>
+      <p>我主导构建内网知识库并接入企业微信，方便工程技术人员查现行规范、标准图集和企业工法。检索时校验规范版本和访问权限，回答附上原文出处。</p>
+      <p class="project-result">从 50 人试点推广到 450 多名技术人员，查规范和企业标准的平均耗时下降超过 50%。</p>
+    </li>
+    <li>
+      <h2>AI 拍照记餐</h2>
+      <span class="project-period">小组项目 · 规划中</span>
+      <p>用照片估算餐食的菜名、份量和热量，确认后记入饮食记录。</p>
+    </li>
   </ul>
 </template>
 <script type="module">
@@ -204,6 +231,7 @@ function showPanel() {
     opener = document.activeElement;
     dialog.showModal();
   }
+  dialog.scrollTop = 0;
   ribbon?.pause();
 }
 
