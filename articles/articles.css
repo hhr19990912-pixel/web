@@ -50,6 +50,16 @@ h1 {
   text-wrap: balance;
 }
 
+.reading h1 { margin-bottom: 0.28em; }
+
+.article-date {
+  margin: 0 0 2.1rem;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
 .article-list { margin: 0; padding: 0; list-style: none; }
 .article-list li { border-top: 1px solid var(--line); }
 .article-list li:last-child { border-bottom: 1px solid var(--line); }
@@ -65,6 +75,15 @@ h1 {
 
 .article-list a:hover span,
 .article-list a:focus-visible span { text-decoration: underline; }
+
+.article-list time {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
 
 .article-list small {
   display: block;
