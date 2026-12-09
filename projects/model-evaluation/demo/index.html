@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型回答裁判器 · 交互演示</title>
+<style>:root{--accent:#38538b;--tint:#e6ebf6;--surface:#eef1f8}
+*{box-sizing:border-box}body{margin:0;background:var(--surface,#f6f3ee);color:#21241f;font:16px/1.58 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1130px;padding:24px clamp(16px,4vw,58px) 64px;margin:auto}header{padding:23px 0 25px;border-bottom:1px solid #28352829;margin-bottom:22px}header a{color:var(--accent);text-underline-offset:4px;font-size:.9rem}h1{font-size:clamp(29px,5vw,57px);letter-spacing:-.055em;line-height:1.12;margin:20px 0 9px}h2{font-size:1.22rem;line-height:1.25;margin:0 0 14px}h3{font-size:1rem;margin:0 0 6px}p{margin:0 0 12px}small,.muted{color:#596259}small{line-height:1.4}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.wide{grid-column:1/-1}.panel{padding:clamp(15px,2.4vw,25px);background:#fffdf9;border:1px solid #28352829;border-radius:14px;min-width:0}.panel+.panel-gap{margin-top:16px}
+label{display:block;margin-top:12px;font-weight:650}input:not([type=range]),textarea,select{width:100%;min-height:42px;padding:8px 10px;margin-top:4px;border:1px solid #8b968b;border-radius:7px;background:white;color:inherit;font:inherit}textarea{resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;align-items:center}
+button,a.button{display:inline-block;border:1px solid var(--accent);border-radius:7px;padding:8px 12px;background:var(--accent);color:#fff;font:650 .9rem/1.45 system-ui,sans-serif;cursor:pointer;text-decoration:none}button.secondary{background:#fff;color:var(--accent)}button:disabled{cursor:default;opacity:.44}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.view-card{display:grid;gap:1px;width:100%;text-align:left;background:#fff;color:#283528;border:1px solid #abb7ac;margin-bottom:8px;font-weight:600}.view-card[aria-pressed=true]{background:var(--tint);border:2px solid var(--accent);padding:7px 11px}.view-card small{font-weight:500}
+.status{margin:13px 0 0;min-height:1.6em;color:var(--accent);font-weight:650}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.stats div{border-radius:9px;background:var(--tint);padding:10px 12px;min-width:110px}.stats dt{font-size:.79rem;color:#445348}.stats dd{margin:0;font-weight:750;font-size:1.2rem;font-variant-numeric:tabular-nums}
+ul.clean{list-style:none;margin:0;padding:0}ul.clean li{padding:10px 0;border-top:1px solid #28352829;overflow-wrap:anywhere}ul.clean li:first-child{border-top:0}.row{display:flex;justify-content:space-between;gap:14px;align-items:start}.row>*{min-width:0}.number{white-space:nowrap;font-variant-numeric:tabular-nums}.body-text{white-space:pre-wrap;overflow-wrap:anywhere}.info{font-size:.86rem}
+.preview{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(0,1fr);align-items:center;gap:15px}.frame{width:100%;display:block;max-height:350px;max-width:197px;margin:auto;border-radius:12px;box-shadow:0 9px 25px #252c2240}.seek{width:100%;accent-color:var(--accent)}.progress{margin:.5rem 0 0;font-size:.85rem;color:#46554c}
+.criteria-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}.criteria-row label{font-size:.85rem;margin-top:0}.result{margin-top:13px;border:1px solid #28352829;border-radius:8px;padding:12px}.result p{margin:0 0 5px}.rank{font-weight:750;color:var(--accent)}blockquote{margin:5px 0 0;border-left:2px solid #b1bcb2;padding-left:8px;color:#4b594f;overflow-wrap:anywhere}
+@media(max-width:710px){.grid{grid-template-columns:1fr}.preview{grid-template-columns:minmax(110px,.75fr) 1fr}}
+@media(max-width:380px){.preview,.criteria-row{grid-template-columns:1fr}.frame{width:145px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../">← 返回项目介绍</a><h1>模型回答裁判器</h1><p>对两份示例回答应用同一套评分标准，查看证据与排名。这一版通过本地关键词规则演示，DeepSeek 评审详见项目介绍。</p></header>
+<form id="evaluation" class="grid">
+  <section class="panel" aria-labelledby="setup"><h2 id="setup">1. 准备问题与评分标准</h2>
+    <label for="question">问题</label><textarea id="question" rows="3" required maxlength="500">给第一次做产品访谈的小组，写三条可以马上执行的建议。</textarea>
+    <p class="muted info">每项命中指定词即得 1 分。你可以自己修改标准和词语。</p>
+    <div class="criteria-row"><label>标准 1<input id="label-1" required maxlength="40" value="先提开放问题"></label><label>匹配词<input id="keyword-1" required maxlength="30" value="开放问题"></label></div>
+    <div class="criteria-row"><label>标准 2<input id="label-2" required maxlength="40" value="找一段真实经历"></label><label>匹配词<input id="keyword-2" required maxlength="30" value="真实经历"></label></div>
+    <div class="criteria-row"><label>标准 3<input id="label-3" required maxlength="40" value="记录观察结果"></label><label>匹配词<input id="keyword-3" required maxlength="30" value="记录"></label></div>
+  </section>
+  <section class="panel" aria-labelledby="answers"><h2 id="answers">2. 输入待评测回答</h2>
+    <label for="answer-a">回答 A</label><textarea id="answer-a" rows="4" required maxlength="1400">用开放问题开场。让被访者描述一次真实经历，并记录对方具体做了哪些操作。</textarea>
+    <label for="answer-b">回答 B</label><textarea id="answer-b" rows="4" required maxlength="1400">提前和队友对一下提纲，到了现场先做自我介绍。结束后记录访谈时间。</textarea>
+    <div class="actions"><button type="submit">运行样例评测</button><button type="button" id="save" class="secondary" disabled>导出评测 CSV</button></div>
+  </section>
+  <section class="panel wide" aria-labelledby="ranking"><h2 id="ranking">3. 分数与证据</h2>
+    <p class="status" id="state" aria-live="polite">运行后会显示得分、命中片段和排名。</p>
+    <div id="results"></div>
+  </section>
+</form>
+
+</main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const make=(tag,text,css)=>{
+  const node=document.createElement(tag);
+  if(text)node.textContent=text;
+  if(css)node.className=css;
+  return node;
+};
+let exportRows=null;
+$('evaluation').oninput=()=>{
+  if(!exportRows)return;
+  exportRows=null;
+  $('save').disabled=true;
+  $('state').textContent='输入有修改，请重新运行评测。';
+  $('results').replaceChildren();
+};
+$('evaluation').onsubmit=event=>{
+  event.preventDefault();
+  const question=$('question').value.trim();
+  const criteria=[1,2,3].map(number=>({
+    label:$('label-'+number).value.trim(),
+    keyword:$('keyword-'+number).value.trim()
+  }));
+  const answers=['a','b'].map(id=>({label:'回答 '+id.toUpperCase(),content:$('answer-'+id).value.trim()}));
+  if(!question||criteria.some(item=>!item.label||!item.keyword)||answers.some(item=>!item.content)){
+    $('state').textContent='请填完问题、标准、匹配词和两份回答。';
+    return;
+  }
+  const results=answers.map(answer=>{
+    const marks=criteria.map(rule=>{
+      const at=answer.content.indexOf(rule.keyword);
+      const evidence=at<0?'':answer.content.slice(Math.max(0,at-12),at+rule.keyword.length+12);
+      return {...rule,point:Number(at>=0),evidence};
+    });
+    return {...answer,marks,score:marks.reduce((sum,mark)=>sum+mark.point,0)};
+  }).sort((a,b)=>b.score-a.score);
+  $('results').replaceChildren();
+  $('state').textContent=results.length+' 份回答已完成规则匹配。';
+  exportRows=[['问题','回答','排名','条件','匹配词','得分','片段']];
+  results.forEach((answer,index)=>{
+    const rank=results.findIndex(result=>result.score===answer.score)+1;
+    const box=make('div','', 'result');
+    box.append(make('h3',answer.label+' · 第 '+rank+' 名 · '+answer.score+' / '+criteria.length,'rank'));
+    const markList=make('ul','','clean');
+    answer.marks.forEach(mark=>{
+      const row=make('li');
+      row.append(make('p',mark.label+' · '+(mark.point?'命中':'未命中')+' · '+mark.point+' 分'));
+      if(mark.evidence)row.append(make('blockquote',mark.evidence));
+      markList.append(row);
+      exportRows.push([question,answer.label,rank,mark.label,mark.keyword,mark.point,mark.evidence]);
+    });
+    box.append(markList);
+    $('results').append(box);
+  });
+  $('save').disabled=false;
+};
+$('save').onclick=()=>{
+  if(!exportRows)return;
+  const esc=value=>{
+    let text=String(value);
+    if(/^[=+@\-\t\r]/u.test(text))text="'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
+  };
+  const csv='\ufeff'+exportRows.map(row=>row.map(esc).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='模型回答-演示评测.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+})();
+</script>
+</body>
+</html>

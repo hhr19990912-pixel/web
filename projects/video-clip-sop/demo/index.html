@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频剪辑 SOP 工作台 · 交互演示</title>
+<style>:root{--accent:#a13922;--tint:#f8ecdf;--surface:#f9f0e7}
+*{box-sizing:border-box}body{margin:0;background:var(--surface,#f6f3ee);color:#21241f;font:16px/1.58 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1130px;padding:24px clamp(16px,4vw,58px) 64px;margin:auto}header{padding:23px 0 25px;border-bottom:1px solid #28352829;margin-bottom:22px}header a{color:var(--accent);text-underline-offset:4px;font-size:.9rem}h1{font-size:clamp(29px,5vw,57px);letter-spacing:-.055em;line-height:1.12;margin:20px 0 9px}h2{font-size:1.22rem;line-height:1.25;margin:0 0 14px}h3{font-size:1rem;margin:0 0 6px}p{margin:0 0 12px}small,.muted{color:#596259}small{line-height:1.4}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.wide{grid-column:1/-1}.panel{padding:clamp(15px,2.4vw,25px);background:#fffdf9;border:1px solid #28352829;border-radius:14px;min-width:0}.panel+.panel-gap{margin-top:16px}
+label{display:block;margin-top:12px;font-weight:650}input:not([type=range]),textarea,select{width:100%;min-height:42px;padding:8px 10px;margin-top:4px;border:1px solid #8b968b;border-radius:7px;background:white;color:inherit;font:inherit}textarea{resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;align-items:center}
+button,a.button{display:inline-block;border:1px solid var(--accent);border-radius:7px;padding:8px 12px;background:var(--accent);color:#fff;font:650 .9rem/1.45 system-ui,sans-serif;cursor:pointer;text-decoration:none}button.secondary{background:#fff;color:var(--accent)}button:disabled{cursor:default;opacity:.44}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.view-card{display:grid;gap:1px;width:100%;text-align:left;background:#fff;color:#283528;border:1px solid #abb7ac;margin-bottom:8px;font-weight:600}.view-card[aria-pressed=true]{background:var(--tint);border:2px solid var(--accent);padding:7px 11px}.view-card small{font-weight:500}
+.status{margin:13px 0 0;min-height:1.6em;color:var(--accent);font-weight:650}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.stats div{border-radius:9px;background:var(--tint);padding:10px 12px;min-width:110px}.stats dt{font-size:.79rem;color:#445348}.stats dd{margin:0;font-weight:750;font-size:1.2rem;font-variant-numeric:tabular-nums}
+ul.clean{list-style:none;margin:0;padding:0}ul.clean li{padding:10px 0;border-top:1px solid #28352829;overflow-wrap:anywhere}ul.clean li:first-child{border-top:0}.row{display:flex;justify-content:space-between;gap:14px;align-items:start}.row>*{min-width:0}.number{white-space:nowrap;font-variant-numeric:tabular-nums}.body-text{white-space:pre-wrap;overflow-wrap:anywhere}.info{font-size:.86rem}
+.preview{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(0,1fr);align-items:center;gap:15px}.frame{width:100%;display:block;max-height:350px;max-width:197px;margin:auto;border-radius:12px;box-shadow:0 9px 25px #252c2240}.seek{width:100%;accent-color:var(--accent)}.progress{margin:.5rem 0 0;font-size:.85rem;color:#46554c}
+.criteria-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}.criteria-row label{font-size:.85rem;margin-top:0}.result{margin-top:13px;border:1px solid #28352829;border-radius:8px;padding:12px}.result p{margin:0 0 5px}.rank{font-weight:750;color:var(--accent)}blockquote{margin:5px 0 0;border-left:2px solid #b1bcb2;padding-left:8px;color:#4b594f;overflow-wrap:anywhere}
+@media(max-width:710px){.grid{grid-template-columns:1fr}.preview{grid-template-columns:minmax(110px,.75fr) 1fr}}
+@media(max-width:380px){.preview,.criteria-row{grid-template-columns:1fr}.frame{width:145px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../">← 返回项目介绍</a><h1>视频剪辑 SOP 工作台</h1><p>从示例长录里挑片段，看片并挑封面，再生成模拟排期。演示在当前浏览器运行，无需上传文件或登录平台。</p></header>
+<div class="grid">
+  <section class="panel" aria-labelledby="sources"><h2 id="sources">1. 挑选切片</h2>
+    <p class="muted">样片来源：虚构课程《从问题到可试用的原型》 · 录制时长 18:20</p>
+    <div id="segments"></div><button type="button" id="review">送看片</button>
+    <p class="status" id="segment-state" aria-live="polite">任选一段切片开始。</p>
+  </section>
+  <section class="panel" aria-labelledby="checks"><h2 id="checks">2. 看片与挑封面</h2>
+    <div class="preview"><canvas class="frame" id="frame" width="270" height="480" aria-label="竖屏字幕样片"></canvas>
+    <div><p id="caption">选择片段后，可以预览 12 秒字幕样片。</p>
+    <button type="button" id="play" disabled>播放样片</button>
+    <label for="seek">预览进度</label><input class="seek" type="range" min="0" max="12" step=".1" value="0" id="seek" disabled>
+    <output class="progress" id="time">00:00 / 00:12</output></div></div>
+    <label for="cover">封面风格</label><select id="cover"><option value="warm">暖色标题</option><option value="ink">深色标题</option></select>
+    <div class="actions"><button type="button" id="approve" disabled>看片通过</button></div>
+  </section>
+  <section class="panel wide" aria-labelledby="schedule-title"><h2 id="schedule-title">3. 排期确认</h2>
+    <p class="muted">看片确认后可生成演示排期。排期记录留在当前页面，可以下载。</p>
+    <form id="schedule-form"><label for="when">模拟发布时间</label><input type="datetime-local" required id="when">
+      <div class="actions"><button type="submit" id="schedule" disabled>确认模拟排期</button><button type="button" class="secondary" id="download" disabled>下载排期单</button></div>
+    </form><p class="status" id="schedule-state" aria-live="polite">等待看片通过。</p>
+  </section>
+</div>
+
+</main>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const clips = [
+  {name:'先用一个问题验证方向', from:'02:14', to:'03:26', lines:['先写下一个问题','找一个真正遇到它的人','请对方做一遍原来的操作']},
+  {name:'用一张流程图画出关键步骤', from:'06:38', to:'08:03', lines:['画出现在的流程','找出最费时间的那一步','把第一版限制在这一步']},
+  {name:'做完以后用回访验收', from:'12:05', to:'13:24', lines:['让试用者自己走一遍','记录卡住的位置','隔一天再问是否愿意使用']}
+];
+let chosen = -1, reviewed = -1, start = 0, seconds = 0, animation = 0, queued = null;
+const ctx = $('frame').getContext('2d');
+const colors = {warm:['#edc47d','#724320','#fff4d9'],ink:['#213b3a','#bdd9cc','#edf8f2']};
+const timecode = value => '00:' + String(Math.floor(value)).padStart(2,'0');
+function renderFrame(){
+  const {width,height} = $('frame');
+  const [background,ink,light] = colors[$('cover').value];
+  const gradient = ctx.createLinearGradient(0,0,width,height);
+  gradient.addColorStop(0,background);
+  gradient.addColorStop(1,ink);
+  ctx.fillStyle=gradient; ctx.fillRect(0,0,width,height);
+  ctx.strokeStyle=light+'66'; ctx.lineWidth=2;
+  for(let i=0;i<6;i++){
+    ctx.beginPath();
+    ctx.ellipse(135,185,40+i*12,40+i*21,seconds*.11+i*.26,0,Math.PI*2);
+    ctx.stroke();
+  }
+  ctx.fillStyle=light; ctx.textAlign='center';
+  ctx.font='bold 20px system-ui'; ctx.fillText('原型课 · 示例片段',135,60);
+  ctx.font='bold 18px system-ui';
+  const clip=clips[reviewed];
+  ctx.fillText(clip?clip.lines[Math.min(2,Math.floor(seconds/4))]:'待选择片段',135,364,238);
+  ctx.fillStyle=light+'70'; ctx.fillRect(20,428,230,3);
+  ctx.fillStyle=light; ctx.fillRect(20,428,230*seconds/12,3);
+  $('time').textContent=timecode(seconds)+' / 00:12';
+  $('seek').value=seconds;
+}
+function stop(){
+  cancelAnimationFrame(animation);
+  animation=0;
+  $('play').textContent=seconds===12?'重播样片':'播放样片';
+}
+function tick(now){
+  seconds=Math.min(12,(now-start)/1000);
+  renderFrame();
+  if(seconds<12) animation=requestAnimationFrame(tick);
+  else stop();
+}
+function resetApproval(){
+  queued=null;
+  $('schedule').disabled=true;
+  $('download').disabled=true;
+  $('schedule-state').textContent='等待看片通过。';
+}
+clips.forEach((clip,index)=>{
+  const button=document.createElement('button');
+  button.className='view-card';
+  button.type='button';
+  button.setAttribute('aria-pressed','false');
+  const title=document.createElement('span');
+  title.textContent=clip.name;
+  const time=document.createElement('small');
+  time.textContent=clip.from+' – '+clip.to+' · 候选片段';
+  button.append(title,time);
+  button.addEventListener('click',()=>{
+    chosen=index;
+    $('review').disabled=false;
+    [...$('segments').children].forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
+    $('segment-state').textContent='已选片段：'+clip.name;
+  });
+  $('segments').append(button);
+});
+$('review').disabled=true;
+$('review').onclick=()=>{
+  reviewed=chosen; seconds=0; stop(); resetApproval();
+  $('play').disabled=false; $('seek').disabled=false; $('approve').disabled=false;
+  $('caption').textContent=clips[reviewed].name+' · 12 秒字幕预览';
+  $('segment-state').textContent='已进入看片，可播放或拖动进度。';
+  renderFrame();
+};
+$('play').onclick=()=>{
+  if(animation){stop();return;}
+  if(seconds===12)seconds=0;
+  start=performance.now()-seconds*1000;
+  $('play').textContent='暂停样片';
+  animation=requestAnimationFrame(tick);
+};
+$('seek').oninput=()=>{seconds=Number($('seek').value);stop();renderFrame();};
+$('cover').onchange=()=>{resetApproval();if(reviewed>=0)$('approve').disabled=false;renderFrame();};
+$('approve').onclick=()=>{
+  $('schedule').disabled=false;
+  $('approve').disabled=true;
+  $('schedule-state').textContent='看片已通过。请选择模拟发布时间。';
+};
+const tomorrow = new Date(Date.now()+864e5);
+const localTime = new Date(tomorrow.getTime()-tomorrow.getTimezoneOffset()*60000).toISOString();
+$('when').value=localTime.slice(0,16);
+$('when').oninput=()=>{
+  if(!queued)return;
+  queued=null;
+  $('download').disabled=true;
+  $('schedule-state').textContent='发布时间已修改，请重新确认模拟排期。';
+};
+$('schedule-form').onsubmit=event=>{
+  event.preventDefault();
+  if($('schedule').disabled)return;
+  const date = new Date($('when').value);
+  if(!Number.isFinite(date.getTime()) || date.getTime()<=Date.now()){
+    $('schedule-state').textContent='请选择未来的时间。';
+    return;
+  }
+  const clip=clips[reviewed];
+  queued={标题:clip.name,片段开始:clip.from,片段结束:clip.to,封面:$('cover').selectedOptions[0].text,排期:$('when').value,状态:'演示排期'};
+  $('download').disabled=false;
+  $('schedule-state').textContent='已记录模拟排期：'+queued.排期.replace('T',' ')+'。';
+};
+$('download').onclick=()=>{
+  if(!queued)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(queued,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='视频剪辑-演示排期.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+renderFrame();
+
+})();
+</script>
+</body>
+</html>

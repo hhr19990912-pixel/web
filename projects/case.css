@@ -38,3 +38,8 @@ footer { border-top: 1px solid var(--border); padding-block: 22px 40px; font-siz
   .highlights div + div { border-left: 0; border-top: 1px solid var(--border); }
   .highlights dd { margin: 0; text-align: right; }
 }
+
+.case-demo { margin-top: 22px; }
+.case-demo a { display: inline-flex; gap: 10px; align-items: center; padding: 10px 16px; border: 1px solid currentColor; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.case-demo a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.case-demo p { margin: 7px 0 0; color: var(--secondary); font-size: .92rem; }

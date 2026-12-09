@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>荷包酱 · 交互演示</title>
+<style>:root{--accent:#285d46;--tint:#e3f0e6;--surface:#eef4ed}
+*{box-sizing:border-box}body{margin:0;background:var(--surface,#f6f3ee);color:#21241f;font:16px/1.58 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1130px;padding:24px clamp(16px,4vw,58px) 64px;margin:auto}header{padding:23px 0 25px;border-bottom:1px solid #28352829;margin-bottom:22px}header a{color:var(--accent);text-underline-offset:4px;font-size:.9rem}h1{font-size:clamp(29px,5vw,57px);letter-spacing:-.055em;line-height:1.12;margin:20px 0 9px}h2{font-size:1.22rem;line-height:1.25;margin:0 0 14px}h3{font-size:1rem;margin:0 0 6px}p{margin:0 0 12px}small,.muted{color:#596259}small{line-height:1.4}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.wide{grid-column:1/-1}.panel{padding:clamp(15px,2.4vw,25px);background:#fffdf9;border:1px solid #28352829;border-radius:14px;min-width:0}.panel+.panel-gap{margin-top:16px}
+label{display:block;margin-top:12px;font-weight:650}input:not([type=range]),textarea,select{width:100%;min-height:42px;padding:8px 10px;margin-top:4px;border:1px solid #8b968b;border-radius:7px;background:white;color:inherit;font:inherit}textarea{resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;align-items:center}
+button,a.button{display:inline-block;border:1px solid var(--accent);border-radius:7px;padding:8px 12px;background:var(--accent);color:#fff;font:650 .9rem/1.45 system-ui,sans-serif;cursor:pointer;text-decoration:none}button.secondary{background:#fff;color:var(--accent)}button:disabled{cursor:default;opacity:.44}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.view-card{display:grid;gap:1px;width:100%;text-align:left;background:#fff;color:#283528;border:1px solid #abb7ac;margin-bottom:8px;font-weight:600}.view-card[aria-pressed=true]{background:var(--tint);border:2px solid var(--accent);padding:7px 11px}.view-card small{font-weight:500}
+.status{margin:13px 0 0;min-height:1.6em;color:var(--accent);font-weight:650}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.stats div{border-radius:9px;background:var(--tint);padding:10px 12px;min-width:110px}.stats dt{font-size:.79rem;color:#445348}.stats dd{margin:0;font-weight:750;font-size:1.2rem;font-variant-numeric:tabular-nums}
+ul.clean{list-style:none;margin:0;padding:0}ul.clean li{padding:10px 0;border-top:1px solid #28352829;overflow-wrap:anywhere}ul.clean li:first-child{border-top:0}.row{display:flex;justify-content:space-between;gap:14px;align-items:start}.row>*{min-width:0}.number{white-space:nowrap;font-variant-numeric:tabular-nums}.body-text{white-space:pre-wrap;overflow-wrap:anywhere}.info{font-size:.86rem}
+.preview{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(0,1fr);align-items:center;gap:15px}.frame{width:100%;display:block;max-height:350px;max-width:197px;margin:auto;border-radius:12px;box-shadow:0 9px 25px #252c2240}.seek{width:100%;accent-color:var(--accent)}.progress{margin:.5rem 0 0;font-size:.85rem;color:#46554c}
+.criteria-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}.criteria-row label{font-size:.85rem;margin-top:0}.result{margin-top:13px;border:1px solid #28352829;border-radius:8px;padding:12px}.result p{margin:0 0 5px}.rank{font-weight:750;color:var(--accent)}blockquote{margin:5px 0 0;border-left:2px solid #b1bcb2;padding-left:8px;color:#4b594f;overflow-wrap:anywhere}
+@media(max-width:710px){.grid{grid-template-columns:1fr}.preview{grid-template-columns:minmax(110px,.75fr) 1fr}}
+@media(max-width:380px){.preview,.criteria-row{grid-template-columns:1fr}.frame{width:145px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../">← 返回项目介绍</a><h1>荷包酱</h1><p>用虚构的支付通知体验金额识别、自动记账和去重。演示通过样例输入复现流程，当前网页无需读取手机通知。</p></header>
+<div class="grid">
+  <section class="panel" aria-labelledby="payment"><h2 id="payment">模拟支付通知</h2>
+    <p class="muted">试试发送同一条通知两次，或选择一条没有金额的银行通知。</p>
+    <form id="notify">
+      <label for="channel">通知来源</label><select id="channel"><option>微信支付</option><option>支付宝</option><option>银行</option></select>
+      <label for="message">通知内容</label><textarea id="message" rows="4" maxlength="320" required></textarea>
+      <div class="actions"><button type="submit">接收模拟通知</button></div>
+    </form>
+    <p class="status" id="notice" aria-live="polite">选一个样例，也可以修改通知文字。</p>
+  </section>
+  <section class="panel" aria-labelledby="ledger-title"><h2 id="ledger-title">本次演示账本</h2>
+    <dl class="stats"><div><dt>支出合计</dt><dd id="total">¥0.00</dd></div><div><dt>有效记录</dt><dd id="entries">0</dd></div></dl>
+    <p class="muted" id="empty">接收一条可识别的支付通知后，会在这里生成支出记录。</p>
+    <ul class="clean" id="ledger"></ul>
+    <p id="breakdown" class="muted"></p>
+    <div class="actions"><button type="button" id="reset" class="secondary" disabled>重置演示账本</button></div>
+  </section>
+</div>
+
+</main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const samples={
+  微信支付:'已支付 ¥23.80，商户：示例咖啡店',
+  支付宝:'已付款 6.00 元，商户：城市公交',
+  银行:'通知：您的账户有一笔变动，请查看交易明细'
+};
+const entries=[];
+const seen=new Set();
+const yuan=cents=>'¥'+(cents/100).toFixed(2);
+function sample(){ $('message').value=samples[$('channel').value]; }
+function render(){
+  $('total').textContent=yuan(entries.reduce((sum,e)=>sum+e.cents,0));
+  $('entries').textContent=entries.length;
+  $('empty').hidden=Boolean(entries.length);
+  $('reset').disabled=!entries.length;
+  $('ledger').replaceChildren();
+  const groups=new Map();
+  entries.forEach(entry=>{
+    const row=document.createElement('li');
+    row.className='row';
+    const title=document.createElement('span');
+    title.textContent=entry.merchant+' · '+entry.category;
+    const value=document.createElement('strong');
+    value.className='number';
+    value.textContent=yuan(entry.cents);
+    row.append(title,value);
+    $('ledger').append(row);
+    groups.set(entry.category,(groups.get(entry.category)||0)+entry.cents);
+  });
+  $('breakdown').textContent=[...groups].map(([category,cents])=>category+' '+yuan(cents)).join('　');
+}
+$('channel').onchange=sample;
+$('notify').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('message').value.normalize('NFKC').trim();
+  const origin=$('channel').value;
+  const key=origin+':'+text.replace(/\s+/g,'');
+  const amount=text.match(/¥\s*([\d,]+(?:\.\d{1,2})?)|([\d,]+(?:\.\d{1,2})?)\s*元/u);
+  if(!amount){
+    $('notice').textContent='未识别到金额，已跳过该通知。';
+    return;
+  }
+  if(!/(已支付|已付款|已扣费|扣款|支出|消费)/u.test(text)){
+    $('notice').textContent='未识别到支出状态，请使用明确的支付通知。';
+    return;
+  }
+  const cents=Math.round(Number((amount[1]||amount[2]).replace(/,/g,''))*100);
+  if(!Number.isSafeInteger(cents)||cents<=0){
+    $('notice').textContent='通知金额无效。';
+    return;
+  }
+  if(seen.has(key)){
+    $('notice').textContent='这条通知已处理，账本未重复入账。';
+    return;
+  }
+  const merchant=text.match(/商户[:：]\s*([^，,。\n]+)/u)?.[1]?.trim()||origin;
+  const category=/咖啡|餐|奶茶|超市/.test(merchant)?'餐饮':/地铁|公交|打车/.test(merchant)?'交通':'其他';
+  seen.add(key);
+  entries.unshift({cents,merchant,category});
+  render();
+  $('notice').textContent='已记一笔 '+yuan(cents)+' 支出。';
+};
+$('reset').onclick=()=>{
+  entries.length=0;seen.clear();render();
+  $('notice').textContent='演示账本已重置。';
+};
+sample();
+
+})();
+</script>
+</body>
+</html>

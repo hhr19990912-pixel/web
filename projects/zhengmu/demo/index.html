@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>证目 · 律所诉讼证据与策略工作台</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="证目">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+/* ===== 证目 · 设计系统 v2：可靠 · 冷静 · 克制 =====
+   一种主色（墨蓝）+ 冷灰中性色；状态色降饱和，只用于表达状态；
+   细线代替阴影，圆角统一 6 / 8 / 10；数字用等宽数字。 */
+:root{
+  --navy:#1B2A3A; --navy2:#3A4857; --gold:#3D6286; --gold-soft:#EBF0F5; --gold-ink:#33516E;
+  --bg:#F4F5F7; --card:#ffffff; --ink:#1E2731; --body:#3D4854; --muted:#6B7682; --faint:#98A1AB;
+  --line:#E1E5E9; --line2:#EDF0F2; --panel:#F6F7F9;
+  --ok:#2E6A4E; --ok-bg:#EAF3EE; --warn:#87641A; --warn-bg:#F6F0E2; --dead:#A03F39; --dead-bg:#F8EDEB;
+  --att:#2F5583; --att-bg:#EEF2F8; --def:#68507A; --def-bg:#F3F0F6;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#E7EAED;color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:28px 12px;font-variant-numeric:tabular-nums}
+button{font-family:inherit}
+button:active,.case:active,.ev:active{opacity:.82}
+.stage{display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+
+/* 左侧说明（桌面浏览时） */
+.intro{width:300px;padding-top:34px;position:sticky;top:28px}
+.intro .logo{width:46px;height:46px;border-radius:10px;background:var(--navy);color:#fff;font-family:var(--serif);font-size:24px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.intro h1{font-family:var(--serif);font-size:30px;color:var(--navy);font-weight:600;letter-spacing:6px}
+.intro .en{font-size:11px;color:var(--muted);letter-spacing:1.6px;margin:6px 0 20px}
+.intro p{font-size:13.5px;line-height:1.9;color:var(--body);margin-bottom:16px}
+.intro p strong{color:var(--navy);font-weight:600}
+.intro .tag{display:inline-block;font-size:11.5px;background:transparent;border:1px solid #CDD3DA;border-radius:4px;padding:3px 9px;margin:0 6px 6px 0;color:var(--navy2)}
+.intro .tag.new{border-color:#C3D1DE;color:var(--gold-ink);background:var(--gold-soft)}
+.intro .note{font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:16px;border-left:2px solid #CDD3DA;padding-left:12px}
+.steps{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.steps h4{font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.steps .s{font-size:12.5px;color:var(--body);padding:6px 0 6px 20px;position:relative;line-height:1.5;cursor:pointer;border-radius:4px}
+.steps .s:hover{color:var(--navy)}
+.steps .s:before{content:"";position:absolute;left:4px;top:12px;width:6px;height:6px;border-radius:50%;background:#CDD3DA}
+.steps .s.on:before{background:var(--navy)}
+.steps .s.on{color:var(--navy);font-weight:600}
+.steps .s i{font-style:normal;font-size:10.5px;color:var(--gold);margin-left:4px}
+.reset{font-size:12px;color:var(--navy);background:#fff;border:1px solid #CDD3DA;border-radius:8px;padding:8px 14px;cursor:pointer;margin-top:14px}
+
+/* 设备与骨架 */
+.phone{width:390px;height:800px;background:var(--bg);border-radius:46px;border:10px solid #14181D;box-shadow:0 0 0 1px #2B3038,0 36px 70px -28px rgba(16,24,32,.45);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.bar{height:50px;background:#fff;color:var(--navy);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;position:relative;flex-shrink:0;font-weight:600;letter-spacing:.5px}
+.bar .back{position:absolute;left:12px;font-size:26px;cursor:pointer;line-height:1;color:var(--navy2);font-weight:300;padding:0 6px}
+.bar .act{position:absolute;right:14px;font-size:13px;color:var(--gold);cursor:pointer;font-weight:500;letter-spacing:0}
+.screen{flex:1;overflow-y:auto;padding:16px 16px 88px}
+.screen::-webkit-scrollbar{width:0}
+.tabs{position:absolute;bottom:0;left:0;right:0;height:64px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;z-index:5;padding-bottom:4px}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--faint);gap:4px;cursor:pointer;position:relative;letter-spacing:.5px}
+.tabs div.on{color:var(--navy);font-weight:600}
+.tabs div.on:before{content:"";position:absolute;top:-1px;left:50%;width:22px;margin-left:-11px;height:2px;background:var(--navy);border-radius:0 0 2px 2px}
+.tabs .ic{font-size:0;width:22px;height:22px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.tabs [data-tab=home] .ic{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'><path d='M3.5 8h17v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z'/><path d='M8.5 8V5.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1V8'/><path d='M3.5 12.5h17'/></svg>")}
+.tabs [data-tab=evidence] .ic{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><rect x='4.5' y='3.5' width='15' height='17' rx='1'/><path d='M8 8h8M8 12h8M8 16h5'/></svg>")}
+.tabs [data-tab=timeline] .ic{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'><path d='M6 3.5v17'/><circle cx='6' cy='7' r='1.8' fill='white'/><circle cx='6' cy='17' r='1.8' fill='white'/><path d='M10.5 7h9M10.5 12h6M10.5 17h9'/></svg>")}
+.tabs [data-tab=strategy] .ic{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v16M8 20h8M5 7.5h14'/><path d='M5 7.5 2.8 13a2.4 2.4 0 0 0 4.4 0z'/><path d='M19 7.5 16.8 13a2.4 2.4 0 0 0 4.4 0z'/></svg>")}
+.tabs [data-tab=report] .ic{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M6 3.5h8l4 4v13H6z'/><path d='M14 3.5v4h4M9 12.5h6M9 16h6'/></svg>")}
+.tabs .rd{position:absolute;top:9px;left:57%;width:6px;height:6px;border-radius:50%;background:var(--dead);box-shadow:0 0 0 2px #fff}
+
+/* 通用 */
+.brand{text-align:center;padding:16px 0 6px}
+.brand .lg{width:52px;height:52px;border-radius:12px;background:var(--navy);color:#fff;font-family:var(--serif);font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.brand h2{font-family:var(--serif);font-size:24px;color:var(--navy);font-weight:600;letter-spacing:6px;text-indent:6px}
+.brand p{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7;letter-spacing:.3px}
+.field{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.field:focus-within{border-color:#9FB1C3}
+.field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:8px;font-weight:500;letter-spacing:.3px}
+.field select,.field textarea,.field input[type=text]{width:100%;border:0;outline:0;font-size:14px;color:var(--ink);background:transparent;font-family:inherit;resize:none}
+.field select{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px}
+.field textarea{line-height:1.75;min-height:82px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;font-size:13px;padding:9px 4px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--navy2);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg.sm button{font-size:12px;padding:7px 4px}
+.up{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filechip{font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--navy2);border-radius:6px;padding:6px 10px}
+.upbtn{font-size:12px;border:1px dashed #AEBBC8;color:var(--navy2);background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+.primary{width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;cursor:pointer;font-weight:600;margin-top:6px;letter-spacing:1px}
+.ghost{width:100%;background:#fff;color:var(--navy);border:1px solid #C6CED6;border-radius:10px;padding:13px;font-size:14px;cursor:pointer;font-weight:500;margin-top:8px;letter-spacing:.5px}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin:-2px 2px 12px}
+.sec{font-size:12px;font-weight:600;color:var(--muted);margin:20px 2px 10px;display:flex;justify-content:space-between;align-items:center;letter-spacing:1px}
+.sec a{font-size:12px;color:var(--gold);font-weight:500;cursor:pointer;letter-spacing:0}
+.bd{font-size:10.5px;padding:2px 7px;border-radius:4px;white-space:nowrap;font-weight:500;display:inline-block;line-height:1.6;letter-spacing:.2px}
+.bd.hi{background:var(--dead-bg);color:var(--dead)} .bd.mid{background:var(--warn-bg);color:var(--warn)} .bd.low{background:#EEF0F3;color:#59636F}
+.bd.ok{background:var(--ok-bg);color:var(--ok)} .bd.miss{background:var(--dead-bg);color:var(--dead)}
+.bd.att{background:var(--att-bg);color:var(--att)} .bd.def{background:var(--def-bg);color:var(--def)}
+.bd.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.blk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin-bottom:12px}
+.blk .h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.blk h4{font-size:14px;color:var(--navy);line-height:1.5;font-weight:600}
+.why{font-size:12.5px;color:var(--body);line-height:1.75}
+.why b{color:var(--navy);font-weight:600}
+.basis{font-size:12px;color:var(--body);line-height:1.75;background:var(--panel);border-radius:6px;padding:9px 11px;margin-top:8px}
+.trace{font-size:12px;color:var(--gold);margin-top:8px;cursor:pointer}
+.trace:before{content:"↗ "}
+.disc{font-size:11.5px;color:#6E5316;background:var(--warn-bg);border:1px solid #EADFC6;border-radius:8px;padding:9px 11px;line-height:1.7;margin-bottom:12px}
+.confirm{display:flex;gap:8px;margin-top:10px}
+.confirm button{flex:1;font-size:12px;padding:8px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--body)}
+.confirm .yes.on{background:var(--ok-bg);color:var(--ok);border-color:#BFD8CA}
+.confirm .no.on{background:var(--dead-bg);color:var(--dead);border-color:#E6C7C4}
+
+/* 首页 */
+.hero{background:var(--navy);color:#fff;border-radius:12px;padding:16px 16px 14px;margin-bottom:12px}
+.hero .g{font-size:12px;color:rgba(255,255,255,.62)}
+.hero .big{font-size:17px;font-weight:600;margin:8px 0 14px;line-height:1.5;letter-spacing:.3px}
+.hero .row{display:flex;gap:8px}
+.hero .kp{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:9px 11px;cursor:pointer}
+.hero .kp b{display:block;font-size:21px;color:#fff;font-weight:600}
+.hero .kp span{font-size:11px;color:rgba(255,255,255,.62)}
+.alert{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #EBD3D0;border-left:3px solid var(--dead);border-radius:10px;padding:11px 13px;margin-bottom:12px;cursor:pointer}
+.alert .t{font-size:12px;color:#6F4A46;line-height:1.6;flex:1}
+.alert .t b{display:block;font-size:13.5px;color:var(--dead);font-weight:600;margin-bottom:1px}
+.alert .go{font-size:12px;color:var(--dead);font-weight:600;white-space:nowrap}
+.fakesearch{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13px;color:var(--faint);cursor:pointer;margin-bottom:4px}
+.case{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.case:hover{border-color:#C9D1D9}
+.case .tt{font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.5}
+.case .mt{font-size:11.5px;color:var(--muted);margin-top:5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.case .ft{display:flex;justify-content:space-between;align-items:center;margin-top:11px;padding-top:10px;border-top:1px solid var(--line2)}
+.case .cd{font-size:12px;color:var(--navy2)} .case .cd b{color:var(--dead);font-weight:600}
+.case .ops{display:flex;gap:6px}
+.case .ops span{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--navy2)}
+.case.sel{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+
+/* 证据库 */
+.sbox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #C6CED6;border-radius:10px;padding:0 12px;height:44px}
+.sbox:focus-within{border-color:var(--navy)}
+.sbox span{color:var(--muted);font-size:15px}
+.sbox input{flex:1;border:0;outline:0;font-size:14px;background:transparent;font-family:inherit;color:var(--ink)}
+.sbox .clr{cursor:pointer;font-size:13px}
+.hot{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.hot span{font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:3px 9px;color:var(--navy2);cursor:pointer}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;padding-bottom:2px}
+.chips::-webkit-scrollbar{height:0}
+.chips span{flex-shrink:0;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 10px;color:var(--navy2);cursor:pointer}
+.chips span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips span.late.on{background:var(--dead);border-color:var(--dead)}
+.cnt{font-size:11.5px;color:var(--muted);margin:14px 2px 8px;display:flex;justify-content:space-between}
+.ev{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px;cursor:pointer;position:relative}
+.ev.fresh{border-color:#9FB1C3;box-shadow:inset 3px 0 0 var(--gold)}
+.ev .r1{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.ev .nm{font-size:13.5px;font-weight:600;color:var(--navy);line-height:1.5}
+.ev .id{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:600;margin-right:5px}
+.ev .ps{font-size:12px;color:var(--body);line-height:1.65;margin-top:5px}
+.ev .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.ev .src{font-size:11px;color:var(--muted);margin-top:7px}
+.ev .snip{font-size:11.5px;color:var(--muted);background:var(--panel);border-radius:6px;padding:6px 9px;margin-top:7px;line-height:1.65}
+mark{background:#F4E6B8;color:inherit;border-radius:2px;padding:0 1px}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:40px 10px;line-height:1.8}
+
+/* 脱敏 */
+.mhead{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px}
+.mhead .f{display:flex;justify-content:space-between;align-items:center}
+.mhead .f b{font-size:14px;color:var(--navy);font-weight:600}
+.mhead .s{font-size:12px;color:var(--body);margin-top:6px;line-height:1.65}
+.mhead .s b{color:var(--dead);font-weight:600}
+.cat{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.cat:last-child{border-bottom:0}
+.cat .l{flex:1;min-width:0}
+.cat .l b{font-size:13px;color:var(--navy);font-weight:600}
+.cat .l b em{font-style:normal;font-size:11px;color:var(--muted);font-weight:400;margin-left:4px}
+.cat .l div{font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw{width:38px;height:22px;border-radius:11px;background:#CBD2D9;position:relative;cursor:pointer;flex-shrink:0;transition:background .2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sw.on{background:var(--navy)} .sw.on:after{left:19px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 15px;font-size:12.5px;line-height:2;color:#2A3440;white-space:pre-wrap;margin-top:10px}
+.doc .m{background:var(--ok-bg);color:var(--ok);border-radius:3px;padding:0 3px;font-weight:600}
+.doc .o{background:var(--dead-bg);color:var(--dead);border-radius:3px;padding:0 3px;text-decoration:line-through;text-decoration-color:rgba(160,63,57,.45)}
+.lock{font-size:11.5px;color:var(--body);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;line-height:1.7;margin:12px 0}
+
+/* 解析中 */
+.parse{padding-top:56px;text-align:center}
+.parse .ring{width:52px;height:52px;border-radius:50%;border:3px solid #DDE3E9;border-top-color:var(--navy);margin:0 auto 24px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.parse h3{font-size:17px;color:var(--navy);font-weight:600;letter-spacing:.5px}
+.parse p{font-size:13px;color:var(--muted);margin-top:8px}
+.parse .log{margin-top:28px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.parse .log div{font-size:13px;color:var(--body);padding:8px 0 8px 24px;position:relative;opacity:0;transition:opacity .3s;line-height:1.5;border-bottom:1px solid var(--line2)}
+.parse .log div:last-child{border-bottom:0}
+.parse .log div.show{opacity:1}
+.parse .log div:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:600}
+.mini{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #DDE3E9;border-top-color:var(--navy);animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+
+/* 时间线 */
+.pick{font-size:12px;color:var(--muted);margin:0 2px 10px;line-height:1.7}
+.tlhead{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px}
+.tlhead .t{font-size:14.5px;font-weight:600;line-height:1.5}
+.tlhead .m{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.65}
+.tlhead .sw2{display:inline-block;margin-top:10px;font-size:11.5px;background:var(--panel);border:1px solid var(--line);color:var(--navy2);border-radius:6px;padding:3px 10px;cursor:pointer}
+.tl{position:relative;padding-left:22px;margin-top:8px}
+.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:#D3D9DF}
+.node{position:relative;margin-bottom:12px}
+.node:before{content:"";position:absolute;left:-19px;top:16px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #A9B3BD}
+.node.key:before{background:var(--navy);border-color:var(--navy)}
+.node.proc:before{border-color:var(--att)}
+.node.future:before{background:var(--dead);border-color:var(--dead)}
+.node .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.node .d{font-size:11.5px;color:var(--gold);font-weight:600;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);letter-spacing:.2px}
+.node .d .bd{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.node .t{font-size:13.5px;color:var(--navy);font-weight:600;margin-top:4px}
+.node .x{font-size:12px;color:var(--body);line-height:1.65;margin-top:4px}
+.node .evs{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.node .evs span{font-family:var(--mono);font-size:11px;background:var(--gold-soft);color:var(--gold-ink);border-radius:4px;padding:2px 7px;cursor:pointer}
+
+/* 策略 */
+.casebar{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.casebar .t{font-size:15px;font-weight:600;line-height:1.5}
+.casebar .m{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.65}
+.casebar .sw2{display:inline-block;margin-top:10px;font-size:11.5px;background:var(--panel);border:1px solid var(--line);color:var(--navy2);border-radius:6px;padding:3px 10px;cursor:pointer}
+.tabs2{display:flex;gap:0;overflow-x:auto;margin:0 0 14px;padding-bottom:0;border-bottom:1px solid var(--line)}
+.tabs2::-webkit-scrollbar{height:0}
+.tabs2 button{flex-shrink:0;font-size:13px;padding:9px 11px 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--muted);cursor:pointer;position:relative;border-radius:0}
+.tabs2 button.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:600;background:transparent}
+.tabs2 button i{font-style:normal;display:inline-block;min-width:16px;height:16px;line-height:16px;border-radius:8px;background:var(--dead);color:#fff;font-size:10px;margin-left:4px;text-align:center;font-weight:500}
+.duo .col{border-radius:8px;padding:11px 12px;margin-top:8px}
+.duo .att{background:var(--att-bg)} .duo .def{background:var(--def-bg)}
+.duo .lb{font-size:12px;font-weight:600;margin-bottom:6px;letter-spacing:.3px}
+.duo .att .lb{color:var(--att)} .duo .def .lb{color:var(--def)}
+.duo ul{padding-left:16px} .duo li{font-size:12.5px;color:#2A3440;line-height:1.75;margin-bottom:3px}
+.counter{font-size:12px;color:#2A3440;background:#fff;border:1px solid var(--line2);border-radius:6px;padding:7px 9px;margin-top:5px;line-height:1.65}
+table.chain{width:100%;border-collapse:collapse;font-size:12px}
+table.chain th{white-space:nowrap;text-align:left;color:var(--muted);font-weight:500;padding:7px 4px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.3px}
+table.chain td{padding:9px 4px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6;color:#2A3440}
+table.chain td .e{display:inline-block;font-family:var(--mono);font-size:11px;background:var(--gold-soft);color:var(--gold-ink);border-radius:4px;padding:1px 6px;margin:0 3px 3px 0;cursor:pointer}
+table.chain td .sg{font-size:11px;color:var(--dead);display:block;margin-top:2px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.three div{background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:7px 9px}
+.three b{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.three span{font-size:12px;font-weight:600}
+.three .y{color:var(--ok)} .three .n{color:var(--dead)} .three .p{color:var(--warn)}
+.opin{font-size:12.5px;line-height:1.8;color:#2A3440;background:var(--att-bg);border-radius:8px;padding:10px 12px;margin-top:8px}
+.opin b{color:var(--att);font-weight:600}
+.genbtn{width:100%;margin-top:10px;font-size:13px;padding:10px;border-radius:8px;border:1px dashed #AEBBC8;background:var(--panel);color:var(--navy2);cursor:pointer;font-weight:500}
+.risk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line2)}
+.risk:last-child{border-bottom:0}
+.risk .ic{font-size:14px;width:20px;text-align:center;color:var(--muted)}
+.risk .tx{flex:1;font-size:12.5px;line-height:1.7;color:#2A3440}
+.risk .tx b{color:var(--navy);font-weight:600}
+
+/* 报告 */
+.done{text-align:center;padding:14px 0 16px}
+.done .ck{width:46px;height:46px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:600}
+.report{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+.report h3{font-family:var(--serif);font-size:18px;color:var(--navy);text-align:center;font-weight:600;letter-spacing:1px}
+.report .sub{font-size:11.5px;color:var(--muted);text-align:center;margin:6px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.report h5{font-size:13px;color:var(--navy);margin:16px 0 6px;padding-left:9px;border-left:2px solid var(--navy);font-weight:600;line-height:1.3}
+.report ul{padding-left:16px} .report li,.report p{font-size:12.5px;line-height:1.8;color:#2A3440}
+
+/* 底部弹层 / 提示 */
+.sheet{position:absolute;inset:0;background:rgba(16,22,30,.42);display:none;align-items:flex-end;z-index:20}
+.sheet .inner{background:var(--bg);width:100%;border-radius:16px 16px 0 0;padding:10px 16px 24px;max-height:82%;overflow-y:auto}
+.sheet .inner:before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#CBD2D9;margin:0 auto 12px}
+.sheet .inner::-webkit-scrollbar{width:0}
+.sheet .hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet .hh h3{font-size:15px;color:var(--navy);font-weight:600}
+.sheet .x{font-size:22px;color:var(--faint);cursor:pointer;line-height:1}
+.kv{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.kv .k{font-size:11.5px;color:var(--muted);font-weight:500;margin-bottom:5px;letter-spacing:.3px}
+.kv .v{font-size:13px;color:#2A3440;line-height:1.75}
+.srcblk .art{font-size:14px;font-weight:600;color:var(--navy);line-height:1.5}
+.srcblk .full{font-size:13px;line-height:1.85;color:#2A3440;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.srcblk .meta{font-size:12px;color:var(--body)}
+.srcblk .link{font-size:12px;color:var(--gold);margin-top:8px}
+.toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%) translateY(8px);background:rgba(27,42,58,.95);color:#fff;font-size:12.5px;padding:9px 16px;border-radius:8px;opacity:0;transition:all .25s;pointer-events:none;z-index:30;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 登录 */
+.field input[type=tel],.field input[type=password]{width:100%;border:0;outline:0;font-size:14px;color:var(--ink);background:transparent;font-family:inherit}
+.irow{display:flex;align-items:center;gap:8px}
+.codebtn{font-size:12px;color:var(--gold);border:1px solid #C3D0DC;border-radius:6px;padding:5px 9px;white-space:nowrap;cursor:pointer;background:#fff;flex-shrink:0}
+.agree{display:flex;gap:7px;font-size:11.5px;color:var(--muted);line-height:1.7;margin:2px 2px 12px;align-items:flex-start;cursor:pointer}
+.agree input{margin-top:3px;accent-color:var(--navy)}
+.primary:disabled{opacity:.45;cursor:default}
+.hero .who{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.7)}
+.hero .who a{cursor:pointer;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+
+body.embed .intro{display:none}
+
+
+/* ===== 证目 v2.1 · 卷宗式版面：白底、细线分组、左侧编号栏，不再用浮动卡片 ===== */
+.phone{background:#fff}
+.screen{padding:4px 20px 92px;background:#fff}
+
+/* 顶栏：左对齐大标题 */
+.bar{justify-content:flex-start;padding-left:20px;height:54px;font-size:17px;border-bottom:1px solid #fff;letter-spacing:1px}
+.bar:has(#back[style*="block"]){padding-left:44px;font-size:15px;border-bottom-color:var(--line)}
+.bar .back{left:6px}
+.bar .act{right:18px;font-size:13px}
+
+/* 首页抬头：不再用深色块，改为排版式「今日」 */
+.hero{background:#fff;color:var(--ink);border-radius:0;padding:10px 0 18px;margin:0 0 4px;border-bottom:1px solid var(--line)}
+.hero .who{color:var(--muted);font-size:12px}
+.hero .who a{border-bottom-color:#C9D1D9}
+.hero .big{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.35;margin:14px 0 18px;letter-spacing:.5px;color:var(--navy)}
+.hero .big span{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px !important;color:var(--muted);opacity:1 !important;letter-spacing:1px;display:inline-block;margin-top:6px}
+.hero .row{gap:0}
+.hero .kp{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 14px}
+.hero .kp:first-child{border-left:0;padding-left:0}
+.hero .kp b{color:var(--navy);font-size:30px;font-weight:500;line-height:1.1;font-family:var(--serif)}
+.hero .kp span{color:var(--muted);font-size:11.5px;letter-spacing:.5px}
+
+/* 庭前快速应对：全页唯一的深色块 */
+.alert{background:var(--navy);border:0;border-radius:10px;padding:15px 16px;margin:16px 0 14px;position:relative}
+.alert .t{color:rgba(255,255,255,.7);font-size:12px}
+.alert .t b{color:#fff;font-size:15px;margin-bottom:4px;letter-spacing:.3px}
+.alert .t b:before{content:"庭前";display:inline-block;font-size:10px;font-weight:600;color:#fff;background:var(--dead);border-radius:3px;padding:1px 5px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.alert .go{color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:5px 10px}
+
+/* 搜索：下划线式 */
+.fakesearch{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;background:transparent}
+.sbox{border:0;border-bottom:1.5px solid var(--navy);border-radius:0;padding:0 2px}
+
+/* 分区标题 */
+.sec{font-size:17px;color:var(--navy);font-weight:600;letter-spacing:.5px;margin:24px 0 10px}
+.sec a{font-size:12.5px}
+.seg.sm button{border-radius:6px}
+
+/* 案件：列表行 + 左侧开庭日期栏 */
+.case{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:16px 0;margin:0;display:grid;grid-template-columns:62px 1fr;column-gap:14px;background:transparent}
+.case:hover{border-color:var(--line);background:#FAFBFC}
+.case .dt{grid-row:1 / 5;border-right:1px solid var(--line);padding-right:10px;text-align:left}
+.case .dt b{display:block;font-family:var(--mono);font-size:17px;font-weight:600;color:var(--navy);letter-spacing:-.3px}
+.case .dt span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.case .dt.soon b{color:var(--dead)} .case .dt.soon span{color:var(--dead);font-weight:600}
+.case .tt{font-size:15px}
+.case .ft{border-top:0;margin-top:8px;padding-top:0}
+.case.sel{box-shadow:none;background:var(--gold-soft);border-bottom-color:var(--line)}
+
+/* 通用分块：卷宗分节，不再是卡片 */
+.blk,.mhead,.kv{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 6px;margin:0}
+.blk h4{font-size:15.5px}
+.blk .h{margin-bottom:10px}
+.casebar,.tlhead{background:transparent;border:0;border-radius:0;padding:10px 0 16px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.casebar .t,.tlhead .t{font-family:var(--serif);font-size:20px;line-height:1.4;letter-spacing:.3px}
+.casebar .m,.tlhead .m{font-size:12px;margin-top:8px}
+.tabs2{margin-top:4px;position:sticky;top:-4px;background:#fff;z-index:3}
+.tabs2 button{font-size:13.5px;padding:11px 12px 12px}
+.disc{background:transparent;border:0;border-left:2px solid #D9C48F;border-radius:0;padding:4px 0 4px 10px;color:#6E5316}
+.basis,.snip,.three div{background:#F5F6F8;border-color:#F5F6F8}
+.opin{background:transparent;border-left:2px solid var(--att);border-radius:0;padding:4px 0 4px 12px}
+.duo .col{border-radius:0;background:transparent !important;border-left:2px solid;padding:4px 0 4px 12px}
+.duo .att{border-color:var(--att)} .duo .def{border-color:var(--def)}
+
+/* 证据：左侧编号栏 */
+.ev{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:14px 0 14px 58px;margin:0;background:transparent}
+.ev .id{position:absolute;left:0;top:15px;width:46px;font-size:13px;color:var(--navy);margin:0;border-right:1px solid var(--line);height:20px;line-height:20px}
+.ev.fresh{box-shadow:none;background:var(--gold-soft);border-color:var(--line)}
+.ev .nm{font-size:14px}
+.cnt{border-bottom:1px solid var(--navy);padding-bottom:8px;margin-bottom:0}
+.chips span{border-radius:4px}
+
+/* 时间线：日期左栏 */
+.tl{padding-left:0}
+.tl:before{left:96px}
+.node{display:block;padding-left:116px;margin:0}
+.node:before{left:92px;top:19px}
+.node .card{border:0;border-radius:0;border-bottom:1px solid var(--line2);padding:14px 0;background:transparent}
+.node .d{position:absolute;left:0;top:15px;width:84px;flex-direction:column;align-items:flex-start;gap:5px;font-size:12px;color:var(--navy)}
+.node .t{margin-top:0;font-size:14px}
+
+/* 表单：下划线输入 */
+.field{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0 10px;background:transparent}
+.field:focus-within{border-color:var(--navy)}
+.brand{text-align:left;padding:30px 0 10px}
+.brand .lg{margin:0 0 22px;width:44px;height:44px;font-size:22px;border-radius:9px}
+.brand h2{font-size:34px;letter-spacing:8px;text-indent:0}
+.brand p{margin-top:10px}
+
+/* 报告：一页纸 */
+.report{border:0;border-radius:0;padding:8px 0 0}
+.report h3{font-size:22px;text-align:left}
+.report .sub{text-align:left}
+
+/* 弹层白底 */
+.sheet .inner{background:#fff}
+.doc{background:#FAFBFC}
+
+/* 网页端适配 */
+@media (min-width:761px){
+body.web .screen{background:#fff}
+body.web .bar{padding-left:256px}
+body.web .bar:has(#back[style*="block"]){padding-left:270px}
+body.web .bar .back{left:236px}
+body.web .hero{padding:4px 0 24px}
+body.web .hero .big{font-size:30px}
+body.web .hero .kp b{font-size:36px}
+}
+
+
+.case{grid-template-columns:66px 1fr}
+.case .dt span{white-space:nowrap}
+.case .mt{font-size:11px}
+.case .mt .bd{font-size:10px;padding:1px 6px}
+.case .ft{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.case .cd{font-size:11.5px;color:var(--muted)}
+.chips{margin-bottom:14px !important}
+.chips span.on{border-radius:4px}
+
+/* ===== v2.2 按优先级布局 ===== */
+.hd{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:6px 0 2px}
+.hd a{cursor:pointer;color:var(--muted);border-bottom:1px solid #C9D1D9}
+.next{padding:16px 0 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.next .nl{font-size:11.5px;color:var(--muted);letter-spacing:2px}
+.next .nt{font-family:var(--serif);font-size:34px;color:var(--navy);font-weight:600;line-height:1.2;margin-top:8px;letter-spacing:1px}
+.next .nt b{font-weight:600;margin-right:10px}
+.next .nt b.soon{color:var(--dead)}
+.next .nc{font-size:16px;font-weight:600;color:var(--navy);margin-top:10px;line-height:1.5}
+.next .nm{font-size:12px;color:var(--muted);margin-top:3px}
+.next .ns{display:flex;align-items:center;margin-top:14px}
+.next .ns span{font-size:11.5px;color:var(--muted);padding:0 14px;border-left:1px solid var(--line)}
+.next .ns span:first-child{padding-left:0;border-left:0}
+.next .ns b{display:block;font-family:var(--serif);font-size:22px;color:var(--navy);font-weight:600;line-height:1.2}
+.next .ns span.on b{color:var(--dead)}
+.next .ns i{margin-left:auto;font-style:normal;font-size:24px;color:var(--faint)}
+.sec .n{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500;margin-left:8px;margin-right:auto}
+.trow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.trow .tid{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--dead);width:34px;flex-shrink:0}
+.trow .ttx{flex:1;min-width:0}
+.trow .ttx b{display:block;font-size:13.5px;color:var(--navy);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .ttx em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+.trow .tgo{color:var(--faint);font-size:20px}
+.casebar .cdn{font-size:12px;font-weight:600;color:var(--navy2);letter-spacing:.5px}
+.casebar .cdn.soon{color:var(--dead)}
+.casebar .t{margin-top:6px}
+.tabs2 button i.g{background:#E3E7EB;color:var(--navy2)}
+.hot:empty{display:none !important}
+@media (min-width:761px){
+body.web .next .nt{font-size:40px}
+body.web .trow,body.web .next{max-width:960px}
+}
+@media (max-width:760px){
+  body{padding:0;background:var(--bg)}
+  .intro{display:none}
+  .stage{display:block;width:100%}
+  .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+  .bar{padding-top:env(safe-area-inset-top);height:calc(50px + env(safe-area-inset-top))}
+  .tabs{padding-bottom:env(safe-area-inset-bottom);height:calc(64px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="intro">
+    <div class="logo">证</div>
+    <h1>证目</h1>
+    <div class="en">律所诉讼证据与策略工作台 · DEMO</div>
+    <p>面向<strong>律所</strong>的诉讼工作台：案件和材料按律所统一归档。把<strong>案件材料整理</strong>和<strong>庭审策略生成</strong>放进同一个工作台：材料上传即脱敏，证据按案件入库可检索，时间线按案件生成，证据可以分多轮录入；对方开庭前一天才交证据，律师录入后几分钟内就能拿到质证意见和当庭应对清单。</p>
+    <div>
+      <span class="tag">案件管理</span><span class="tag">证据链 ↔ 证据目录</span><span class="tag">攻防策略</span><span class="tag">质证意见</span>
+      <span class="tag new">新 · 证据库检索</span><span class="tag new">新 · 先选案件再出时间线</span><span class="tag new">新 · 上传自动脱敏</span><span class="tag new">新 · 账号登录</span><span class="tag new">新 · 证据目录自动编号</span><span class="tag new">新 · 不利点排查</span>
+    </div>
+    <div class="steps">
+      <h4>演示路线（可点击跳转）</h4>
+      <div class="s" data-s="login" onclick="jump('login')">① 登录律所空间</div>
+      <div class="s" data-s="home" onclick="jump('home')">② 案件首页 · 按律所归档</div>
+      <div class="s" data-s="mask" onclick="jump('mask')">③ 多轮上传 · 自动脱敏</div>
+      <div class="s" data-s="evidence" onclick="jump('evidence')">④ 证据库检索（含录音 / 流水）</div>
+      <div class="s" data-s="timeline" onclick="jump('timeline')">⑤ 选择案件 → 时间线</div>
+      <div class="s" data-s="strategy" onclick="jump('strategy')">⑥ 证据链 · 证据目录 · 质证</div>
+      <div class="s" data-s="rush" onclick="jump('rush')">⑦ 开庭前一天对方交证据 → 快速应对</div>
+      <div class="s" data-s="report" onclick="jump('report')">⑧ 不利点排查与策略报告</div>
+    </div>
+    <button class="reset" onclick="resetAll()">↺ 重置演示</button>
+    <div class="note">网页版可直接用内置演示账号体验，请使用页面中的示例材料。<br><br>全部为演示数据，人名、证件号、账号均为虚构。AI 输出仅为律师工作初稿，须人工核对。手机打开此页面会自动切换为全屏 App 视图。</div>
+  </div>
+
+  <div class="phone" id="phone">
+    <div class="bar"><span class="back" id="back" onclick="goBack()">‹</span><span id="barTitle">证目</span><span class="act" id="barAct"></span></div>
+    <div class="screen" id="screen"></div>
+    <div class="tabs" id="tabs">
+      <div data-tab="home" onclick="switchTab('home')"><span class="ic">▤</span>案件</div>
+      <div data-tab="strategy" onclick="switchTab('strategy')"><span class="ic">◇</span>策略</div>
+      <div data-tab="evidence" onclick="switchTab('evidence')"><span class="ic">▦</span>证据库<span class="rd" id="evDot"></span></div>
+      <div data-tab="timeline" onclick="switchTab('timeline')"><span class="ic">┇</span>时间线</div>
+      <div data-tab="report" onclick="switchTab('report')"><span class="ic">▧</span>报告</div>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+// ================= 演示数据（全部虚构） =================
+var TODAY = new Date('2026-11-22T00:00:00');
+var BASE_CASES = [
+ {id:'C1', no:'CASE-2026-001', type:'民间借贷纠纷', role:'原告', title:'李某诉张某民间借贷纠纷', court:'某区人民法院', hearing:'2026-11-23 09:30', done:true, owner:'演示律师', team:['助理 陈晓'], dept:'民商事争议解决部',
+  goal:'主张返还本金 20 万元及逾期利息',
+  facts:'2025年3月，张某以资金周转为由向李某借款20万元，李某银行转账交付，张某出具借条，约定2025年9月30日归还。到期后多次催收未还。',
+  focus:[
+   {t:'借贷关系是否成立',lv:'高',why:'被告可能主张款项性质不是借款，需先固定借贷合意与款项交付两条事实。',basis:'请求权基础：<b>借款返还请求权</b>。构成要件：①借贷合意 ②款项交付 ③到期未还。借条 E01 + 转账凭证 E02 相互印证。',
+    src:{law:'《中华人民共和国民法典》第六百六十七条',full:'借款合同是借款人向贷款人借款，到期返还借款并支付利息的合同。',org:'全国人民代表大会',eff:'现行有效'}},
+   {t:'被告主张的 5 万元是否为还款',lv:'高',why:'被告 11 月 18 日提交 5 万元转账截图，若被认定为还款将直接减少本金。',basis:'截图转账备注为「货款」，且转账时间早于借款发生日，与本案借款缺乏关联。',
+    src:{law:'最高人民法院关于适用《中华人民共和国民事诉讼法》的解释 第九十条',full:'当事人对自己提出的诉讼请求所依据的事实或者反驳对方诉讼请求所依据的事实，应当提供证据加以证明。',org:'最高人民法院',eff:'现行有效'}},
+   {t:'逾期利息如何计算',lv:'中',why:'借条未约定逾期利率，需按法定规则主张，避免主张过高被调整。',basis:'可自 2025-10-01 起参照合同成立时一年期 LPR 主张逾期利息。',
+    src:{law:'最高人民法院关于审理民间借贷案件适用法律若干问题的规定 第二十八条',full:'借贷双方对逾期利率有约定的，从其约定，但以不超过合同成立时一年期贷款市场报价利率四倍为限。',org:'最高人民法院',eff:'现行有效'}}
+  ],
+  ours:['以「借条原件 E01 + 银行转账凭证 E02」证明借贷合意与款项交付','以「微信催收记录 E03 + 律师函签收 E04」证明到期未还并中断诉讼时效','主张本金 20 万元 + 自 2025-10-01 起按 LPR 计算的逾期利息'],
+  opp:[{d:'抗辩一：款项为合伙投资款',c:'借条载明「借到」，微信中被告多次承诺「下月还钱」，电话录音 E18 中被告承认欠款。'},
+       {d:'抗辩二：已归还 5 万元（转账截图 E05）',c:'备注为「货款」且发生于借款前；申请调取原告同期银行流水对照。'},
+       {d:'抗辩三：否认借条签名',c:'当庭出示原件；必要时申请笔迹鉴定，转账金额时间与借条一致可佐证。'}],
+  late:['对 E05 要求被告提交银行盖章流水原件，否则不认可真实性','如对方开庭前再补交证据：录入后自动生成质证意见和当庭应对清单'],
+  adverse:[{tx:'微信记录 E03 中，原告 2025-04 曾说「生意做起来了记得分我点」，可能被被告用来支持「合伙投资款」的说法。',ev:'E03',lv:'高',act:'庭前向当事人核实语境；准备说明这是朋友间玩笑，借条明确写的是「借到」。'},{tx:'原告在微信中说过「不着急，利息就算了」，可能影响逾期利息的主张。',ev:'E03',lv:'中',act:'只主张逾期后按 LPR 计算的逾期利息，不主张借期内利息。'}],
+  risks:[{ic:'⏳',tx:'<b>举证节奏</b>：被告 11-18 已补充过一次证据，开庭前仍可能再补交，需预留当晚应对时间。',lv:'高'},{ic:'▣',tx:'<b>证据缺口</b>：反驳「已还款」缺少原告同期流水，建议庭前调取。',lv:'中'},{ic:'⚖',tx:'<b>利息主张</b>：未约定逾期利率，按 LPR 主张，避免被调减。',lv:'低'}],
+  claims:[{c:'借贷合意成立',ev:['E01','E03']},{c:'款项已交付 20 万元',ev:['E02']},{c:'到期未还、已催收',ev:['E03','E04','E18']},{c:'诉讼时效中断',ev:['E04','E18']},{c:'5 万元非还款',ev:['E19']},{c:'借条签名真实',ev:[],sg:'借条原件当庭核对；必要时申请笔迹鉴定'},{c:'款项性质为借款而非投资',ev:['E01'],sg:''}]},
+ {id:'C2', no:'CASE-2026-002', type:'买卖合同纠纷', role:'被告', title:'某建材公司诉某装饰公司买卖合同纠纷', court:'某区人民法院', hearing:'2026-12-10 14:00', done:true, owner:'演示律师', team:['律师 周宁'], dept:'民商事争议解决部',
+  goal:'抗辩货物质量不合格，主张减少价款并驳回违约金',
+  facts:'2025年4月双方签订瓷砖采购合同，货款 38.6 万元。第二批货物到场后发现色差与开裂，我方在 7 日内书面提出异议并委托检测，结论为不合格。原告起诉主张全部货款及违约金。',
+  focus:[
+   {t:'货物质量是否符合约定',lv:'高',why:'质量是否合格决定我方能否主张减价，是本案核心。',basis:'第三方检测报告 E09 显示第二批抗折强度不达标，与合同约定的国标等级不符。',src:{law:'《中华人民共和国民法典》第五百八十二条',full:'履行不符合约定的，应当按照当事人的约定承担违约责任……受损害方根据标的的性质以及损失的大小，可以合理选择请求对方承担修理、重作、更换、退货、减少价款或者报酬等违约责任。',org:'全国人民代表大会',eff:'现行有效'}},
+   {t:'质量异议是否在检验期内提出',lv:'高',why:'原告必然主张我方未及时提出异议，需证明异议时间。',basis:'到货 2025-05-28，异议邮件 E10 发出于 2025-06-05，在合同约定的 10 日检验期内。',src:{law:'《中华人民共和国民法典》第六百二十一条',full:'当事人约定检验期限的，买受人应当在检验期限内将标的物的数量或者质量不符合约定的情形通知出卖人。',org:'全国人民代表大会',eff:'现行有效'}},
+   {t:'对账单能否视为认可货款',lv:'中',why:'原告庭前补充对账单 E11，主张我方已确认欠款金额。',basis:'对账单仅由业务员签字，未加盖公章，且签署时间早于检测结论。',src:{law:'《中华人民共和国民法典》第一百七十条',full:'执行法人或者非法人组织工作任务的人员，就其职权范围内的事项，以法人或者非法人组织的名义实施的民事法律行为，对法人或者非法人组织发生效力。',org:'全国人民代表大会',eff:'现行有效'}}
+  ],
+  ours:['以检测报告 E09 + 现场照片 E12 证明第二批货物不合格','以异议邮件 E10 证明在检验期内提出质量异议','主张就不合格部分减少价款，违约金因原告先违约不应支持'],
+  opp:[{d:'原告主张：对账单 E11 证明我方确认欠款 38.6 万元',c:'业务员无确认欠款权限，对账单未盖章，且不涉及质量问题的放弃。'},{d:'原告主张：检测为单方委托，不具证明力',c:'可当庭申请法院委托司法鉴定，并说明检测机构资质。'}],
+  late:['对 E11 质证时重点打「授权范围」与「签署时间早于检测」','当庭提出司法鉴定申请，防止检测报告被否定'],
+  adverse:[{tx:'送货单 E08 的签收栏写有「已验收」字样，对方会据此主张我方已认可质量。',ev:'E08',lv:'高',act:'说明签收时只能核对数量与外观，开裂属隐蔽瑕疵，且 8 日内已书面异议（E10）。'}],
+  risks:[{ic:'⚖',tx:'<b>检测报告证明力</b>：单方委托存在被质疑风险，建议准备鉴定申请。',lv:'中'},{ic:'▣',tx:'<b>业务员授权</b>：需提供岗位职责说明，否定其确认欠款的权限。',lv:'中'}],
+  claims:[{c:'第二批货物质量不合格',ev:['E09','E12']},{c:'异议在检验期内提出',ev:['E10']},{c:'合同约定质量标准',ev:['E07']},{c:'业务员无权确认欠款',ev:[],sg:'岗位职责说明 / 授权书'}]},
+ {id:'C3', no:'CASE-2026-003', type:'劳动争议', role:'原告', title:'王某诉某科技公司违法解除劳动合同纠纷', court:'某区人民法院', hearing:'2026-12-18 09:00', done:false, owner:'李律师', team:['演示律师'], dept:'劳动与人事部',
+  goal:'确认违法解除，主张赔偿金（2N）',
+  facts:'王某 2022 年 3 月入职，2026 年 7 月公司以「绩效不合格、不能胜任」为由解除劳动合同，未经培训或调岗。仲裁部分支持，双方均起诉。',
+  focus:[
+   {t:'解除是否符合「不能胜任」的法定程序',lv:'高',why:'用人单位以不能胜任解除，须经培训或调岗后仍不能胜任。',basis:'公司未提供培训、调岗记录，仅有一次绩效 C 的考核表 E16。',src:{law:'《中华人民共和国劳动合同法》第四十条',full:'劳动者不能胜任工作，经过培训或者调整工作岗位，仍不能胜任工作的，用人单位提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后，可以解除劳动合同。',org:'全国人民代表大会常务委员会',eff:'现行有效'}},
+   {t:'员工手册能否作为解除依据',lv:'中',why:'对方庭前补充员工手册 E17，主张规章制度已公示。',basis:'需审查制定是否经民主程序、是否向王某公示送达。',src:{law:'《中华人民共和国劳动合同法》第四条',full:'用人单位在制定、修改或者决定有关劳动报酬、工作时间……等直接涉及劳动者切身利益的规章制度或者重大事项时，应当经职工代表大会或者全体职工讨论……',org:'全国人民代表大会常务委员会',eff:'现行有效'}}
+  ],
+  ours:['以解除通知 E14 固定解除理由为「不能胜任」','以缺少培训 / 调岗证据主张程序违法','以工资流水 E15 计算 12 个月平均工资，主张 2N 赔偿金'],
+  opp:[{d:'对方主张：员工手册规定连续绩效 C 可解除',c:'手册签收页签署日期晚于解除日，且未经民主程序。'}],
+  late:['对 E17 重点质证签收时间与民主程序'],
+  adverse:[{tx:'劳动合同 E13 附件约定「连续两次绩效 C 可调岗降薪」，对方可能据此主张解除有制度依据。',ev:'E13',lv:'中',act:'约定内容是调岗降薪而非解除，且王某只有一次绩效 C。'}],
+  risks:[{ic:'⏳',tx:'<b>赔偿金基数</b>：需核对是否包含年终奖，避免基数被压低。',lv:'中'}],
+  claims:[{c:'劳动关系及入职时间',ev:['E13']},{c:'解除理由为不能胜任',ev:['E14']},{c:'平均工资基数',ev:['E15']},{c:'未经培训或调岗',ev:[],sg:'申请对方提交培训记录（举证责任在用人单位）'}]}
+];
+var BASE_EV = [
+ {id:'E01',c:'C1',name:'借条（原件扫描）',type:'书证',side:'我方',round:1,date:'2025-03-12',purpose:'证明双方存在借贷合意，借款 20 万元，约定 2025-09-30 归还',text:'今借到李*人民币贰拾万元整（¥200,000），于2025年9月30日前归还。借款人：张*，身份证号 110108********7890。',tags:['借条','借款合意','原件'],mask:4},
+ {id:'E02',c:'C1',name:'银行转账凭证',type:'书证',side:'我方',round:1,date:'2025-03-12',purpose:'证明 20 万元已实际交付给被告',text:'付款账户 6222 **** **** *123，收款人 张*，金额 200,000.00，附言：借款。',tags:['转账','款项交付','银行'],mask:3},
+ {id:'E03',c:'C1',name:'微信聊天及催收记录',type:'电子数据',side:'我方',round:1,date:'2025-10-08',purpose:'证明到期后多次催收，被告承诺「下月还钱」',text:'张*：「这个月手头紧，下月一定还钱。」李*：「借你的20万已经到期了。」',tags:['催收','微信','还款承诺'],mask:2},
+ {id:'E04',c:'C1',name:'催款律师函及签收回执',type:'书证',side:'我方',round:2,date:'2025-11-20',purpose:'证明原告主张权利，诉讼时效中断',text:'致张*：请于收函后 15 日内归还借款本金 20 万元。签收人：张*，签收日期 2025-11-22。',tags:['律师函','时效中断','催收'],mask:2},
+ {id:'E05',c:'C1',name:'被告提交：5 万元转账截图',type:'电子数据',side:'对方',round:2,date:'2026-11-18',late:true,purpose:'被告拟证明已归还部分借款 5 万元',text:'转账 50,000.00 元，收款人 李*，备注：货款，时间 2025-02-26。',tags:['还款','转账','截图'],mask:2,
+  op:{z:['有异议','p','截图非银行盖章流水'],h:['无异议','y',''],g:['有异议','n','备注为货款，早于借款日'],t:'对真实性有异议：截图非银行出具的盖章流水，无法核实；对关联性有异议：转账备注为「货款」，发生于 2025-02-26，早于本案借款日，与本案借款无关，不能证明被告已还款。'},opDone:true},
+ {id:'E18',c:'C1',name:'电话录音（方言，已转写）',type:'录音',side:'我方',round:2,date:'2025-12-05',pg:4,purpose:'证明被告认可欠款 20 万元未归还，诉讼时效再次中断',text:'[录音 03:12 · 方言转写，置信度 0.91] 张*：「那 20 万我肯定还，就是现在手上没钱，年后一定给你。」李*：「你都拖了两个多月了。」',tags:['录音','转写','自认','时效中断'],mask:1},
+ {id:'E19',c:'C1',name:'原告 2025 年银行流水（Excel 312 笔）',type:'财务流水',side:'我方',round:2,date:'2026-11-20',pg:6,purpose:'证明被告所称 5 万元系 2025-02-26 的货款往来，与本案借款无关',text:'流水已解析 312 笔。2025-02-26 收到 张* 50,000.00 元，摘要「货款」，对应 2025-02-20 销售合同；2025-03-12 转出 200,000.00 元至 张*，附言「借款」；借款后至今无张*入账记录。',tags:['银行流水','Excel','还款','货款'],mask:2},
+ {id:'E07',c:'C2',name:'瓷砖采购合同',type:'书证',side:'我方',round:1,date:'2025-04-02',purpose:'证明约定质量标准为国标一等品、检验期 10 日',text:'第六条 质量标准：符合 GB/T 4100 一等品。第八条 买方应于到货后 10 日内检验并书面提出异议。',tags:['合同','质量标准','检验期'],mask:3},
+ {id:'E08',c:'C2',name:'原告提交：送货单（3 份）',type:'书证',side:'对方',round:1,date:'2025-05-28',purpose:'原告拟证明已交付全部货物',text:'收货人 陈*，电话 139****2201，第二批 1,200 箱，收货日期 2025-05-28。',tags:['送货单','交付'],mask:2,
+  op:{z:['无异议','y',''],h:['无异议','y',''],g:['部分认可','p','仅证明交付'],t:'对真实性、合法性无异议；送货单仅能证明货物交付数量，不能证明货物质量合格，收货人签收不代表验收合格。'},opDone:true},
+ {id:'E09',c:'C2',name:'第三方质量检测报告',type:'鉴定意见',side:'我方',round:1,date:'2025-06-20',purpose:'证明第二批瓷砖抗折强度不达标',text:'样品编号 2025-0618-03，抗折强度 21.4MPa，低于标准值 27MPa，判定：不合格。',tags:['检测','质量','不合格'],mask:0},
+ {id:'E10',c:'C2',name:'质量异议邮件',type:'电子数据',side:'我方',round:1,date:'2025-06-05',purpose:'证明在 10 日检验期内书面提出质量异议',text:'发件人 wang***@example.com：第二批货物存在明显色差和开裂，请贵司于 3 日内派人核查。',tags:['异议','邮件','检验期'],mask:1},
+ {id:'E11',c:'C2',name:'原告补充：对账单',type:'书证',side:'对方',round:2,date:'2026-11-19',late:true,purpose:'原告拟证明我方确认欠款 38.6 万元',text:'截至 2025-06-01 未付货款 386,000 元。确认人：刘*（业务员签字，未盖章）。',tags:['对账单','欠款确认','庭前新增'],mask:1,
+  op:{z:['无异议','y',''],h:['有异议','p','超过举证期限'],g:['有异议','n','签字人无授权'],t:'对签名真实性无异议，但签字人刘某系业务员，无权代表公司确认欠款；对账单未加盖公章，签署时间早于质量检测结论，不能视为我方放弃质量抗辩。'},opDone:false},
+ {id:'E12',c:'C2',name:'现场照片（色差、开裂）',type:'电子数据',side:'我方',round:2,date:'2026-11-15',purpose:'直观证明第二批货物存在色差与开裂',text:'照片 18 张，拍摄于施工现场 2025-06-03，含地址水印（已脱敏）。',tags:['照片','质量','现场'],mask:1},
+ {id:'E13',c:'C3',name:'劳动合同',type:'书证',side:'我方',round:1,date:'2022-03-01',purpose:'证明劳动关系及入职时间',text:'甲方：某科技公司；乙方：王*，身份证号 3201**********2234；合同期限 2022-03-01 至 2027-02-28。',tags:['劳动合同','入职'],mask:2},
+ {id:'E14',c:'C3',name:'解除劳动合同通知书',type:'书证',side:'我方',round:1,date:'2026-07-15',purpose:'证明公司以「不能胜任」为由单方解除',text:'王*：因你 2026 年上半年绩效考核为 C，不能胜任工作，公司决定自 2026-07-15 起解除劳动合同。',tags:['解除','不能胜任','通知'],mask:1},
+ {id:'E15',c:'C3',name:'工资银行流水（12 个月）',type:'书证',side:'我方',round:1,date:'2026-07-10',purpose:'证明解除前 12 个月平均工资',text:'账户 6217 **** **** *556，月均入账 18,650.00 元。',tags:['工资','流水','赔偿基数'],mask:1},
+ {id:'E16',c:'C3',name:'对方提交：绩效考核表',type:'书证',side:'对方',round:1,date:'2026-06-30',purpose:'对方拟证明王某绩效不合格',text:'考核周期 2026H1，结果 C，考核人 赵*。',tags:['绩效','考核'],mask:1,
+  op:{z:['无异议','y',''],h:['无异议','y',''],g:['有异议','p','单次考核'],t:'仅为单次考核结果，不能证明「不能胜任」，且公司未提供培训或调岗记录，不满足法定解除条件。'},opDone:true},
+ {id:'E17',c:'C3',name:'对方补充：员工手册及签收记录',type:'书证',side:'对方',round:2,date:'2026-11-20',late:true,purpose:'对方拟证明规章制度已公示，连续绩效 C 可解除',text:'签收人 王*，签收日期 2026-07-20。第五章 第十二条 绩效 C 者公司有权解除。',tags:['员工手册','规章制度','庭前新增'],mask:1,
+  op:{z:['有异议','p','签收真实性待核'],h:['有异议','n','未经民主程序'],g:['有异议','n','签收晚于解除'],t:'签收日期为 2026-07-20，晚于解除日 2026-07-15，不能证明解除前已公示；对方未提供职工代表大会或全体职工讨论的记录，该手册不能作为解除依据。'},opDone:false}
+];
+var BASE_TL = {
+ C1:[{d:'2025-02-26',t:'被告向原告转账 5 万元',x:'摘要为「货款」，对应另一笔销售合同，发生在借款之前。',ev:['E19']},
+     {d:'2025-03-10',t:'借款协商',x:'张某微信提出借款 20 万元用于资金周转。',ev:['E03']},
+     {d:'2025-03-12',t:'出具借条并转账交付',x:'张某出具借条，李某当日银行转账 20 万元。',ev:['E01','E02'],key:1},
+     {d:'2025-09-30',t:'约定还款期届满',x:'借条约定还款日，张某未归还。',ev:['E01'],key:1},
+     {d:'2025-10-08',t:'首次催收',x:'微信催收，张某承诺下月还款。',ev:['E03']},
+     {d:'2025-11-20',t:'发送催款律师函',x:'诉讼时效中断。',ev:['E04'],fd:'签收回执形成于 2025-11-22'},
+     {d:'2025-12-05',t:'电话中被告承认欠款',x:'录音已转写，被告表示「年后一定给你」，时效再次中断。',ev:['E18'],key:1},
+     {d:'2026-09-15',t:'提起诉讼',x:'向某区人民法院起诉。',proc:1,key:1},
+     {d:'2026-11-18',t:'被告提交还款截图',x:'被告第一次补充证据（5 万元转账）。',ev:['E05'],proc:1},
+     {d:'2026-11-23',t:'开庭',x:'09:30 某区人民法院第 3 法庭。',proc:1,key:1,future:1}],
+ C2:[{d:'2025-04-02',t:'签订采购合同',x:'约定国标一等品，检验期 10 日。',ev:['E07'],key:1},
+     {d:'2025-05-28',t:'第二批货物送达',x:'1,200 箱到场，现场签收。',ev:['E08']},
+     {d:'2025-06-03',t:'发现色差与开裂',x:'施工现场拍照留存。',ev:['E12']},
+     {d:'2025-06-05',t:'书面提出质量异议',x:'到货后第 8 天，在检验期内。',ev:['E10'],key:1},
+     {d:'2025-06-20',t:'检测结论：不合格',x:'抗折强度低于标准值。',ev:['E09'],key:1},
+     {d:'2026-08-20',t:'原告起诉',x:'主张货款 38.6 万元及违约金。',proc:1},
+     {d:'2026-11-19',t:'原告补充对账单',x:'庭前补充证据，主张已确认欠款。',ev:['E11'],proc:1,key:1},
+     {d:'2026-12-10',t:'开庭',x:'14:00 某区人民法院。',proc:1,key:1,future:1}],
+ C3:[{d:'2022-03-01',t:'入职',x:'签订五年期劳动合同。',ev:['E13']},
+     {d:'2026-06-30',t:'绩效考核为 C',x:'2026 上半年考核结果。',ev:['E16']},
+     {d:'2026-07-15',t:'公司单方解除',x:'以不能胜任为由，未经培训或调岗。',ev:['E14'],key:1},
+     {d:'2026-07-20',t:'员工手册签收（对方主张）',x:'签收时间晚于解除日。',ev:['E17']},
+     {d:'2026-08-01',t:'申请劳动仲裁',x:'主张违法解除赔偿金。',proc:1},
+     {d:'2026-10-20',t:'仲裁裁决',x:'部分支持，双方均不服。',proc:1,key:1},
+     {d:'2026-11-20',t:'对方补充员工手册',x:'庭前补充证据。',ev:['E17'],proc:1},
+     {d:'2026-12-18',t:'开庭',x:'09:00 某区人民法院。',proc:1,key:1,future:1}]
+};
+// 待上传的样例文件（含虚构敏感信息）
+var RAWS = {
+ C1:{file:'借款补充协议.pdf',name:'借款补充协议（被告签字）',purpose:'证明被告确认收到 20 万元借款并承诺分期归还，反驳「投资款」抗辩',tags:['补充协议','还款承诺','借款合意'],
+  text:'借款补充协议\n出借人：李明，身份证号 110105198806123456，电话 13912345678\n借款人：张伟，身份证号 110108199002157890，电话 13812345678\n住址：北京市朝阳区建国路88号3单元502室\n收款账户：中国工商银行 6222021234567890123\n双方确认：借款人张伟于2025年3月12日收到借款人民币贰拾万元整，约定于2026年1月31日前分两期归还。',
+  items:{name:['李明','张伟'],id:['110105198806123456','110108199002157890'],phone:['13912345678','13812345678'],addr:['北京市朝阳区建国路88号3单元502室'],bank:['6222021234567890123']},code:{'李明':'出借人A','张伟':'借款人B'}},
+ C2:{file:'岗位职责说明.pdf',name:'业务员岗位职责说明',purpose:'证明业务员刘某无权代表公司确认欠款',tags:['岗位职责','授权范围','对账单'],
+  text:'岗位职责说明\n员工：刘洋，身份证号 320102199105163318，电话 13770011234\n岗位：销售业务员\n职责：客户拜访、订单跟进、送货协调。\n权限说明：无权代表公司签署对账、确认欠款或放弃任何权利。\n办公地址：南京市鼓楼区中山北路200号12楼',
+  items:{name:['刘洋'],id:['320102199105163318'],phone:['13770011234'],addr:['南京市鼓楼区中山北路200号12楼'],bank:[]},code:{'刘洋':'业务员C'}},
+ C3:{file:'培训记录查询回函.pdf',name:'公司人事部回函（无培训记录）',purpose:'证明公司未对王某进行培训或调岗',tags:['培训','调岗','程序违法'],
+  text:'人事部回函\n关于员工王磊（身份证号 320106199308082234，电话 15850506789）的培训记录查询：\n经查，2026年1月至7月期间，公司未安排该员工参加岗位培训，亦未调整其工作岗位。\n工资卡：招商银行 6217001234567890556',
+  items:{name:['王磊'],id:['320106199308082234'],phone:['15850506789'],addr:[],bank:['6217001234567890556']},code:{'王磊':'劳动者D'}}
+};
+var CAT = [{k:'name',l:'姓名'},{k:'id',l:'身份证号'},{k:'phone',l:'手机号'},{k:'addr',l:'住址'},{k:'bank',l:'银行账号'}];
+
+var CASES, EV, TL, S;
+function init(){
+  CASES = JSON.parse(JSON.stringify(BASE_CASES));
+  EV = JSON.parse(JSON.stringify(BASE_EV));
+  TL = JSON.parse(JSON.stringify(BASE_TL));
+  S = {view:'home', hist:[], cur:'C1', tl:null, tlGen:{}, tlF:'all', q:'', fCase:'all', fType:'全部', fSide:'全部', fLate:false, stTab:'focus', checked:{}, flagged:{}, mask:null, fresh:null, newFiles:['借条.jpg','银行转账凭证.pdf','微信催收记录.png'], role:'原告', lg:'code'};
+  S.user=loadUser(); if(!S.user)S.view='login';
+}
+
+// ================= 工具函数 =================
+var screen=document.getElementById('screen'), sheetEl=document.getElementById('sheet'), toastEl=document.getElementById('toast'), toastTimer;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show')},2300)}
+function C(id){return CASES.find(function(c){return c.id===id})}
+function E(id){return EV.find(function(e){return e.id===id})}
+function evOf(cid){return EV.filter(function(e){return e.c===cid})}
+function days(d){return Math.round((new Date(d.slice(0,10)+'T00:00:00')-TODAY)/864e5)}
+function lateOf(cid){return EV.filter(function(e){return e.late&&(!cid||e.c===cid)})}
+function pendingOp(cid){return EV.filter(function(e){return e.op&&!e.opDone&&(!cid||e.c===cid)})}
+function lv(l){return l==='高'?'hi':(l==='中'?'mid':'low')}
+function reEsc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function hl(s){if(!S.q)return s;return s.replace(new RegExp('('+reEsc(S.q)+')','gi'),'<mark>$1</mark>')}
+function setBar(t,back,act,actFn){document.getElementById('barTitle').textContent=t;document.getElementById('back').style.display=back?'block':'none';var a=document.getElementById('barAct');a.textContent=act||'';a.onclick=actFn||null}
+function setTabs(active){var hide=['new','mask','parse','login','rushing'].indexOf(S.view)>=0;document.getElementById('tabs').style.display=hide?'none':'flex';document.getElementById('phone').classList.toggle('notabs',hide);document.querySelectorAll('.tabs > div').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-tab')===active)});document.getElementById('evDot').style.display=pendingOp().length?'block':'none'}
+function setStep(s){document.querySelectorAll('.steps .s').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-s')===s)})}
+function go(v,keep){if(!keep&&S.view!==v)S.hist.push(S.view);S.view=v;render();screen.scrollTop=0}
+function goBack(){if(S.view==='timeline'&&S.tl){S.tl=null;render();return}var v=S.hist.pop()||'home';S.view=v;render()}
+function switchTab(t){S.hist=[];if(t==='timeline'&&S.view==='timeline'&&S.tl){S.tl=null}S.view=t;render();screen.scrollTop=0}
+function closeSheet(){sheetEl.style.display='none'}
+sheetEl.addEventListener('click',function(e){if(e.target===sheetEl)closeSheet()});
+function openSheet(title,html){sheetEl.style.display='flex';sheetEl.innerHTML='<div class="inner"><div class="hh"><h3>'+title+'</h3><span class="x" onclick="closeSheet()">×</span></div>'+html+'</div>'}
+
+function render(){
+  var v=S.view;
+  if(v==='home')renderHome(); else if(v==='new')renderNew(); else if(v==='mask')renderMask();
+  else if(v==='parse')renderParse(); else if(v==='evidence')renderEvidence(); else if(v==='timeline')renderTimeline();
+  else if(v==='strategy')renderStrategy(); else if(v==='report')renderReport();
+  else if(v==='login')renderLogin(); else if(v==='rushing')renderRushing(); else if(v==='respond')renderRespond();
+}
+
+
+// ================= 庭前快速应对：律师录入对方临时提交的证据 =================
+var FIRM={name:'华衡律师事务所',short:'华衡律所',plan:'律所版 · 演示空间'};
+var RUSH={
+ C1:{file:'被告补充证据（证人证言）.pdf',recv:'2026-11-22 18:40',ev:{id:'E06',name:'被告提交：证人李某某书面证言',type:'证人证言',purpose:'被告拟证明 20 万元系合伙投资款而非借款',tags:['证人证言','投资款','庭前新增']},
+  text:'证人证言\n证人：李建国，身份证号 110105197809083315，电话 13611112222\n住址：北京市海淀区学院路30号2单元601室\n证言：我听张伟说过，2025年3月李明转给他的20万元是两人合伙做生意的投资款，不是借款。\n证人与张伟系同事。',
+  items:{name:['李建国','张伟','李明'],id:['110105197809083315'],phone:['13611112222'],addr:['北京市海淀区学院路30号2单元601室'],bank:[]},code:{'李建国':'证人C','张伟':'借款人B','李明':'出借人A'},
+  op:{z:['有异议','n','证人未出庭'],h:['有异议','p','超过举证期限'],g:['有异议','n','传来证据'],t:'证人未出庭作证，书面证言不能单独作为认定事实的依据；证人与被告系同事，存在利害关系；证言内容为「听张某说」，属传来证据，证明力极低；且该证据在开庭前一天提交，已超过举证期限，请求法庭不予采纳。'},
+  impact:[{c:'借贷合意成立',before:'已具备',after:'受冲击',why:'对方用证人证言主张 20 万元是合伙投资款',counter:['E01','E03','E18']},{c:'款项性质为借款而非投资',before:'已具备',after:'需加强',why:'需要一组证据集中证明「借」的性质',counter:['E01','E02','E18']}],
+  adjust:[['新增','当庭明确不同意 E06 作为证据使用：超过举证期限，且证人未出庭'],['新增','申请证人出庭接受询问；证人不到庭时，书面证言不能单独作为定案依据'],['调整','把「借条写明借到 + 转账附言借款 + 录音中被告承认欠款」作为一组证据集中出示，回应投资款说法'],['不变','本金 20 万元及按 LPR 计算逾期利息的诉讼请求不变']],
+  todo:['打印书面质证意见（已生成）','开庭携带借条原件、手机原始微信记录、录音原始载体','准备询问证人的问题：何时、何地、听谁说的、与被告什么关系','如法院采纳该证据，当庭申请延长举证期限补充反证']},
+ C2:{file:'原告补充证据（监理情况说明）.pdf',recv:'2026-11-22 20:15',ev:{id:'E20',name:'原告提交：监理单位情况说明',type:'书证',purpose:'原告拟证明第二批瓷砖铺贴后无质量问题',tags:['监理','质量','庭前新增']},
+  text:'情况说明\n经现场查看，第二批瓷砖铺贴后无明显质量问题。\n监理：周建华，电话 13812349876\n某某工程监理有限公司（未盖章）\n日期：2026年11月20日',
+  items:{name:['周建华'],id:[],phone:['13812349876'],addr:[],bank:[]},code:{'周建华':'监理人员E'},
+  op:{z:['有异议','n','未盖章、无资质证明'],h:['有异议','p','超过举证期限'],g:['有异议','n','形成于诉讼期间'],t:'该说明未加盖监理单位公章，无法确认出具主体及资质；形成于 2026-11-20，属诉讼期间单方制作的材料，不能反映 2025 年到货验收时的状况；内容与第三方检测报告 E09 结论相矛盾；且在开庭前提交，超过举证期限，请求不予采纳。'},
+  impact:[{c:'第二批货物质量不合格',before:'已具备',after:'受冲击',why:'对方用监理说明否认质量问题',counter:['E09','E12','E10']}],
+  adjust:[['新增','当庭指出说明未盖章、形成于诉讼期间，证明力低于第三方检测报告'],['新增','如法院认为需要，当庭申请司法鉴定'],['不变','减少价款、驳回违约金的主张不变']],
+  todo:['打印书面质证意见','携带检测报告原件和检测机构资质证明','准备司法鉴定申请书']},
+ C3:{file:'被告补充证据（绩效面谈记录）.pdf',recv:'2026-11-22 21:05',ev:{id:'E21',name:'对方提交：绩效面谈记录',type:'书证',purpose:'对方拟证明曾安排王某参加培训，王某拒绝',tags:['面谈','培训','庭前新增']},
+  text:'绩效面谈记录\n时间：2026年5月10日\n面谈人：赵敏（HR），电话 13900001111\n员工：王磊\n内容：告知王磊可参加6月岗位培训，王磊表示不参加。\n员工签字：（空白）',
+  items:{name:['赵敏','王磊'],id:[],phone:['13900001111'],addr:[],bank:[]},code:{'赵敏':'人事F','王磊':'劳动者D'},
+  op:{z:['有异议','n','员工未签字'],h:['有异议','p','超过举证期限'],g:['有异议','n','告知不等于实施培训'],t:'记录员工签字栏空白，无法证明面谈真实发生；即使属实，也只是「告知可以参加培训」，不等于用人单位实际安排了培训；且该证据在开庭前提交，超过举证期限，请求不予采纳。'},
+  impact:[{c:'未经培训或调岗',before:'需补强',after:'受冲击',why:'对方主张曾安排培训被拒',counter:['E14']}],
+  adjust:[['新增','当庭指出员工未签字、内容只是告知'],['调整','要求对方提交培训通知、签到表等实际培训记录'],['不变','违法解除、主张 2N 赔偿金的诉请不变']],
+  todo:['打印书面质证意见','向当事人核实 2026 年 5 月是否有过面谈']}
+};
+RAWS.__rush={};
+function rushRaw(cid){var r=RUSH[cid];return {file:r.file,name:r.ev.name,purpose:r.ev.purpose,tags:r.ev.tags,text:r.text,items:r.items,code:r.code}}
+function startRush(cid){
+  if(!RUSH[cid]){toast('该案件暂无演示材料');return}
+  if(EV.some(function(e){return e.id===RUSH[cid].ev.id})){S.resp={cid:cid};S.hist=['home'];S.view='respond';render();toast('本轮证据已录入，显示应对方案');return}
+  RAWS['R_'+cid]=rushRaw(cid);
+  S.mask={ctx:'rush',cid:cid,raw:'R_'+cid,mode:'code',show:'after',on:{name:1,id:1,phone:1,addr:1,bank:1}};
+  S.hist=[S.view==='respond'?'home':S.view];S.view='mask';render();screen.scrollTop=0;
+}
+function rushConfirm(res){
+  var cid=S.mask.cid, r=RUSH[cid], c=C(cid);
+  var mine=evOf(cid), rd=Math.max.apply(null,mine.map(function(e){return e.round}))+1;
+  EV.push({id:r.ev.id,c:cid,name:r.ev.name,type:r.ev.type,side:'对方',round:rd,date:'2026-11-22',late:true,purpose:r.ev.purpose,text:res.plain.replace(/\n/g,' '),tags:r.ev.tags,mask:res.count,op:JSON.parse(JSON.stringify(r.op)),opDone:false});
+  var tl=TL[cid]; tl.splice(tl.length-1,0,{d:'2026-11-22',t:'对方开庭前补充证据（第 '+rd+' 轮）',x:r.ev.name.replace(/^.*：/,'')+'，律师 '+r.recv.slice(11)+' 收到并录入',ev:[r.ev.id],proc:1,key:1});
+  if(cid==='C1')tl.splice(4,0,{d:'2025-04 (日期不明)',t:'双方对款项性质说法冲突',x:'被告证人称 20 万元是合伙投资款，原告称是借款；证言所述事件无具体日期。',ev:['E06','E03'],conflict:1,fuzzy:1});
+  S.resp={cid:cid,round:rd}; S.hist=[]; S.view='rushing'; render();
+  var logs=['已脱敏 '+res.count+' 处，作为第 '+rd+' 轮证据入库','识别证据类型与证明目的','比对证据链：找出受冲击的主张','生成三性质证意见','对比上一轮策略，生成当庭应对清单'], i=0;
+  var t=setInterval(function(){var ds=document.querySelectorAll('.parse .log div');if(i<logs.length&&ds[i]){ds[i].textContent=logs[i];ds[i].classList.add('show');i++}else{clearInterval(t);setTimeout(function(){E(r.ev.id).opDone=true;if(S.view!=='rushing')return;S.view='respond';render();screen.scrollTop=0;toast('应对方案已生成，请逐条核对')},400)}},480);
+}
+function rushInstant(cid){
+  S.view='home';startRush(cid);var mk=S.mask,raw=RAWS[mk.raw],res=maskText(raw,mk,false),r=RUSH[cid];
+  rushConfirm(res);
+  var e=E(r.ev.id); if(e)e.opDone=true; S.view='respond'; render();
+}
+function renderRushing(){
+  setStep('rush');setTabs('');setBar('生成应对方案',false);
+  var c=C(S.resp.cid);
+  screen.innerHTML='<div class="parse"><div class="ring"></div><h3>正在生成庭前应对方案…</h3><p>'+c.title+'<br>开庭 '+c.hearing+'</p><div class="log"><div></div><div></div><div></div><div></div><div></div></div></div>';
+}
+function hoursLeft(c){var ms=new Date(c.hearing.replace(' ','T')+':00')-new Date('2026-11-22T21:30:00');return Math.max(0,Math.round(ms/36e5))}
+function renderRespond(){
+  setStep('rush');setTabs('strategy');setBar('庭前应对方案',true,'换案件',function(){pickCase('rush')});
+  var cid=S.resp.cid, c=C(cid), r=RUSH[cid], e=E(r.ev.id); if(!e){startRush(cid);return}
+  var chk=S.respChk||(S.respChk={});
+  var rounds=[]; evOf(cid).forEach(function(x){rounds[x.round]=(rounds[x.round]||0)+1});
+  screen.innerHTML=
+  '<div class="casebar"><div class="t">'+c.title+'</div><div class="m">开庭 '+c.hearing+' · 距开庭约 '+hoursLeft(c)+' 小时<br>本轮：第 '+e.round+' 轮 · 对方提交 · '+r.recv+' 收到</div></div>'+
+  '<div class="chips" style="margin:0 0 12px">'+rounds.map(function(n,i){return n?'<span class="'+(i===e.round?'on':'')+'">第 '+i+' 轮 · '+n+' 份</span>':''}).join('')+'</div>'+
+  '<div class="blk"><div class="h"><h4>① 本轮新证据 · 质证意见</h4><span class="bd hi">待律师核对</span></div>'+
+   '<div class="why"><b>'+e.id+' '+e.name+'</b><br>'+e.purpose+'</div>'+threeHtml(e.op)+'<div class="opin"><b>质证意见：</b>'+e.op.t+'</div>'+
+   '<div class="trace" onclick="openEv(\''+e.id+'\')">查看脱敏原文</div></div>'+
+  '<div class="blk"><div class="h"><h4>② 对我方主张的影响</h4><span class="bd mid">证据链已重算</span></div>'+
+   r.impact.map(function(m){return '<div class="risk"><span class="ic">!</span><span class="tx"><b>'+m.c+'</b>：<span class="bd ok">'+m.before+'</span> → <span class="bd hi">'+m.after+'</span><br>'+m.why+'<br><span style="color:var(--ok)">可用于反驳：</span>'+m.counter.map(function(id){var x=E(id);return '<span class="trace" style="display:inline;margin:0 4px 0 0" onclick="openEv(\''+id+'\')">'+id+(x?' '+x.name.replace(/^.*：/,'').slice(0,8):'')+'</span>'}).join('')+'</span></div>'}).join('')+'</div>'+
+  '<div class="blk"><div class="h"><h4>③ 策略调整（对比上一轮）</h4><span class="bd att">差异</span></div>'+
+   r.adjust.map(function(a){return '<div class="why" style="padding:4px 0"><span class="bd '+(a[0]==='新增'?'gold':(a[0]==='调整'?'mid':'low'))+'">'+a[0]+'</span> '+a[1]+'</div>'}).join('')+'</div>'+
+  '<div class="blk"><div class="h"><h4>④ 开庭前要做的事</h4><span class="bd low">'+Object.keys(chk).filter(function(k){return chk[k]&&k.indexOf(cid)===0}).length+' / '+r.todo.length+'</span></div>'+
+   r.todo.map(function(t,i){var k=cid+'_'+i;return '<label class="agree" style="margin:6px 0;color:#2A3440;font-size:12.5px"><input type="checkbox" '+(chk[k]?'checked':'')+' onchange="S.respChk[\''+k+'\']=this.checked;renderRespond()"><span>'+t+'</span></label>'}).join('')+'</div>'+
+  '<div class="disc">⚠ AI 生成初稿，律师核对后采纳。采纳后写入本案庭审策略和策略报告，并按律所归档。</div>'+
+  '<button class="primary" onclick="adoptRush()">采纳并写入庭审策略</button>'+
+  '<button class="ghost" onclick="copyText(respText(),\'应对清单已复制\')">复制应对清单（发给团队）</button>';
+}
+function adoptRush(){
+  var cid=S.resp.cid, c=C(cid), r=RUSH[cid];
+  r.adjust.forEach(function(a){if(a[0]!=='不变'&&c.late.indexOf(a[1])<0)c.late.unshift(a[1])});
+  if(!c.opp.some(function(o){return o.d.indexOf(r.ev.id)>=0}))c.opp.unshift({d:'对方开庭前补充 '+r.ev.id+'：'+r.ev.purpose.replace(/^.*拟证明/,'主张'),c:r.adjust[0][1]});
+  S.cur=cid;S.stTab='attack';S.hist=['respond'];S.view='strategy';render();screen.scrollTop=0;toast('已写入庭审策略 · 攻防策略');
+}
+function respText(){var cid=S.resp.cid,c=C(cid),r=RUSH[cid],e=E(r.ev.id);return '【庭前应对】'+c.title+'\n开庭：'+c.hearing+'\n本轮新证据：'+e.id+' '+e.name+'\n质证意见：'+e.op.t.replace(/<[^>]+>/g,'')+'\n\n受影响的主张：\n'+r.impact.map(function(m){return '· '+m.c+'：'+m.before+' → '+m.after+'；反驳证据 '+m.counter.join('、')}).join('\n')+'\n\n策略调整：\n'+r.adjust.map(function(a){return '· ['+a[0]+'] '+a[1]}).join('\n')+'\n\n开庭前要做：\n'+r.todo.map(function(t,i){return (i+1)+'. '+t}).join('\n')}
+// ================= 律所空间 =================
+function myCases(){return S.scope==='all'?CASES:CASES.filter(function(c){return !c.owner||c.owner===(S.user&&S.user.name)||c.owner==='演示律师'&&S.user&&S.user.name.indexOf('律师')>=0})}
+function openFirm(){
+  openSheet(FIRM.name,
+   '<div class="kv"><div class="k">当前空间</div><div class="v">'+FIRM.name+'（'+FIRM.plan+'）<br>'+(S.user?S.user.name:'')+' · 承办律师</div></div>'+
+   '<div class="kv"><div class="k">采购与席位（由律所购买，律师使用）</div><div class="v">版本：律所专业版 · 按席位年付<br>席位：已用 <b>8</b> / 10（律师 6 · 助理 2）<br>有效期至 2027-11-30 · 管理员：律所行政 王女士</div></div>'+
+   '<div class="kv"><div class="k">归档方式</div><div class="v">材料按「律所 → 部门 → 案件 → 证据轮次 → 证据」归档在律所空间，不存在个人账号下。律师离职或换人承办，案件跟着律所走，可直接交接。</div></div>'+
+   '<table class="mt"><tr><th>角色</th><th>能做什么</th></tr>'+
+   [['律所管理员 / 主任','管理成员与部门；查看全所案件；审批结案归档'],['承办律师','创建和编辑自己承办的案件；生成策略；导出报告'],['协办律师','查看、编辑被加入的案件'],['律师助理','上传与整理材料；不能导出报告']].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>'}).join('')+'</table>'+
+   '<div class="kv" style="margin-top:10px"><div class="k">数据存放</div><div class="v">标准版：律所专属空间，与其他律所数据隔离、加密存储。<br>私有化版：整套部署在律所自己的服务器。<br>两种方式下，含个人信息的原件都先在本地脱敏。</div></div>'+
+   '<div class="kv"><div class="k">留痕与归档</div><div class="v">谁在什么时间上传、查看、导出了什么都有记录；结案后整案转为只读归档，按律所规定期限保存。</div></div>');
+}
+
+// ================= 1 案件首页 =================
+function caseCard(c,opts){
+  var d=days(c.hearing), n=evOf(c.id).length, lt=lateOf(c.id).length;
+  return '<div class="case'+(opts&&opts.sel?' sel':'')+'" onclick="'+(opts&&opts.click?opts.click:'openCase(\''+c.id+'\')')+'">'+
+   '<div class="dt'+(d<=1?' soon':'')+'"><b>'+c.hearing.slice(5,10)+'</b><span>'+(d<=1?'明天开庭':'还有 '+d+' 天')+'</span></div>'+
+   '<div class="tt">'+c.title+'</div>'+
+   '<div class="mt"><span>'+c.no+'</span><span class="bd '+(c.role==='原告'?'att':'def')+'">'+c.role+'</span><span class="bd low">'+c.type+'</span>'+(c.done?'<span class="bd ok">策略已生成</span>':'<span class="bd mid">待生成策略</span>')+'</div>'+
+   (c.owner?'<div class="mt" style="margin-top:3px">承办 '+c.owner+(c.team&&c.team.length?' · 协办 '+c.team.join('、'):'')+' · '+(c.dept||'')+'</div>':'')+
+   '<div class="ft"><span class="cd">'+(c.court||'')+' · '+c.hearing.slice(11,16)+' 开庭</span><span class="cd">证据 '+n+(lt?' · <b>对方庭前 '+lt+'</b>':'')+'</span></div>'+
+  '</div>';
+}
+function renderHome(){
+  setStep('home');setTabs('home');setBar('证目',false,'＋ 新建',function(){go('new')});
+  var byH=function(a,b){return a.hearing.localeCompare(b.hearing)};
+  var nx=CASES.slice().sort(byH)[0];
+  var list=(S.scope==='all'?CASES:CASES.filter(function(c){return c.owner!=='李律师'})).filter(function(c){return c.id!==nx.id}).sort(byH);
+  var d=days(nx.hearing), gap=(nx.claims||[]).filter(function(x){return !x.ev.length}).length, po=pendingOp(nx.id).length, ad=(nx.adverse||[]).length; if(!nx.court)nx.court='';
+  var todo=pendingOp().slice().sort(function(a,b){return C(a.c).hearing.localeCompare(C(b.c).hearing)});
+  screen.innerHTML=
+  '<div class="hd"><span onclick="openFirm()" style="cursor:pointer">'+FIRM.short+' ▾ · '+(S.user?S.user.name:'访客')+'</span><span>11 月 22 日 周日 · <a onclick="logout()">退出</a></span></div>'+
+  '<div class="next" onclick="openCase(\''+nx.id+'\')"><div class="nl">最近开庭</div>'+
+   '<div class="nt"><b class="'+(d<=1?'soon':'')+'">'+(d<=1?'明天':d+' 天后')+'</b>'+nx.hearing.slice(11,16)+'</div>'+
+   '<div class="nc">'+nx.title+'</div><div class="nm">'+nx.court+' · 我方'+nx.role+'</div>'+
+   '<div class="ns"><span class="'+(po?'on':'')+'"><b>'+po+'</b>份待质证</span><span class="'+(gap?'on':'')+'"><b>'+gap+'</b>项需补强</span><span class="'+(ad?'on':'')+'"><b>'+ad+'</b>个不利点</span><i>›</i></div></div>'+
+  '<div class="alert" onclick="pickCase(\'rush\')"><div class="t"><b>对方开庭前突然交了证据？</b>拍照或上传 → 自动脱敏 → 几分钟内出质证意见和当庭应对清单</div><span class="go">录入 ›</span></div>'+
+  (todo.length?'<div class="sec">待出质证意见<span class="n">'+todo.length+'</span></div>'+todo.map(function(e){var c=C(e.c);return '<div class="trow" onclick="openEv(\''+e.id+'\')"><span class="tid">'+e.id+'</span><span class="ttx"><b>'+e.name+'</b><em>'+c.type+' · '+(e.late?'对方庭前提交':'第 '+e.round+' 轮')+' · 开庭 '+c.hearing.slice(5,10)+'</em></span><span class="tgo">›</span></div>'}).join(''):'')+
+  '<div class="sec">其他案件<span class="n">'+list.length+'</span></div>'+
+  '<div class="seg sm" style="margin-bottom:4px"><button class="'+(S.scope!=='all'?'on':'')+'" onclick="S.scope=\'mine\';renderHome()">我参与的</button><button class="'+(S.scope==='all'?'on':'')+'" onclick="S.scope=\'all\';renderHome()">本所全部</button></div>'+
+  list.map(function(c){return caseCard(c)}).join('');
+}
+function openCase(id){
+  S.cur=id;S.hist=['home'];S.view='strategy';render();screen.scrollTop=0;
+}
+
+// ================= 2 新建案件 =================
+function renderNew(){
+  setStep('mask');setTabs('');setBar('新建案件',true);
+  screen.innerHTML=
+  '<div class="brand"><div class="lg">策</div><h2>新建案件</h2><p>用大白话描述案情，上传材料后先脱敏，再生成策略</p></div>'+
+  '<div class="field"><label>案由 / 案件类型</label><select id="fType"><option>民间借贷纠纷</option><option>买卖合同纠纷</option><option>劳动争议</option><option>离婚纠纷</option><option>交通事故人身损害赔偿</option></select></div>'+
+  '<div class="field"><label>我方诉讼地位与目标</label><div class="seg">'+['原告','被告','第三人'].map(function(r){return '<button class="'+(S.role===r?'on':'')+'" onclick="S.role=\''+r+'\';renderNew()">'+r+'</button>'}).join('')+'</div><input type="text" id="fGoal" value="主张返还借款本金 15 万元及逾期利息" style="margin-top:10px;border-top:1px solid #EDF0F2;padding-top:10px"></div>'+
+  '<div class="field"><label>归档与团队</label><select id="fDept"><option>民商事争议解决部</option><option>劳动与人事部</option><option>公司与合规部</option></select><div class="up" style="margin-top:10px"><span class="filechip">承办：'+(S.user?S.user.name:'')+'</span><span class="filechip">协办：助理 陈晓</span><span class="upbtn">＋ 添加成员</span></div></div>'+
+  '<div class="field"><label>案件事实描述</label><textarea id="fFacts">2025年6月，朋友刘某以装修为由向我借款15万元，我通过银行转账交付，刘某出具借条，约定2026年6月归还。到期后多次催收未还。</textarea></div>'+
+  '<div class="field"><label>案件材料</label><div class="up">'+S.newFiles.map(function(f){return '<span class="filechip">▣ '+f+'</span>'}).join('')+'<span class="upbtn" onclick="addNewFile()">＋ 上传材料</span></div></div>'+
+  '<div class="hint">● 上传后自动识别并脱敏：姓名、身份证号、手机号、住址、银行账号。原文仅本机加密留存，不进入模型。</div>'+
+  '<button class="primary" onclick="newToMask()">下一步：脱敏核对</button>';
+}
+function addNewFile(){if(S.newFiles.length>=5){toast('演示最多添加 5 份材料');return}S.newFiles.push('证据材料'+(S.newFiles.length+1)+'.pdf');renderNew();toast('已添加材料（演示）')}
+function newToMask(){
+  S.newCase={dept:(document.getElementById('fDept')||{}).value,type:document.getElementById('fType').value,goal:document.getElementById('fGoal').value,facts:document.getElementById('fFacts').value};
+  S.mask={ctx:'new',cid:'C1',mode:'mask',show:'after',on:{name:1,id:1,phone:1,addr:1,bank:1}};
+  go('mask');
+}
+
+// ================= 3 脱敏 =================
+function startUpload(cid){S.mask={ctx:'lib',cid:cid,mode:'mask',show:'after',on:{name:1,id:1,phone:1,addr:1,bank:1}};S.hist.push(S.view);S.view='mask';render();screen.scrollTop=0}
+function repl(cat,v,i,mode,raw){
+  if(mode==='code'){ if(cat==='name')return raw.code[v]||('当事人'+(i+1)); return '['+({id:'身份证号',phone:'电话',addr:'住址',bank:'账户'})[cat]+'#'+(i+1)+']'; }
+  if(mode==='gen'){ if(cat==='name')return v[0]+'某'; if(cat==='addr'){var m=v.match(/^(.*?[市])(.*?[区县])/);return m?m[1]+m[2]:'[住址]'} return '['+({id:'身份证号',phone:'手机号',bank:'银行账号'})[cat]+']'; }
+  if(cat==='name')return v[0]+new Array(v.length).join('*');
+  if(cat==='id')return v.slice(0,6)+'********'+v.slice(-4);
+  if(cat==='phone')return v.slice(0,3)+'****'+v.slice(-4);
+  if(cat==='addr'){var m2=v.match(/^(.*?[市])(.*?[区县])/);return (m2?m2[1]+m2[2]:'')+'****'}
+  if(cat==='bank')return v.slice(0,4)+' **** **** *'+v.slice(-3);
+  return v;
+}
+function maskText(raw,mk,showOrig){
+  var pairs=[];
+  CAT.forEach(function(ct){ if(!mk.on[ct.k])return; (raw.items[ct.k]||[]).forEach(function(v,i){pairs.push({v:v,r:repl(ct.k,v,i,mk.mode,raw)})}) });
+  pairs.sort(function(a,b){return b.v.length-a.v.length});
+  var t=raw.text, toks=[];
+  pairs.forEach(function(p){ t=t.split(p.v).join('\u0001'+toks.length+'\u0002'); toks.push(p); });
+  t=t.replace(/[<>]/g,'');
+  t=t.replace(/\u0001(\d+)\u0002/g,function(_,n){var p=toks[+n];return showOrig?'<span class="o">'+p.v+'</span>':'<span class="m">'+p.r+'</span>'});
+  return {html:t,count:(function(){var c=0;pairs.forEach(function(p){c+=raw.text.split(p.v).length-1});return c})(),plain:t.replace(/<[^>]+>/g,'')};
+}
+function renderMask(){
+  setStep(S.mask&&S.mask.ctx==='rush'?'rush':'mask');setTabs('');setBar(S.mask&&S.mask.ctx==='rush'?'录入对方新证据':'证据脱敏',true);
+  var mk=S.mask, raw=RAWS[mk.raw||mk.cid], c=C(mk.cid), total=0, cats=0;
+  CAT.forEach(function(ct){var n=(raw.items[ct.k]||[]).length;if(n){cats++;raw.items[ct.k].forEach(function(v){total+=raw.text.split(v).length-1})}});
+  var res=maskText(raw,mk,mk.show==='before');
+  screen.innerHTML=
+  '<div class="mhead"><div class="f"><b>▣ '+(mk.ctx==='new'?'借条.jpg 等 '+S.newFiles.length+' 份材料':raw.file)+'</b><span class="bd ok">OCR 完成</span></div>'+
+   '<div class="s">'+(mk.ctx!=='new'?'归属案件：'+c.title+'<br>':'以下展示其中 1 份的识别结果<br>')+(mk.ctx==='rush'?'提交方：<b style="color:var(--def)">对方</b> · 收到时间 '+RUSH[mk.cid].recv+' · 开庭 '+c.hearing+'<br>':'')+'识别到 <b>'+cats+' 类 '+total+' 处</b>敏感信息，已默认全部脱敏</div></div>'+
+  '<div class="field"><label>脱敏方式</label><div class="seg sm">'+[['mask','掩码 138****5678'],['code','代号 当事人A'],['gen','泛化 张某']].map(function(m){return '<button class="'+(mk.mode===m[0]?'on':'')+'" onclick="S.mask.mode=\''+m[0]+'\';renderMask()">'+m[1]+'</button>'}).join('')+'</div></div>'+
+  '<div class="field" style="padding:4px 14px"><label style="margin:10px 0 0">识别结果（可逐类关闭）</label>'+
+   CAT.filter(function(ct){return (raw.items[ct.k]||[]).length}).map(function(ct){var vs=raw.items[ct.k];return '<div class="cat"><div class="l"><b>'+ct.l+'<em>'+vs.length+' 项</em></b><div>'+vs[0]+' → '+(mk.on[ct.k]?repl(ct.k,vs[0],0,mk.mode,raw):'不脱敏')+'</div></div><div class="sw '+(mk.on[ct.k]?'on':'')+'" onclick="S.mask.on.'+ct.k+'=!S.mask.on.'+ct.k+';renderMask()"></div></div>'}).join('')+
+  '</div>'+
+  '<div class="seg sm" style="margin-top:4px"><button class="'+(mk.show==='after'?'on':'')+'" onclick="S.mask.show=\'after\';renderMask()">脱敏后预览</button><button class="'+(mk.show==='before'?'on':'')+'" onclick="S.mask.show=\'before\';renderMask()">原文对照</button></div>'+
+  '<div class="doc">'+res.html+'</div>'+
+  '<div class="lock">◆ 原文加密保存在本机，仅律师本人可解密查看；送入 AI 分析、证据库检索、导出报告均使用脱敏后文本。每次脱敏留有操作记录。</div>'+
+  '<button class="primary" onclick="confirmMask()">'+(mk.ctx==='new'?'确认脱敏，生成案件策略':(mk.ctx==='rush'?'确认脱敏，生成应对方案':'确认脱敏并存入证据库'))+'</button>';
+}
+function confirmMask(){
+  var mk=S.mask, raw=RAWS[mk.raw||mk.cid], res=maskText(raw,mk,false);
+  if(mk.ctx==='rush'){rushConfirm(res);return}
+  if(mk.ctx==='lib'){
+    var mine=evOf(mk.cid), rd=Math.max.apply(null,mine.map(function(e){return e.round}))+1;
+    var nid='E'+(EV.length+1<10?'0':'')+(EV.length+1);
+    EV.push({id:nid,c:mk.cid,name:raw.name,type:'书证',side:'我方',round:rd,date:'2026-11-22',purpose:raw.purpose,text:res.plain.replace(/\n/g,' '),tags:raw.tags,mask:res.count});
+    var cl=C(mk.cid).claims.find(function(x){return !x.ev.length}); if(cl){cl.ev.push(nid);}
+    TL[mk.cid].splice(TL[mk.cid].length-1,0,{d:'2026-11-22',t:'我方补充证据',x:raw.name+'（已脱敏 '+res.count+' 处）',ev:[nid],proc:1});
+    S.fresh=nid; S.q=''; S.fCase=mk.cid; S.fType='全部'; S.fSide='全部'; S.fLate=false; S.hist=[]; S.view='evidence'; render(); screen.scrollTop=0;
+    toast('已脱敏 '+res.count+' 处，作为第 '+rd+' 轮证据入库');
+  } else {
+    var nc=JSON.parse(JSON.stringify(C('C1')));
+    nc.id='C4'; nc.no='CASE-2026-004'; nc.owner='演示律师'; nc.team=['助理 陈晓']; nc.dept=S.newCase.dept||'民商事争议解决部'; nc.title='新建 · 刘某借款纠纷（'+S.newCase.type+'）'; nc.type=S.newCase.type; nc.role=S.role==='第三人'?'第三人':S.role; nc.goal=S.newCase.goal; nc.facts=S.newCase.facts; nc.hearing='2027-01-12 09:30'; nc.done=true;
+    nc.claims=[{c:'借贷合意成立',ev:['E90']},{c:'款项已交付 15 万元',ev:['E91']},{c:'到期未还、已催收',ev:['E92']},{c:'借条签名真实',ev:[],sg:'原件当庭核对'}];
+    nc.ours=['以「借条 E90 + 转账凭证 E91」证明借贷合意与交付','以「微信催收记录 E92」证明到期未还','主张本金 15 万元及逾期利息'];
+    nc.opp=[{d:'可能抗辩：款项为装修工程款',c:'借条载明「借到」，转账附言为「借款」。'},{d:'可能抗辩：否认借条签名',c:'出示原件，必要时申请笔迹鉴定。'}];
+    nc.late=['如对方庭前补充证据，上传后可一键生成质证意见'];
+    CASES=CASES.filter(function(x){return x.id!=='C4'}); CASES.unshift(nc);
+    EV=EV.filter(function(e){return e.c!=='C4'});
+    var nm=S.newFiles;
+    EV.push({id:'E90',c:'C4',name:nm[0].replace(/\.\w+$/,''),type:'书证',side:'我方',round:1,date:'2025-06-08',purpose:'证明借贷合意，借款 15 万元',text:'今借到 [出借人A] 人民币壹拾伍万元整，借款人 刘*。',tags:['借条','新建案件'],mask:3});
+    EV.push({id:'E91',c:'C4',name:(nm[1]||'转账凭证').replace(/\.\w+$/,''),type:'书证',side:'我方',round:1,date:'2025-06-08',purpose:'证明 15 万元已交付',text:'付款账户 6222 **** **** *123，收款人 刘*，金额 150,000.00。',tags:['转账','新建案件'],mask:2});
+    EV.push({id:'E92',c:'C4',name:(nm[2]||'催收记录').replace(/\.\w+$/,''),type:'电子数据',side:'我方',round:1,date:'2026-07-02',purpose:'证明到期后催收',text:'刘*：「再宽限一个月。」',tags:['催收','新建案件'],mask:1});
+    TL.C4=[{d:'2025-06-08',t:'出具借条并转账',x:'借款 15 万元。',ev:['E90','E91'],key:1},{d:'2026-06-30',t:'约定还款期届满',x:'未归还。',key:1},{d:'2026-07-02',t:'催收',x:'对方请求宽限。',ev:['E92']},{d:'2027-01-12',t:'开庭（拟）',x:'待法院排期。',proc:1,key:1,future:1}];
+    S.cur='C4'; S.checked={}; S.flagged={}; S.stTab='focus';
+    startParse(res.count+4);
+  }
+}
+
+// ================= 解析动画 =================
+function startParse(mn){
+  S.hist=[]; S.view='parse'; render();
+  var logs=['读取材料，已完成脱敏（遮蔽 '+(mn||9)+' 处敏感信息）…','抽取时间节点，生成案件时间线…','证据链与证据目录自动匹配…','定位争议焦点，召回权威法条与类案…','生成攻防路径、质证意见与风险提示…'], i=0;
+  var t=setInterval(function(){var ds=document.querySelectorAll('.parse .log div');if(i<logs.length&&ds[i]){ds[i].textContent=logs[i];ds[i].classList.add('show');i++}else{clearInterval(t);setTimeout(function(){C(S.cur).done=true;S.tlGen[S.cur]=1;S.view='strategy';render();toast('策略草案已生成，请逐条核对')},450)}},520);
+}
+function renderParse(){
+  setStep('strategy');setTabs('');setBar('AI 解析中',false);
+  screen.innerHTML='<div class="parse"><div class="ring"></div><h3>正在分析案件…</h3><p>将脱敏后的材料整理成可审查的策略初稿</p><div class="log"><div></div><div></div><div></div><div></div><div></div></div></div>';
+}
+
+// ================= 4 证据库（检索） =================
+function goEvidence(o){S.hist=[];S.q='';S.fCase=o.c||'all';S.fType='全部';S.fSide='全部';S.fLate=!!o.late;S.fresh=null;S.view='evidence';render();screen.scrollTop=0;if(o.focus){setTimeout(function(){var i=document.getElementById('q');i&&i.focus()},50)}}
+function renderEvidence(){
+  setStep('evidence');setTabs('evidence');setBar('证据库',false,'＋ 上传',function(){pickCase('upload')});
+  var types=['全部','书证','电子数据','录音','财务流水','证人证言','鉴定意见'];
+  screen.innerHTML=
+  '<div class="sbox"><span>⌕</span><input id="q" placeholder="搜索名称、证明目的、原文、标签、编号" value="'+S.q+'" oninput="S.q=this.value.trim();renderEvList()"><span class="clr" id="clr" onclick="S.q=\'\';document.getElementById(\'q\').value=\'\';renderEvList()" style="display:'+(S.q?'inline':'none')+'">✕</span></div>'+
+  '<div class="hot" id="hot"></div>'+
+  '<div class="chips">'+[['all','全部案件']].concat(CASES.map(function(c){return [c.id,c.no.slice(-3)+' '+c.type]})).map(function(x){return '<span class="'+(S.fCase===x[0]?'on':'')+'" onclick="S.fCase=\''+x[0]+'\';renderEvidence()">'+x[1]+'</span>'}).join('')+'</div>'+
+  '<div class="chips">'+types.map(function(t){return '<span class="'+(S.fType===t?'on':'')+'" onclick="S.fType=\''+t+'\';renderEvidence()">'+t+'</span>'}).join('')+
+   ['我方','对方'].map(function(t){return '<span class="'+(S.fSide===t?'on':'')+'" onclick="S.fSide=(S.fSide===\''+t+'\'?\'全部\':\''+t+'\');renderEvidence()">'+t+'提交</span>'}).join('')+
+   '<span class="late '+(S.fLate?'on':'')+'" onclick="S.fLate=!S.fLate;renderEvidence()">仅看庭前新增</span></div>'+
+  '<div id="evlist"></div>';
+  renderEvList();
+}
+function evMatch(e){
+  if(S.fCase!=='all'&&e.c!==S.fCase)return false;
+  if(S.fType!=='全部'&&e.type!==S.fType)return false;
+  if(S.fSide!=='全部'&&e.side!==S.fSide)return false;
+  if(S.fLate&&!e.late)return false;
+  if(!S.q)return true;
+  var q=S.q.toLowerCase(), c=C(e.c);
+  if(q==='庭前')return !!e.late;
+  if(q==='流水')q='银行流水';
+  return [e.id,e.name,e.purpose,e.text,e.tags.join(' '),e.type,c.title,c.no].join(' ').toLowerCase().indexOf(q)>=0;
+}
+function renderEvList(){
+  var box=document.getElementById('evlist'); if(!box)return;
+  document.getElementById('clr').style.display=S.q?'inline':'none';
+  document.getElementById('hot').style.display=S.q?'none':'flex';
+  var list=EV.filter(evMatch).sort(function(a,b){return (b.id===S.fresh)-(a.id===S.fresh)||(b.late?1:0)-(a.late?1:0)||a.id.localeCompare(b.id)});
+  var masked=list.filter(function(e){return e.mask>0}).length;
+  if(!list.length){box.innerHTML='<div class="empty">没有找到与「'+S.q+'」相关的证据<br>试试换个关键词，或清除筛选条件</div>';return}
+  box.innerHTML='<div class="cnt"><span>'+(S.q?'搜索「'+S.q+'」':'')+'共 '+list.length+' 份 · 已脱敏 '+masked+' 份</span><span>按庭前新增优先</span></div>'+
+  list.map(function(e){
+    var c=C(e.c), inText=S.q&&e.text.toLowerCase().indexOf(S.q.toLowerCase())>=0&&e.name.toLowerCase().indexOf(S.q.toLowerCase())<0;
+    return '<div class="ev'+(e.id===S.fresh?' fresh':'')+'" onclick="openEv(\''+e.id+'\')">'+
+     '<div class="r1"><div class="nm"><span class="id">'+e.id+'</span>'+hl(e.name)+'</div>'+(e.id===S.fresh?'<span class="bd gold">刚入库</span>':(e.late?'<span class="bd hi">庭前新增</span>':''))+'</div>'+
+     '<div class="ps">'+hl(e.purpose)+'</div>'+
+     (inText?'<div class="snip">原文命中：…'+hl(e.text.slice(Math.max(0,e.text.toLowerCase().indexOf(S.q.toLowerCase())-14),e.text.toLowerCase().indexOf(S.q.toLowerCase())+30))+'…</div>':'')+
+     '<div class="tg"><span class="bd low">'+e.type+'</span><span class="bd '+(e.side==='我方'?'att':'def')+'">'+e.side+'</span><span class="bd low">第 '+e.round+' 轮</span>'+(e.mask?'<span class="bd ok">已脱敏 '+e.mask+' 处</span>':'')+(e.op?(e.opDone?'<span class="bd ok">已出质证意见</span>':'<span class="bd mid">待质证</span>'):'')+'</div>'+
+     '<div class="src">'+c.no+' · '+c.title+' · '+e.date+'</div></div>';
+  }).join('');
+}
+function threeHtml(op){return '<div class="three">'+[['真实性',op.z],['合法性',op.h],['关联性',op.g]].map(function(x){return '<div><b>'+x[0]+'</b><span class="'+x[1][1]+'">'+x[1][0]+'</span></div>'}).join('')+'</div>'}
+function openEv(id){
+  var e=E(id), c=C(e.c), claim=c.claims.filter(function(x){return x.ev.indexOf(id)>=0}).map(function(x){return x.c});
+  openSheet(e.id+' · '+e.name,
+   '<div class="tg" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px"><span class="bd low">'+e.type+'</span><span class="bd '+(e.side==='我方'?'att':'def')+'">'+e.side+'提交</span><span class="bd low">第 '+e.round+' 轮 · '+e.date+'</span>'+(e.late?'<span class="bd hi">庭前新增</span>':'')+(e.mask?'<span class="bd ok">已脱敏 '+e.mask+' 处</span>':'')+'</div>'+
+   '<div class="kv"><div class="k">所属案件</div><div class="v">'+c.title+'（'+c.no+'）</div></div>'+
+   '<div class="kv"><div class="k">证明目的</div><div class="v">'+e.purpose+'</div></div>'+
+   (claim.length?'<div class="kv"><div class="k">证据链 · 对应主张</div><div class="v">'+claim.map(function(x){return '▸ '+x}).join('<br>')+'</div></div>':'')+
+   '<div class="kv"><div class="k">识别原文（脱敏后）</div><div class="v" style="font-size:12.5px">'+e.text+'</div></div>'+
+   (e.op?'<div class="kv" id="opbox"><div class="k">质证意见</div>'+(e.opDone?threeHtml(e.op)+'<div class="opin"><b>意见：</b>'+e.op.t+'</div>':'<div class="v" style="color:var(--muted)">尚未生成。对方于 '+e.date+' 提交，距开庭仅 '+days(c.hearing.slice(0,10))+' 天。</div><button class="genbtn" onclick="genOp(\''+id+'\',\'sheet\')">✦ 一键生成质证意见</button>')+'</div>':''));
+}
+function genOp(id,where){
+  var host=where==='sheet'?document.getElementById('opbox'):document.getElementById('op_'+id);
+  var btn=host&&host.querySelector('.genbtn'); if(btn){btn.innerHTML='<span class="mini"></span>正在比对己方证据与法条…';btn.disabled=true}
+  setTimeout(function(){E(id).opDone=true; if(where==='sheet'){openEv(id); if(S.view==='evidence')renderEvList();} else renderStrategy(); setTabs(S.view==='strategy'?'strategy':'evidence'); toast('质证意见已生成，请律师复核')},1100);
+}
+
+// ================= 5 时间线（先选案件） =================
+function renderTimeline(){
+  setStep('timeline');setTabs('timeline');
+  if(!S.tl){
+    setBar('案件时间线',false);
+    screen.innerHTML='<div class="sec" style="margin-top:4px">第一步：选择案件</div><div class="pick">时间线按案件独立生成，节点自动关联该案证据。</div>'+
+     CASES.map(function(c){return caseCard(c,{click:'chooseTl(\''+c.id+'\')'})}).join('');
+    return;
+  }
+  var c=C(S.tl);
+  setBar('案件时间线',true,'切换',function(){pickCase('tl')});
+  if(!S.tlGen[S.tl]){
+    screen.innerHTML='<div class="tlhead"><div class="t">'+c.title+'</div><div class="m">'+c.no+' · '+c.type+'</div></div><div class="parse" style="padding-top:30px"><div class="ring"></div><h3>正在生成时间线…</h3><p>从 '+evOf(c.id).length+' 份证据中抽取时间节点</p></div>';
+    setTimeout(function(){S.tlGen[S.tl]=1; if(S.view==='timeline')renderTimeline()},1300);
+    return;
+  }
+  var all=TL[c.id]||[], list=all.filter(function(n){return S.tlF==='all'||(S.tlF==='key'&&n.key)||(S.tlF==='proc'&&n.proc)||(S.tlF==='fact'&&!n.proc)});
+  screen.innerHTML=
+  '<div class="tlhead"><div class="t">'+c.title+'</div><div class="m">'+c.no+' · 共 '+all.length+' 个节点 · 开庭还有 '+days(c.hearing)+' 天</div></div>'+
+  '<div class="seg sm" style="margin-bottom:12px">'+[['all','全部'],['key','关键节点'],['fact','事实'],['proc','程序']].map(function(x){return '<button class="'+(S.tlF===x[0]?'on':'')+'" onclick="S.tlF=\''+x[0]+'\';renderTimeline()">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<div class="tl">'+list.map(function(n){
+    var late=(n.ev||[]).some(function(id){var e=E(id);return e&&e.late});
+    return '<div class="node'+(n.future?' future':(n.key?' key':(n.proc?' proc':'')))+'"><div class="card"><div class="d"><span>'+n.d+(n.future?' · 还有 '+days(n.d)+' 天':'')+'</span>'+(n.conflict?'<span class="bd hi">陈述冲突</span>':(late?'<span class="bd hi">证据突袭</span>':(n.proc?'<span class="bd att">程序</span>':'<span class="bd low">事实</span>')))+'</div><div class="t">'+n.t+(n.fuzzy?' <span class="bd mid">时间存疑</span>':'')+'</div><div class="x">'+n.x+'</div>'+(n.fd?'<div class="x" style="color:var(--muted);font-size:11px">⌛ 事件时间 ≠ 文件形成时间：'+n.fd+'</div>':'')+
+     ((n.ev||[]).length?'<div class="evs">'+n.ev.map(function(id){var e=E(id);return e?'<span onclick="openEv(\''+id+'\')">'+id+' '+e.name.replace(/^.*：/,'').slice(0,10)+'</span>':''}).join('')+'</div>':'')+'</div></div>';
+  }).join('')+'</div>';
+}
+function chooseTl(id){S.tl=id;S.tlF='all';renderTimeline();screen.scrollTop=0}
+function pickCase(target){
+  var cur=target==='tl'?S.tl:(target==='st'?S.cur:(target==='rush'&&S.resp?S.resp.cid:null));
+  openSheet(target==='upload'?'上传证据到哪个案件？':(target==='rush'?'对方给哪个案件交了新证据？':'选择案件'),
+   CASES.map(function(c){return caseCard(c,{sel:c.id===cur,click:'pickDone(\''+target+'\',\''+c.id+'\')'})}).join('')+
+   (target==='upload'?'<div class="hint" style="margin-top:6px">上传后将先进入脱敏核对，再存入证据库。</div>':(target==='rush'?'<div class="hint" style="margin-top:6px">证据由你（代理律师）录入。录入后作为新一轮证据，自动重算证据链并生成应对方案。</div>':'')));
+}
+function pickDone(target,id){
+  closeSheet();
+  if(target==='tl'){S.tl=id;S.tlF='all';renderTimeline()}
+  else if(target==='st'){S.cur=id;S.stTab='focus';S.checked={};S.flagged={};renderStrategy()}
+  else if(target==='upload'){startUpload(id)}
+  else if(target==='rush'){startRush(id)}
+  screen.scrollTop=0;
+}
+
+// ================= 6 庭审策略 =================
+function renderStrategy(){
+  setStep('strategy');setTabs('strategy');setBar('庭审策略',S.hist.length>0,'切换',function(){pickCase('st')});
+  var c=C(S.cur);
+  var dd=days(c.hearing);
+  var head='<div class="casebar"><div class="cdn'+(dd<=1?' soon':'')+'">'+(dd<=1?'明天开庭':'还有 '+dd+' 天开庭')+' · '+c.hearing.slice(5,16)+' · '+c.court+'</div><div class="t">'+c.title+'</div><div class="m">'+c.no+' · '+c.type+' · 我方'+c.role+'<br>目标：'+c.goal+'</div></div>';
+  if(!c.done){
+    screen.innerHTML=head+'<div class="blk"><div class="h"><h4>该案件尚未生成策略</h4><span class="bd mid">待生成</span></div><div class="why">已入库 '+evOf(c.id).length+' 份证据（均已脱敏），其中对方庭前新增 '+lateOf(c.id).length+' 份。生成后将同步产出证据链匹配与质证意见。</div></div><button class="primary" onclick="startParse(9)">✦ 生成庭审策略草案</button>';
+    return;
+  }
+  var pend=pendingOp(c.id).length;
+  var gapN=c.claims.filter(function(x){return !x.ev.length}).length, unchk=Math.max(0,c.focus.length-Object.keys(S.checked).length), adN=(c.adverse||[]).length;
+  var badge={focus:[unchk,'g'],chain:[gapN,''],op:[pend,''],risk:[adN,'g']};
+  var tabs=[['focus','争议焦点'],['chain','证据链'],['op','质证意见'],['attack','攻防策略'],['risk','不利点'],['catalog','证据目录']].map(function(t){var b=badge[t[0]];return '<button class="'+(S.stTab===t[0]?'on':'')+'" onclick="S.stTab=\''+t[0]+'\';renderStrategy()">'+t[1]+(b&&b[0]?'<i class="'+b[1]+'">'+b[0]+'</i>':'')+'</button>'}).join('');
+  var body = S.stTab==='focus'?focusHtml(c):S.stTab==='attack'?attackHtml(c):S.stTab==='chain'?chainHtml(c):S.stTab==='catalog'?catalogHtml(c):S.stTab==='op'?opHtml(c):riskHtml(c);
+  screen.innerHTML=head+'<div class="tabs2">'+tabs+'</div>'+body+'<div class="disc" style="margin-top:16px">⚠ AI 生成初稿，法律依据与案例需律师逐条核对，不构成胜诉承诺。</div>';
+}
+function focusHtml(c){
+  return c.focus.map(function(f,i){var ck=S.checked[i],fl=S.flagged[i];
+   return '<div class="blk"><div class="h"><h4>'+(i+1)+'. '+f.t+'</h4><span class="bd '+lv(f.lv)+'">'+f.lv+'优先级</span></div><div class="why"><b>为什么重要：</b>'+f.why+'</div><div class="basis">'+f.basis+'</div>'+
+   '<div class="trace" onclick="openSrc('+i+')">查看依据原文与来源</div>'+
+   '<div class="confirm"><button class="yes '+(ck?'on':'')+'" onclick="chk('+i+',1)">✓ 已核对无误</button><button class="no '+(fl?'on':'')+'" onclick="chk('+i+',0)">⚑ 有疑问</button></div>'+
+   (fl?'<div class="basis" style="color:var(--dead)">已标记疑问，可在证据库补充材料后重新生成。</div>':'')+'</div>'}).join('');
+}
+function chk(i,ok){if(ok){S.checked[i]=1;delete S.flagged[i];toast('已标记为「核对无误」')}else{S.flagged[i]=1;delete S.checked[i];toast('已标记疑问')}renderStrategy()}
+function openSrc(i){var s=C(S.cur).focus[i].src;openSheet('依据溯源','<div class="srcblk"><div class="art">'+s.law+'</div><div class="full">'+s.full+'</div><div class="meta">发布机关：<b>'+s.org+'</b>　效力：<b style="color:var(--ok)">'+s.eff+'</b></div><div class="link">⌁ 国家法律法规数据库 · 全文链接（演示占位）</div></div>')}
+function attackHtml(c){
+  return '<div class="blk"><div class="h"><h4>攻防策略草案</h4><span class="bd ok">双视角</span></div><div class="duo">'+
+   '<div class="col att"><div class="lb">▸ 我方主张路径（'+c.role+'）</div><ul>'+c.ours.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'+
+   '<div class="col def"><div class="lb">▸ 对方可能主张 / 抗辩 + 应对</div>'+c.opp.map(function(o){return '<div style="margin-bottom:9px"><div style="font-size:12.5px;color:#5B4A6B;line-height:1.6">'+o.d+'</div><div class="counter"><b>应对：</b>'+o.c+'</div></div>'}).join('')+'</div></div></div>'+
+   '<div class="blk"><div class="h"><h4>庭前新增证据 · 庭审应对</h4><span class="bd hi">证据突袭</span></div>'+c.late.map(function(x){return '<div class="why" style="padding:3px 0">▸ '+x+'</div>'}).join('')+'</div>';
+}
+function chainHtml(c){
+  var gap=c.claims.filter(function(x){return !x.ev.length}).length;
+  return '<div class="blk"><div class="h"><h4>证据链 ↔ 证据目录</h4><span class="bd mid">自动匹配</span></div><table class="chain"><tr><th style="width:38%">待证主张</th><th>匹配证据</th><th style="width:58px">状态</th></tr>'+
+   c.claims.map(function(x){return '<tr><td>'+x.c+'</td><td>'+(x.ev.length?x.ev.map(function(id){var e=E(id);return '<span class="e" onclick="openEv(\''+id+'\')">'+id+' '+(e?e.name.replace(/^.*：/,'').slice(0,8):'')+'</span>'}).join(''):'—<span class="sg">建议：'+x.sg+'</span>')+'</td><td><span class="bd '+(x.ev.length?'ok':'miss')+'">'+(x.ev.length?'已具备':'需补强')+'</span></td></tr>'}).join('')+
+   '</table><div class="why" style="margin-top:10px">共 '+c.claims.length+' 项主张，'+(gap?'<b style="color:var(--dead)">'+gap+' 项需补强</b>——这是开庭前最该补的材料。':'证据链已闭合。')+'</div>'+
+   (gap?'<button class="genbtn" onclick="openTodo(\''+c.id+'\')">✉ 生成待补充材料清单（发给当事人）</button>':'')+'</div>'+
+   '<div class="hint" style="margin-top:-2px">顺序：先按争议焦点理清证据链，再生成证据目录，新材料进来会自动回到这一步重新匹配。</div>';
+}
+function opHtml(c){
+  var list=EV.filter(function(e){return e.c===c.id&&e.op}).sort(function(a,b){return (b.late?1:0)-(a.late?1:0)});
+  if(!list.length)return '<div class="empty">对方暂未提交证据<br>对方补充证据后上传，可一键生成质证意见</div>';
+  return list.map(function(e){return '<div class="blk" id="op_'+e.id+'"><div class="h"><h4>'+e.id+' '+e.name+'</h4>'+(e.late?'<span class="bd hi">庭前新增</span>':'<span class="bd low">第 '+e.round+' 轮</span>')+'</div><div class="why">'+e.date+' 提交 · '+e.purpose+'</div>'+
+   (e.opDone?threeHtml(e.op)+'<div class="opin"><b>质证意见：</b>'+e.op.t+'</div>':'<button class="genbtn" onclick="genOp(\''+e.id+'\',\'st\')">✦ 一键生成质证意见</button>')+'</div>'}).join('');
+}
+function riskHtml(c){var ad=c.adverse||[];return '<div class="blk"><div class="h"><h4>AI 不利点排查</h4><span class="bd hi">当事人未主动说明</span></div><div class="why" style="margin-bottom:6px">从已上传的全部材料中找出对己方不利的内容，开庭前先做准备。</div>'+(ad.length?ad.map(function(a){var e=E(a.ev);return '<div class="risk"><span class="ic">!</span><span class="tx">'+a.tx+'<br><span style="color:var(--ok)">应对：'+a.act+'</span><br><a class="trace" style="display:inline-block;margin-top:2px" onclick="openEv(\''+a.ev+'\')">查看原文 '+a.ev+' '+(e?e.name.slice(0,10):'')+'</a></span><span class="bd '+lv(a.lv)+'">'+a.lv+'</span></div>'}).join(''):'<div class="why">暂未发现</div>')+'</div>'+riskHtml0(c)}
+function riskHtml0(c){return '<div class="blk"><div class="h"><h4>风险提示</h4><span class="bd mid">不构成胜诉承诺</span></div>'+c.risks.map(function(r){return '<div class="risk"><span class="ic">'+r.ic+'</span><span class="tx">'+r.tx+'</span><span class="bd '+lv(r.lv)+'">'+r.lv+'</span></div>'}).join('')+'</div>'}
+
+// ================= 7 报告 =================
+
+// ================= 证据目录（由证据链自动生成，编号/页码随新证据自动重排） =================
+function pgOf(e){return e.pg||({书证:2,电子数据:3,录音:4,财务流水:6,证人证言:2,鉴定意见:5})[e.type]||2}
+function catalogOf(c){
+  var seen={},list=[];
+  c.claims.forEach(function(cl){cl.ev.forEach(function(id){var e=E(id);if(e&&e.side==='我方'&&!seen[id]){seen[id]=1;list.push({e:e,claim:cl.c})}})});
+  EV.filter(function(e){return e.c===c.id&&e.side==='我方'&&!seen[e.id]}).forEach(function(e){list.push({e:e,claim:'其他'})});
+  var p=1;list.forEach(function(x,i){x.no=i+1;x.p1=p;x.p2=p+pgOf(x.e)-1;p=x.p2+1});
+  return list;
+}
+function catalogHtml(c){
+  var L=catalogOf(c);
+  return '<div class="blk"><div class="h"><h4>证据目录（'+c.role+'）</h4><span class="bd ok">自动编号</span></div>'+
+  '<div class="why" style="margin-bottom:8px">按证据链中主张的顺序排列。新证据入库后编号和页码会自动重排，不用手动改。</div>'+
+  '<table class="chain"><tr><th style="width:26px">序号</th><th>证据名称 / 证明目的</th><th style="width:52px">页码</th></tr>'+
+  L.map(function(x){return '<tr><td><b>'+x.no+'</b></td><td><span class="e" onclick="openEv(\''+x.e.id+'\')">'+x.e.id+'</span><b style="color:var(--navy)">'+x.e.name+'</b><br><span style="color:#5F6B78">'+x.e.purpose+'</span><br><span style="color:var(--muted);font-size:11px">'+x.e.type+' · 形成于 '+x.e.date+' · 对应：'+x.claim+'</span></td><td>'+x.p1+(x.p2>x.p1?'–'+x.p2:'')+'</td></tr>'}).join('')+
+  '</table><div class="why" style="margin-top:8px">共 '+L.length+' 份，'+(L.length?L[L.length-1].p2:0)+' 页。</div>'+
+  '<button class="genbtn" onclick="copyText(catalogText(C(S.cur)),\'证据目录已复制，可粘贴到 Word\')">复制证据目录</button></div>';
+}
+function catalogText(c){return c.title+'\n证据目录（提交人：'+c.role+'）\n'+catalogOf(c).map(function(x){return x.no+'. '+x.e.name+'｜证明目的：'+x.e.purpose+'｜第 '+x.p1+(x.p2>x.p1?'-'+x.p2:'')+' 页'}).join('\n')}
+function todoOf(c){
+  var t=c.claims.filter(function(x){return !x.ev.length}).map(function(x){return {k:x.c,v:x.sg}});
+  var extra={C1:[{k:'借条原件',v:'开庭当天携带原件，供法庭核对'},{k:'微信聊天原始载体',v:'保留手机原始记录，不要删除，以便当庭出示'}],C2:[{k:'业务员劳动合同',v:'证明刘某的岗位与授权范围'}],C3:[{k:'2026 年上半年考核办法',v:'核对公司是否公示过考核规则'}]}[c.id]||[];
+  return t.concat(extra);
+}
+function openTodo(cid){
+  var c=C(cid), t=todoOf(c);
+  openSheet('待补充材料清单',
+   '<div class="hint">根据证据链缺口自动生成，可直接发给当事人。当事人补交后上传，系统会重新匹配证据链和目录。</div>'+
+   t.map(function(x,i){return '<div class="kv"><div class="k">'+(i+1)+'. '+x.k+'</div><div class="v">'+x.v+'</div></div>'}).join('')+
+   '<button class="primary" onclick="copyText(todoText(\''+cid+'\'),\'清单已复制，可发到微信\')">复制清单发给当事人</button>');
+}
+function todoText(cid){var c=C(cid);return '您好，关于「'+c.title+'」，开庭前还需要您补充以下材料：\n'+todoOf(c).map(function(x,i){return (i+1)+'. '+x.k+'：'+x.v}).join('\n')+'\n收到后我会尽快更新证据目录。'}
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg)}).catch(function(){toast('复制失败，请手动选择')})}else toast('当前环境不支持自动复制')}
+function reportText(c){
+  var t=c.title+'\n'+c.no+' · '+c.type+' · 我方'+c.role+'\n目标：'+c.goal+'\n\n一、争议焦点\n'+c.focus.map(function(f,i){return (i+1)+'. '+f.t+'（'+f.lv+'）：'+f.why}).join('\n');
+  t+='\n\n二、攻防策略\n我方路径：'+c.ours.join('；')+'\n对方抗辩及应对：\n'+c.opp.map(function(o){return o.d+' → '+o.c}).join('\n');
+  t+='\n\n三、证据链\n'+c.claims.map(function(x){return x.c+' → '+(x.ev.join('、')||'需补强：'+x.sg)}).join('\n');
+  t+='\n\n四、质证意见\n'+EV.filter(function(e){return e.c===c.id&&e.op}).map(function(e){return e.id+' '+e.name+'：'+(e.opDone?e.op.t:'（待生成）')}).join('\n');
+  t+='\n\n附：证据目录\n'+catalogText(c);
+  t+='\n\n五、关键时间节点\n'+(TL[c.id]||[]).filter(function(n){return n.key}).map(function(n){return n.d+' '+n.t}).join('\n');
+  t+='\n\n六、风险提示\n'+c.risks.map(function(r){return r.tx.replace(/<[^>]+>/g,'')}).join('\n')+'\n\n本报告所含个人信息均已脱敏。AI 生成初稿，须律师逐条核对。';
+  return t;
+}
+function renderReport(){
+  setStep('report');setTabs('report');setBar('策略报告',S.hist.length>0,'切换',function(){pickCase('st')});
+  var c=C(S.cur);
+  if(!c.done){screen.innerHTML='<div class="empty">该案件尚未生成策略<br><a style="color:var(--gold);cursor:pointer" onclick="S.view=\'strategy\';render()">去生成 ›</a></div>';return}
+  var ops=EV.filter(function(e){return e.c===c.id&&e.op});
+  screen.innerHTML='<div class="done"><div class="ck">✓</div><h3 style="color:var(--navy);font-size:16px">策略报告已生成</h3><p style="font-size:12px;color:var(--muted);margin-top:6px">个人信息已脱敏，可直接交付团队讨论</p></div>'+
+  '<div class="report"><h3>庭审策略报告</h3><div class="sub">'+c.title+'<br>'+c.no+' · 我方'+c.role+' · 开庭 '+c.hearing+'</div>'+
+  '<h5>一、争议焦点</h5><ul>'+c.focus.map(function(f){return '<li><b>'+f.t+'</b>（'+f.lv+'）：'+f.why+'</li>'}).join('')+'</ul>'+
+  '<h5>二、攻防策略</h5><p><b>我方路径：</b>'+c.ours.join('；')+'</p><p><b>对方抗辩预判：</b>'+c.opp.map(function(o){return o.d}).join('；')+'</p>'+
+  '<h5>三、证据链</h5><ul>'+c.claims.map(function(x){return '<li>'+x.c+' → '+(x.ev.join('、')||'<span style="color:var(--dead)">需补强：'+x.sg+'</span>')+'</li>'}).join('')+'</ul>'+
+  '<h5>四、质证意见</h5><ul>'+(ops.length?ops.map(function(e){return '<li>'+e.id+' '+e.name+'：'+(e.opDone?e.op.t:'<span style="color:var(--warn)">待生成</span>')+'</li>'}).join(''):'<li>暂无对方证据</li>')+'</ul>'+
+  '<h5>四之二、证据目录</h5><ul>'+catalogOf(c).map(function(x){return '<li>'+x.no+'. '+x.e.name+'（第 '+x.p1+(x.p2>x.p1?'–'+x.p2:'')+' 页）</li>'}).join('')+'</ul>'+
+  '<h5>五、关键时间节点</h5><ul>'+(TL[c.id]||[]).filter(function(n){return n.key}).map(function(n){return '<li>'+n.d+'　'+n.t+'</li>'}).join('')+'</ul>'+
+  '<h5>六、不利点与风险提示</h5><ul>'+(c.adverse||[]).map(function(a){return '<li><b>不利点：</b>'+a.tx+' 应对：'+a.act+'</li>'}).join('')+c.risks.map(function(r){return '<li>'+r.tx.replace(/<[^>]+>/g,'')+'</li>'}).join('')+'</ul>'+
+  '<div class="disc" style="margin:14px 0 0">⚠ 本报告个人信息均已脱敏。AI 生成初稿，须律师逐条核对。</div></div>'+
+  '<button class="primary" onclick="copyReport()">复制报告全文</button>';
+}
+function copyReport(){var t=reportText(C(S.cur));if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('报告已复制到剪贴板')}).catch(function(){toast('复制失败，请手动选择')})}else toast('当前环境不支持自动复制')}
+
+// ================= 登录（演示账号体系，前端本地校验） =================
+function store(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function loadUser(){return load('lw_user')}
+function renderLogin(){
+  setStep('login');setTabs('');setBar('证目',false);
+  var code=S.lg==='code';
+  screen.innerHTML='<div class="brand" style="padding-top:34px"><div class="lg">证</div><h2>证目</h2><p>律所版 · 案件材料整理 · 证据脱敏 · 庭审策略</p></div>'+
+  '<div class="seg sm" style="margin:20px 0 12px"><button class="'+(code?'on':'')+'" onclick="S.lg=\'code\';renderLogin()">验证码登录</button><button class="'+(!code?'on':'')+'" onclick="S.lg=\'pwd\';renderLogin()">账号密码登录</button></div>'+
+  (code?
+   '<div class="field"><label>手机号</label><input type="tel" id="lgP" maxlength="11" placeholder="请输入 11 位手机号"></div>'+
+   '<div class="field"><label>验证码</label><div class="irow"><input type="text" id="lgC" maxlength="6" placeholder="6 位验证码"><span class="codebtn" id="cbtn" onclick="getCode()">获取验证码</span></div></div>'
+  :
+   '<div class="field"><label>账号</label><input type="text" id="lgU" placeholder="演示账号 demo"></div>'+
+   '<div class="field"><label>密码</label><input type="password" id="lgW" placeholder="演示密码 123456"></div>')+
+  '<div class="hint">使用律所分配的账号登录。案件与材料统一归档在律所空间，按角色授权查看。</div>'+
+  '<label class="agree"><input type="checkbox" id="lgA"><span>我已阅读并同意《用户协议》《隐私政策》，同意上传材料先在本机脱敏再进行 AI 分析</span></label>'+
+  '<button class="primary" onclick="doLogin()">登录</button>'+
+  '<button class="ghost" onclick="loginOk({name:\'演示律师\',phone:\'\'})">演示账号一键登录</button>'+
+  '<div class="hint" style="text-align:center;margin-top:16px">演示环境：任意 11 位手机号 + 获取验证码即可登录；<br>或账号 demo / 密码 123456。不会发送真实短信。</div>';
+}
+function getCode(){
+  var p=document.getElementById('lgP').value.trim();
+  if(!/^1\d{10}$/.test(p)){toast('请输入正确的 11 位手机号');return}
+  var b=document.getElementById('cbtn'); if(b.dataset.busy)return; b.dataset.busy=1; b.textContent='发送中…';
+  setTimeout(function(){var c=String(Math.floor(100000+Math.random()*900000));var i=document.getElementById('lgC');if(i)i.value=c;S.sentCode=c;var n=60;b.textContent=n+'s';
+    var t=setInterval(function(){n--;if(!document.getElementById('cbtn')){clearInterval(t);return}b.textContent=n>0?n+'s':'重新获取';if(n<=0){clearInterval(t);delete b.dataset.busy}},1000);
+    toast('演示验证码 '+c+' 已自动填入')},600);
+}
+function doLogin(){
+  if(!document.getElementById('lgA').checked){toast('请先勾选同意用户协议与隐私政策');return}
+  if(S.lg==='code'){
+    var p=document.getElementById('lgP').value.trim(), c=document.getElementById('lgC').value.trim();
+    if(!/^1\d{10}$/.test(p)){toast('请输入正确的 11 位手机号');return}
+    if(!/^\d{6}$/.test(c)){toast('请输入 6 位验证码');return}
+    loginOk({name:'演示律师',phone:p.slice(0,3)+'****'+p.slice(-4)});
+  } else {
+    var u=document.getElementById('lgU').value.trim(), w=document.getElementById('lgW').value;
+    if(u==='demo'&&w==='123456')loginOk({name:'演示律师',phone:''}); else toast('账号或密码错误（演示账号 demo / 123456）');
+  }
+}
+function loginOk(u){S.user=u;store('lw_user',u);S.hist=[];S.view='home';render();screen.scrollTop=0;toast('已进入 '+FIRM.name+' · '+u.name)}
+function logout(){store('lw_user',null);S.user=null;S.view='login';closeSheet();render();toast('已退出登录')}
+
+// ================= 演示路线跳转 =================
+function jump(s){
+  closeSheet();
+  if(!S.user&&s!=='login'){S.user={name:'演示律师',phone:''}}
+  if(s==='login'){S.view='login';render()}
+  else if(s==='home'){S.hist=[];S.view='home';render()}
+  else if(s==='rush'){S.hist=['home'];S.view='home';startRush('C1')}
+  else if(s==='mask'){S.view='home';startUpload('C1')}
+  else if(s==='evidence'){goEvidence({});S.q='还款';document.getElementById('q').value='还款';renderEvList()}
+  else if(s==='timeline'){S.hist=[];S.tl=null;S.view='timeline';render()}
+  else if(s==='strategy'){S.hist=[];S.cur='C1';S.stTab='chain';S.view='strategy';render()}
+  else if(s==='report'){S.hist=[];S.cur='C1';S.view='report';render()}
+  screen.scrollTop=0;
+}
+function resetAll(){closeSheet();init();render();toast('已重置演示')}
+
+init(); render();
+(function(){var q={};location.search.replace(/^\?/,'').split('&').forEach(function(kv){var a=kv.split('=');if(a[0])q[a[0]]=decodeURIComponent(a[1]||'')});
+ if(q.embed){document.body.classList.add('embed')}
+ var s=q.s; if(!s)return;
+ if(s!=='login'){S.user=S.user||{name:'演示律师',phone:''}}
+ if(s==='login'){S.view='login';render()}
+ else if(s==='home'||s==='mask'||s==='evidence'||s==='report'){jump(s)}
+ else if(s==='search'){goEvidence({});S.q='还款';var i=document.getElementById('q');if(i)i.value='还款';renderEvList()}
+ else if(s==='evdetail'){goEvidence({late:true});openEv('E05')}
+ else if(s==='rush'){S.view='home';render();startRush('C1')}
+ else if(s==='respond'){rushInstant('C1')}
+ else if(s==='firm'){S.view='home';render();openFirm()}
+ else if(s==='tlpick'){jump('timeline')}
+ else if(s==='timeline'){S.hist=[];S.tl='C1';S.tlGen.C1=1;S.view='timeline';render()}
+ else if(s==='new'){S.view='new';render()}
+
+ else if(['focus','attack','chain','catalog','op','risk'].indexOf(s)>=0){S.hist=[];S.cur='C1';S.stTab=s;S.view='strategy';render()}
+ else if(s==='todo'){S.hist=[];S.cur='C1';S.stTab='chain';S.view='strategy';render();openTodo('C1')}
+})();
+</script>
+</body>
+</html>

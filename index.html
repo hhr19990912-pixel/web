@@ -70,13 +70,6 @@ nav a:hover,.topbar a[aria-current="location"]{color:var(--orange);text-decorati
   .enhanced .card:first-child{position:relative}
   .enhanced .work-steps{display:flex}
 }
-.work-more{padding-block:clamp(35px,5vw,78px);background:#f4e5ca}
-.work-more h3{margin:0 0 12px;font-family:var(--serif);font-size:1.42rem}
-.link-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:1px solid #62504442;padding:16px 0}
-.link-row:last-child{border-bottom:1px solid #62504442}
-.link-row:hover{color:var(--orange)}
-.link-row strong{display:block;font-size:1.04rem}
-.link-row small{display:block;margin-top:2px;color:#695240}
 .me{position:relative;background:var(--night);color:var(--cream);overflow:hidden;min-height:125svh}
 .me-inner{position:relative;min-height:calc(100svh - 67px);display:grid;place-items:center;position:sticky;top:67px;z-index:2;text-align:center;pointer-events:none}
 .me-copy{max-width:min(40vw,45ch);padding:20px;background:radial-gradient(ellipse,#211813 30%,#211813ec 62%,#21181300 77%);border-radius:26%}
@@ -108,7 +101,7 @@ footer{background:var(--paper);border-top:1px solid #62504442}
 @media(max-width:969px){
   .sticky{min-height:auto;grid-template-columns:1fr;gap:25px;padding-block:56px}
   .work-copy p{margin:13px 0 0}.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .card:first-child{grid-column:1/-1}.work-more{padding-top:5px}
+  .card:first-child{grid-column:1/-1}
 }
 @media(max-width:620px){
   :root{--margin:clamp(14px,5vw,30px)}
@@ -177,17 +170,10 @@ footer{background:var(--paper);border-top:1px solid #62504442}
 <a class="card" href="https://hehaoran.com/projects/video-clip-sop/" data-palette="#b23c25|#722c20|#f5daa8|#fff2d9" style="--frame:#b23c25;--surface:#722c20;--stamp:#f5daa8;--label:#fff2d9"><div class="cover" aria-hidden="true"><span class="cover-mark">剪辑<small>视频剪辑 SOP 工作台</small></span></div><span class="card-meta"><strong>视频剪辑 SOP 工作台</strong><small>把长录像剪成竖屏短视频并定时发布</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
 <a class="card" href="https://hehaoran.com/projects/shixiang/" data-palette="#e6a499|#6c3e4d|#ffe2d5|#3a2427" style="--frame:#e6a499;--surface:#6c3e4d;--stamp:#ffe2d5;--label:#3a2427"><div class="cover" aria-hidden="true"><span class="cover-mark">食相<small>拍照与饮食复盘</small></span></div><span class="card-meta"><strong>食相</strong><small>从拍照记餐到饮食结构复盘</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
 <a class="card" href="https://hehaoran.com/projects/zhengmu/" data-palette="#a5b69b|#435842|#e4efd4|#1b3321" style="--frame:#a5b69b;--surface:#435842;--stamp:#e4efd4;--label:#1b3321"><div class="cover" aria-hidden="true"><span class="cover-mark">证目<small>多轮证据管理</small></span></div><span class="card-meta"><strong>证目</strong><small>围绕案件的多轮证据管理与庭前应对</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
-<a class="card" href="https://hehaoran.com/projects/construction-cost-agent/" data-palette="#eabd58|#733b1d|#ffe1a5|#38210f" style="--frame:#eabd58;--surface:#733b1d;--stamp:#ffe1a5;--label:#38210f"><div class="cover" aria-hidden="true"><span class="cover-mark">结算<small>成本与变更</small></span></div><span class="card-meta"><strong>商务造价与变更索赔智能体</strong><small>跨文档取证、逐行初核与高风险人工确认</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
-<a class="card" href="https://hehaoran.com/projects/construction-drafting/" data-palette="#9bbbc1|#2a515e|#d3e5e4|#172e37" style="--frame:#9bbbc1;--surface:#2a515e;--stamp:#d3e5e4;--label:#172e37"><div class="cover" aria-hidden="true"><span class="cover-mark">编审<small>方案与技术标</small></span></div><span class="card-meta"><strong>施工方案与技术标智能编审助手</strong><small>带原文出处的初稿与提审前检查</small><span class="card-arrow" aria-hidden="true">↗</span></span>
-</a></div>
-    </div>
-  </section>
-  <section class="work-more">
-    <div class="wrap"><h3>更多作品</h3>
-<a class="link-row" href="https://hehaoran.com/projects/construction-knowledge/"><span><strong>企业建筑工程知识助手</strong><small>在企微查现行规范、标准图集和企业工法</small></span><span aria-hidden="true">↗</span></a>
-<a class="link-row" href="https://hehaoran.com/projects/hebaojiang/"><span><strong>荷包酱</strong><small>读支付通知自动记账</small></span><span aria-hidden="true">↗</span></a>
-<a class="link-row" href="https://hehaoran.com/projects/model-evaluation/"><span><strong>模型回答裁判器</strong><small>对照评分标准给多份模型回答打分排名</small></span><span aria-hidden="true">↗</span></a>
+<a class="card" href="https://hehaoran.com/projects/hebaojiang/" data-palette="#eabd58|#733b1d|#ffe1a5|#38210f" style="--frame:#eabd58;--surface:#733b1d;--stamp:#ffe1a5;--label:#38210f"><div class="cover" aria-hidden="true"><span class="cover-mark">荷包<small>支付通知记账</small></span></div><span class="card-meta"><strong>荷包酱</strong><small>读支付通知自动记账</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
+<a class="card" href="https://hehaoran.com/projects/model-evaluation/" data-palette="#9bbbc1|#2a515e|#d3e5e4|#172e37" style="--frame:#9bbbc1;--surface:#2a515e;--stamp:#d3e5e4;--label:#172e37"><div class="cover" aria-hidden="true"><span class="cover-mark">评测<small>模型回答逐项打分</small></span></div><span class="card-meta"><strong>模型回答裁判器</strong><small>对照评分标准给多份模型回答打分排名</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
 </div>
+    </div>
   </section>
   <section class="me" id="me" aria-labelledby="me-title">
     <div class="me-inner"><div class="me-copy">
