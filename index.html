@@ -57,7 +57,39 @@ nav a:hover,.topbar a[aria-current="location"]{color:var(--orange);text-decorati
 .cover:after{inset:-20%;background:radial-gradient(ellipse at 40% 40%,#fff3,transparent 36%);transform:rotate(-32deg)}
 .cover-mark{font:800 clamp(27px,8vw,130px)/.82 var(--serif);letter-spacing:-.12em;transform:rotate(var(--turn,-8deg));padding-right:.12em;text-align:center}
 .cover-mark small{display:block;font:600 clamp(8px,1vw,14px)/1.15 var(--sans);letter-spacing:.18em;margin-top:1.4em}
-.card:nth-child(2n) .cover:before{inset:12%;transform:rotate(15deg) scale(1.3);border-radius:50%;border:1px solid #fff5;background:repeating-radial-gradient(ellipse at center,transparent 0 14px,#fff2 15px 16px,transparent 17px 25px)}
+.card:nth-child(2n) .cover:not(.cover-scene):before{inset:12%;transform:rotate(15deg) scale(1.3);border-radius:50%;border:1px solid #fff5;background:repeating-radial-gradient(ellipse at center,transparent 0 14px,#fff2 15px 16px,transparent 17px 25px)}
+.cover-scene{container-type:inline-size}
+.cover-scene:before{inset:0;opacity:1;background-image:radial-gradient(var(--scene-dot) 1px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(134deg,#000,transparent 83%)}
+.cover-scene:after{inset:18% 10% -36%;border-radius:50%;border:1px solid var(--scene-ring);box-shadow:0 0 0 14px var(--scene-ring),0 0 0 29px var(--scene-ring);background:none;transform:rotate(-17deg)}
+.cover-hr{--scene-dot:#51846b38;--scene-ring:#ffffff4d;background:linear-gradient(134deg,#edf9ef 9%,#d4eee0 60%,#9fd0b4)}
+.cover-support{--scene-dot:#548db343;--scene-ring:#eef9ff64;background:linear-gradient(145deg,#e9f6ff 9%,#d4e9ff 62%,#acd1f1)}
+.scene-sheet{position:absolute;display:grid;background:#fff;box-shadow:0 6px 14px #24364620,0 18px 33px #24364620;color:#1c3543}
+.scene-heading{display:block;font-size:clamp(10px,3.25cqw,21px);line-height:1.24;font-weight:800}
+.scene-rule,.scene-short{height:clamp(3px,1.05cqw,6px);border-radius:8px;background:currentColor;opacity:.22;display:block}
+.scene-short{width:55%}
+.hr-profile{width:35%;left:15%;top:17%;padding:4%;gap:clamp(5px,2.1cqw,13px);border-radius:clamp(7px,2cqw,15px);transform:rotate(-11deg);color:#315e4d;border:1px solid #c1ddcc}
+.hr-profile .scene-rule,.hr-profile .scene-short{align-self:center}
+.hr-avatar{width:clamp(23px,10cqw,62px);aspect-ratio:1;position:relative;display:block;overflow:hidden;background:#d7f0df;border-radius:37% 37% 43% 43%}
+.hr-avatar:before,.hr-avatar:after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:#447c67}
+.hr-avatar:before{width:29%;aspect-ratio:1;top:19%;border-radius:50%}
+.hr-avatar:after{width:66%;height:45%;top:56%;border-radius:55% 55% 0 0}
+.hr-queue{width:42%;left:39%;top:28%;gap:clamp(5px,1.5cqw,11px);padding:4%;border-radius:clamp(7px,2cqw,15px);transform:rotate(7deg);border:1px solid #cae4d1;color:#245c4a}
+.hr-queue-row{display:grid;grid-template-columns:clamp(9px,3.1cqw,19px) 1fr;gap:7%;align-items:center;padding:5% 7%;background:#eaf6ee;border-radius:5px}
+.hr-check{display:grid;place-items:center;aspect-ratio:1;background:#c5e8d4;border-radius:30%;color:#245c4a;font-weight:900;font-size:clamp(8px,2.4cqw,15px);line-height:1}
+.hr-queue-row:nth-child(3) .hr-check{background:#f8e7c8;color:#775328}
+.hr-queue-row:nth-child(3) .scene-rule{width:82%}
+.hr-queue-row:nth-child(4) .scene-rule{width:67%}
+.chat-ticket{left:13%;top:14%;width:52%;gap:clamp(6px,1.8cqw,12px);padding:4%;border:1px solid #b5d4ec;border-radius:clamp(7px,2cqw,16px);transform:rotate(-8deg);color:#285778}
+.chat-ticket:after{content:"";position:absolute;left:13%;bottom:-10%;height:16%;width:10%;background:#fff;clip-path:polygon(0 0,100% 0,0 100%)}
+.chat-ticket .scene-short{width:45%}
+.chat-buyer{display:flex;align-items:center;gap:8%;font-weight:700;font-size:clamp(9px,2.45cqw,16px)}
+.chat-buyer:before{content:"";width:14%;max-width:27px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#74a2cd 0 33%,#d6ebfd 36%)}
+.chat-answer{left:38%;top:47%;width:49%;gap:clamp(5px,1.8cqw,12px);padding:4%;background:#eaf6ff;border:1px solid #adcdea;border-radius:clamp(7px,2cqw,16px) 3px clamp(7px,2cqw,16px) clamp(7px,2cqw,16px);transform:rotate(8deg);color:#234d75}
+.chat-progress{height:clamp(6px,2cqw,12px);position:relative;display:flex;align-items:center;justify-content:space-between}
+.chat-progress:before{content:"";position:absolute;inset:calc(50% - 1px) 0 auto;height:2px;background:#99bedf}
+.chat-progress i{display:block;width:clamp(4px,1.5cqw,9px);aspect-ratio:1;background:#a1c2df;border-radius:50%;z-index:1}
+.chat-progress i:nth-child(-n+2){background:#34658d}
+.chat-progress i:nth-child(2){box-shadow:0 0 0 2px #ffd1ac}
 .card-meta{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 2px 1px}
 .card-meta strong{font-size:clamp(15px,1.55vw,24px);line-height:1.34}
 .card-meta small{grid-row:2;font-size:clamp(11px,1vw,15px)}
@@ -174,8 +206,14 @@ footer{background:var(--paper);border-top:1px solid #62504442}
       </div>
       <div class="stack">
 <a class="card" href="/projects/video-clip-sop/demo/" data-palette="#5145a6|#292951|#c9baff|#f3eeff" style="--frame:#5145a6;--surface:#292951;--stamp:#c9baff;--label:#f3eeff"><div class="cover" aria-hidden="true"><span class="cover-mark">剪辑<small>全自动剪辑工作台</small></span></div><span class="card-meta"><strong>全自动剪辑工作台</strong><small>把长录像剪成竖屏短视频并定时发布</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
-<a class="card" href="/projects/pally/" data-palette="#b9e4ce|#e7f6ed|#27684f|#173d2f" style="--frame:#b9e4ce;--surface:#e7f6ed;--stamp:#27684f;--label:#173d2f"><div class="cover" aria-hidden="true"><span class="cover-mark">人事<small>人事协作台</small></span></div><span class="card-meta"><strong>人事协作台</strong><small>查看审批建议、人才档案与岗位预算</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
-<a class="card" href="/projects/support-desk/" data-palette="#aacde9|#e3f2ff|#235684|#1b354b" style="--frame:#aacde9;--surface:#e3f2ff;--stamp:#235684;--label:#1b354b"><div class="cover" aria-hidden="true"><span class="cover-mark">售后<small>客服工单演示</small></span></div><span class="card-meta"><strong>售后协作台</strong><small>查订单、起草回复、转人工与结单</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
+<a class="card" href="/projects/pally/" data-palette="#b9e4ce|#e7f6ed|#27684f|#173d2f" style="--frame:#b9e4ce;--surface:#e7f6ed;--stamp:#27684f;--label:#173d2f"><div class="cover cover-scene cover-hr" aria-hidden="true">
+  <div class="scene-sheet hr-profile"><span class="hr-avatar"></span><span class="scene-heading">人才档案</span><span class="scene-rule"></span><span class="scene-short"></span></div>
+  <div class="scene-sheet hr-queue"><span class="scene-heading">待办审批</span><span class="hr-queue-row"><span class="hr-check">✓</span><span class="scene-rule"></span></span><span class="hr-queue-row"><span class="hr-check">·</span><span class="scene-rule"></span></span><span class="hr-queue-row"><span class="hr-check">✓</span><span class="scene-rule"></span></span></div>
+</div><span class="card-meta"><strong>人事协作台</strong><small>查看审批建议、人才档案与岗位预算</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
+<a class="card" href="/projects/support-desk/" data-palette="#aacde9|#e3f2ff|#235684|#1b354b" style="--frame:#aacde9;--surface:#e3f2ff;--stamp:#235684;--label:#1b354b"><div class="cover cover-scene cover-support" aria-hidden="true">
+  <div class="scene-sheet chat-ticket"><span class="chat-buyer">物流工单</span><span class="scene-heading">包裹什么时候到？</span><span class="scene-short"></span></div>
+  <div class="scene-sheet chat-answer"><span class="scene-heading">已到转运中心</span><span class="chat-progress"><i></i><i></i><i></i></span></div>
+</div><span class="card-meta"><strong>售后协作台</strong><small>查订单、起草回复、转人工与结单</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
 <a class="card" href="/projects/my-sleep/" data-palette="#8a667f|#382638|#ffbd99|#fff0e6" style="--frame:#8a667f;--surface:#382638;--stamp:#ffbd99;--label:#fff0e6"><div class="cover" aria-hidden="true"><span class="cover-mark">夜评<small>my sleep</small></span></div><span class="card-meta"><strong>my sleep · 失眠问诊模型评测</strong><small>复核模拟问诊样本、评分细则和错误归因</small><span class="card-arrow" aria-hidden="true">↗</span></span></a>
 </div>
     </div>
