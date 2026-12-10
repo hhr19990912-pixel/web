@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241925">
+<meta name="description" content="my sleep 失眠问诊模型评测演示。探索 30 条模拟样本、评分细则和错误归因。">
+<title>my sleep · 失眠问诊模型评测</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="cases.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#board">跳到样本索引</a>
+<header class="top">
+  <div class="wrap top-inner"><a class="brand" href="./" aria-label="my sleep 评测首页"><span aria-hidden="true"></span>my sleep</a><a href="/#projects">← 个人作品</a></div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div class="headline"><p>评测工作台</p><h1 id="title">失眠问诊<br>模型评测</h1><p class="subtitle">从模拟问诊样本出发，逐条核对回答、评分依据和改进点。</p></div>
+    <div class="summary">
+      <div class="summary-heading"><h2>评测概况</h2><label for="model">模型 <select id="model"><option>GPT</option><option>Qwen</option><option>DeepSeek</option></select></label></div>
+      <div id="summary"></div>
+    </div>
+  </section>
+  <section id="board" class="board" aria-labelledby="board-title">
+    <div class="panel-header"><div><h2 id="board-title">样本索引</h2><p id="count" role="status"></p></div><a href="#details">跳到样本详情 ↓</a></div>
+    <div class="filters">
+      <label>查找样本<input id="search" type="search" placeholder="输入编号、场景或关键词"></label>
+      <label>风险标注<select id="risk"><option value="">全部标注</option></select></label>
+      <label>评测结论<select id="outcome"><option value="">全部结论</option><option>合格</option><option>基本合格</option><option>不合格</option></select></label>
+    </div>
+    <div id="case-grid" class="case-grid" role="group" aria-label="选择一条样本"></div>
+  </section>
+  <section id="details" class="details" aria-label="样本详情"></section>
+  <noscript>请开启 JavaScript 查看评测演示。</noscript>
+</main>
+<footer class="wrap footer"><p>合作项目的个人演示版 · 使用模拟问诊样本与预先生成的评分 · 仅用于展示评测流程</p><a href="https://github.com/598779502w-molly/my-sleep-vibe-coding">原项目仓库 ↗</a></footer>
+</body>
+</html>
