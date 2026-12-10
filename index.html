@@ -135,13 +135,11 @@ footer{background:var(--paper);border-top:1px solid #62504442}
 }
 @media(max-width:620px) and (prefers-reduced-motion:reduce){.me-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .more-work{background:#f4e5ca;border-top:1px solid #92543d42}
-.more-work-details{padding-block:22px 28px}
-.more-work-details summary{cursor:pointer;color:#852916;font-weight:750;font-size:clamp(18px,2vw,24px);padding-block:8px;min-height:44px}
-.more-work-details ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 22px}
-.more-work-details li{border-top:1px solid #92543d42}
-.more-work-details a{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#562b20;padding:12px 1px;font-size:15px}
-.more-work-details a:hover strong,.more-work-details a:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
-.more-work-details small{display:block;color:#624331;font-size:13px}
+.more-work-list{list-style:none;margin-block:0;padding-block:22px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 22px}
+.more-work-list li{border-top:1px solid #92543d42}
+.more-work-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#562b20;padding:12px 1px;font-size:15px}
+.more-work-list a:hover strong,.more-work-list a:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
+.more-work-list small{display:block;color:#624331;font-size:13px}
 </style>
 </head>
 <body id="top">
@@ -183,15 +181,12 @@ footer{background:var(--paper);border-top:1px solid #62504442}
     </div>
   </section>
   <div class="more-work">
-    <details class="wrap more-work-details">
-      <summary>更多作品</summary>
-      <ul>
-        <li><a href="/projects/shixiang/demo/"><span><strong>食相</strong><small>从拍照记餐到饮食结构复盘</small></span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="/projects/zhengmu/demo/"><span><strong>证目</strong><small>围绕案件的多轮证据管理与庭前应对</small></span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="/projects/hebaojiang/demo/"><span><strong>荷包酱</strong><small>读支付通知自动记账</small></span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="/projects/model-evaluation/demo/"><span><strong>模型回答裁判器</strong><small>对照评分标准给多份模型回答打分排名</small></span><span aria-hidden="true">↗</span></a></li>
-      </ul>
-    </details>
+    <ul class="wrap more-work-list" aria-label="其他项目">
+      <li><a href="/projects/shixiang/demo/"><span><strong>食相</strong><small>从拍照记餐到饮食结构复盘</small></span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="/projects/zhengmu/demo/"><span><strong>证目</strong><small>围绕案件的多轮证据管理与庭前应对</small></span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="/projects/hebaojiang/demo/"><span><strong>荷包酱</strong><small>读支付通知自动记账</small></span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="/projects/model-evaluation/demo/"><span><strong>模型回答裁判器</strong><small>对照评分标准给多份模型回答打分排名</small></span><span aria-hidden="true">↗</span></a></li>
+    </ul>
   </div>
   <section class="me" id="me" aria-labelledby="me-title">
     <div class="me-inner"><div class="me-copy">
@@ -211,8 +206,8 @@ footer{background:var(--paper);border-top:1px solid #62504442}
       <h2 class="big" id="articles-title">个人文章</h2>
       <ul class="article-list" id="ai-news-archive">
     <li><a href="https://hehaoran.com/articles/gemini-enterprise-model-choice/"><time datetime="2026-12-09">2026年12月9日</time><span><strong>企业版 Gemini 接入 Claude，Google 为什么让客户选对手的模型？</strong><small>Claude 当日由管理员选择启用，OpenAI 模型安排下周预览。两条时间表背后是企业选型。</small></span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://hehaoran.com/articles/why-i-cross-post-wechat-articles/"><time datetime="2026-12-09">2026年12月9日</time><span><strong>为什么我把公众号文章也发到独立站？</strong><small>从一篇 Nano Banana 3 稿件说起，算算第二个发布入口值不值那点维护工夫。</small></span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://hehaoran.com/articles/nano-banana-3-local-image-editing/"><time datetime="2026-12-09">2026年12月9日</time><span><strong>Nano Banana 3，能只改我圈的地方吗？</strong><small>拿一张旧海报做三次改动，看看改对一处之后，还要返工几处。</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://hehaoran.com/articles/why-i-cross-post-wechat-articles/"><time datetime="2026-12-08" title="站内编排日期">2026年12月8日</time><span><strong>为什么我把公众号文章也发到独立站？</strong><small>从一篇 Nano Banana 3 稿件说起，算算第二个发布入口值不值那点维护工夫。</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://hehaoran.com/articles/nano-banana-3-local-image-editing/"><time datetime="2026-12-07" title="站内编排日期">2026年12月7日</time><span><strong>Nano Banana 3，能只改我圈的地方吗？</strong><small>拿一张旧海报做三次改动，看看改对一处之后，还要返工几处。</small></span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://hehaoran.com/articles/why-i-bookmark-fewer-ai-tools/"><time datetime="2026-12-06">2026年12月6日</time><span><strong>为什么我越来越少收藏 AI 工具了？</strong><small>收藏只要一秒。一个工具能不能留下，要等你拿一件真活试过再说。</small></span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://hehaoran.com/articles/github-good-samaritans/"><time datetime="2026-11-30">2026年11月30日</time><span><strong>GitHub 赛博大善人</strong><small>从两本开源指南，看陌生人怎样接力修正、补充和改编作品。</small></span><span aria-hidden="true">↗</span></a></li>
       </ul>
