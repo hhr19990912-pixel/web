@@ -3,9 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全自动剪辑工作台 · Demo</title>
-<meta http-equiv="refresh" content="0; url=https://crazygoudanli.github.io/video-clip-sop/">
-<link rel="canonical" href="https://crazygoudanli.github.io/video-clip-sop/">
+<meta name="theme-color" content="#edf0f8">
+<meta name="description" content="全自动剪辑工作台。用示例素材体验选片、预览、封面确认和模拟排期。">
+<title>全自动剪辑工作台</title>
+<link rel="stylesheet" href="workbench.css">
+<script defer src="workbench.js"></script>
 </head>
-<body><p><a href="https://crazygoudanli.github.io/video-clip-sop/">打开全自动剪辑工作台演示</a></p></body>
+<body>
+<header class="masthead">
+  <a class="back" href="/#projects">← 个人作品</a>
+  <a class="source" href="https://crazygoudanli.github.io/video-clip-sop/">原项目页面 ↗</a>
+</header>
+<main class="workspace">
+  <div class="intro">
+    <div>
+      <h1>全自动剪辑工作台</h1>
+      <p>用一段示例录像走完选片、看片、封面和排期。</p>
+    </div>
+    <span class="demo-tag">交互演示</span>
+  </div>
+  <div class="editor">
+    <section class="library" aria-labelledby="clips-title">
+      <div class="pane-heading"><h2 id="clips-title">候选切片</h2><span id="clip-count"></span></div>
+      <div class="source-record">
+        <span class="media-symbol" aria-hidden="true">▶</span>
+        <div><strong>从问题到可试用的原型</strong><span>示例录像 · 18:20</span></div>
+      </div>
+      <div class="segments" id="segments"></div>
+    </section>
+    <section class="viewer" aria-labelledby="viewer-title">
+      <div class="pane-heading"><h2 id="viewer-title">竖屏预览</h2><span>9:16</span></div>
+      <div class="monitor">
+        <canvas class="frame" id="frame" width="360" height="640" role="img" aria-label="竖屏字幕样片"></canvas>
+      </div>
+      <div class="player">
+        <button class="play" type="button" id="play">播放</button>
+        <input type="range" id="seek" min="0" max="12" step=".1" value="0" aria-label="样片播放进度">
+        <output id="time" for="seek">00:00 / 00:12</output>
+      </div>
+      <p class="caption" id="caption"></p>
+    </section>
+    <section class="inspector" aria-labelledby="delivery-title">
+      <div class="pane-heading"><h2 id="delivery-title">审片与排期</h2></div>
+      <div class="control-group">
+        <label for="cover">选择封面</label>
+        <select id="cover">
+          <option value="violet">靛紫 · 轨道</option>
+          <option value="mint">青绿 · 网格</option>
+          <option value="peach">珊瑚 · 光圈</option>
+        </select>
+        <button class="outline" type="button" id="approve">看片通过</button>
+      </div>
+      <form id="schedule-form" class="control-group">
+        <label for="when">模拟发布时间</label>
+        <input type="datetime-local" required id="when">
+        <button class="primary" id="schedule" disabled>确认模拟排期</button>
+        <button class="outline" type="button" id="download" disabled>下载排期单</button>
+      </form>
+      <p class="status" id="schedule-state" role="status">等待看片通过</p>
+    </section>
+    <section class="timeline" aria-labelledby="timeline-title">
+      <div class="pane-heading"><h2 id="timeline-title">原片时间轴</h2><span>点击色块切换片段</span></div>
+      <div class="timeline-ruler" aria-hidden="true"><span>00:00</span><span>04:35</span><span>09:10</span><span>13:45</span><span>18:20</span></div>
+      <div class="timeline-track" id="timeline"></div>
+    </section>
+  </div>
+  <p class="footnote">画面与字幕均为示例。排期保留在当前页面，确认后可下载。</p>
+</main>
+</body>
 </html>
