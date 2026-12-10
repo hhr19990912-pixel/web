@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9f3fc">
+<meta name="description" content="售后协作台演示。用虚构订单体验查询物流、起草回复、转人工和结单。">
+<title>售后协作台</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top wrap">
+  <a href="/#projects">← 个人作品</a>
+  <span>示例工作区</span>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>售后协作台</h1><p>从买家的第一条消息，到一张工单的处理结果。</p></div>
+    <div class="intro-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="desk">
+    <section class="queue" aria-labelledby="queue-title">
+      <div class="pane-header"><h2 id="queue-title">工单收件箱</h2><span id="count"></span></div>
+      <div class="filters">
+        <label for="search">搜索工单</label><input id="search" type="search" placeholder="姓名、商品或单号">
+        <label for="filter">工单状态</label><select id="filter"><option value="">全部状态</option><option value="open">待跟进</option><option value="handoff">已转人工</option><option value="resolved">已结单</option></select>
+      </div>
+      <div id="tickets" class="tickets" role="group" aria-label="选择工单"></div>
+    </section>
+    <section class="conversation" id="conversation" aria-label="当前会话">
+      <div id="conversation-heading" class="pane-header"></div>
+      <div id="messages" class="messages" aria-label="会话消息"></div>
+      <form id="composer" class="composer">
+        <label for="reply">回复草稿</label><textarea id="reply" rows="3" maxlength="500" placeholder="输入回复，或使用订单资料起草"></textarea>
+        <div class="actions"><button id="draft" type="button">按资料起草</button><button id="send" class="primary" type="submit" disabled>模拟发送</button></div>
+      </form>
+      <p class="activity" id="activity" role="status"></p>
+    </section>
+    <aside class="context" aria-labelledby="context-title">
+      <div class="pane-header"><h2 id="context-title">订单与知识</h2></div>
+      <div id="context-body" class="context-body"></div>
+      <div id="workflow" class="workflow">
+        <button type="button" id="handoff">转人工</button>
+        <button type="button" id="resolve">标记结单</button>
+      </div>
+    </aside>
+  </div>
+  <footer>交互演示 · 订单、买家及售后规则均为示例。消息只在此页面模拟发送。</footer>
+</main>
+</body>
+</html>
