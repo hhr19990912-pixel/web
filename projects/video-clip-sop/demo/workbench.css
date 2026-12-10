@@ -33,7 +33,6 @@ button:disabled { color: var(--muted); background: #eef0f6; border-color: var(--
   background: var(--paper);
 }
 .masthead a { font-size: 14px; font-weight: 680; padding-block: 10px; }
-.source { color: var(--muted); }
 .workspace { width: min(1280px, calc(100% - 40px)); margin: 36px auto; }
 .intro { display: flex; gap: 16px; justify-content: space-between; align-items: end; margin-bottom: 24px; }
 h1, h2, p { margin: 0; }
