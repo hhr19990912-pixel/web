@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek R1 发布，我更关心小模型能做什么 | 何浩然——AI产品经理进化中</title>
+<meta name="description" content="六个蒸馏版给了小团队试跑的空间，先拿设备能承受的版本做一道可验收的题。">
+<meta property="og:title" content="DeepSeek R1 发布，我更关心小模型能做什么">
+<meta property="og:description" content="六个蒸馏版给了小团队试跑的空间，先拿设备能承受的版本做一道可验收的题。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hehaoran.com/articles/deepseek-r1-small-models/cover.webp">
+<meta property="article:published_time" content="2026-12-10">
+<link rel="canonical" href="https://hehaoran.com/articles/deepseek-r1-small-models/">
+<link rel="stylesheet" href="/articles/articles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="何浩然首页">何浩然</a>
+  <a href="/articles/">个人文章</a>
+</header>
+<main class="reading">
+  <article>
+    <h1>DeepSeek R1 发布，我更关心小模型能做什么</h1>
+    <p class="article-date">新闻日期 <time datetime="2025-01-20">2025年1月20日</time> · 发布日期 <time datetime="2026-12-10">2026年12月10日</time></p>
+    <img class="cover" src="cover.webp" width="1410" height="600" alt="一块大型模型网格连接到六块独立的小模型">
+    <div class="prose">
+<p>2025 年 1 月 20 日，DeepSeek 把 R1 放上网站和 API，也一口气给出 6 个蒸馏模型。看到最小的 1.5B，我想到的是一个很具体的变化。想验证推理能力的团队，现在可以拿一个体量小得多的版本，从自己手边的一类题开始试。</p>
+<p>完整 R1 总计 671B 参数，每次推理激活约 37B。那是混合专家架构的两个口径。激活数能说明每一步参与计算的规模，<strong>部署完整模型仍需考虑全部权重的存放和访问。</strong>蒸馏模型另有一组名字，从 1.5B 到 70B。选下载项时该看哪个数字？先找模型全名，再核对总参数和实际格式。</p>
+<h2>小模型究竟学到了什么？</h2>
+<p>DeepSeek 用 R1 生成的推理数据，微调了基于 Qwen2.5 和 Llama 系列的小模型。蒸馏的意思可以从一道数学题理解。学生模型能看见老师尝试过的解法，再从这些样本里学怎样拆题。至于遇到题型变化时能不能找出新的方法，得拿新题去验。</p>
+<p>所以我看发布页的图表时，会先找模型的全名。官方给 32B 和 70B 蒸馏版提供了单独的成绩，也在一些任务上把它们与 o1‑mini 比较。完整 R1 参与的另一张对照表，不能给 1.5B 或 7B 代领成绩。同样是推理题，约束换个位置，或者题目多出一条无关信息，模型就可能走进完全不同的解法。</p>
+<h2>先做一条本地样例</h2>
+<p>假设我要检查一张报销表，最先交给小模型的活可以是找条款冲突。给它一份简短的规则和虚构单据，让它指出哪条需要补材料，并附上规则里的对应文字。接着准备几张应该直接通过的表，看它是否每次都凭空找错。<strong>两类样本同时测</strong>，才能估算人工还有多少事要做。</p>
+<p>设备这边也有两套账。第一套问权重能否放下。用更低位宽存储权重，也就是量化，可能减轻内存压力。第二套问放下后，长输入、生成过程的缓存和多路并发还能不能撑住。同一个 7B，换了精度或推理框架，速度、输出以及硬件要求都可能变化。我会把版本和输入长度随结果记下来，以免一次成功的短题掩盖真正的瓶颈。</p>
+<p><strong>怎么判断小模型值得继续部署？</strong>如果小模型在一类问题上偶尔卡住，能把不确定的单据交回给人，仍可能省工。要是错误看起来有理有据，还必须逐条重算，使用门槛就从算力移到了复核。小模型最打动我的地方，是给了团队一次费用可控的试跑机会。用它找到一件确实能接住的小事，比给它贴上完整 R1 的成绩单更有说服力。</p>
+<p><em>本文由 AI 基于新闻发布当日已公开的资料起草。文中设想用于说明分析思路。</em></p>
+<h2>官方来源</h2>
+<ul>
+<li><a href="https://deepseek.com/en/news/deepseek-r1/">DeepSeek｜R1 发布公告</a></li>
+<li><a href="https://github.com/deepseek-ai/DeepSeek-R1">DeepSeek｜R1 模型仓库和评测</a></li>
+</ul>
+    </div>
+  </article>
+  <footer><a href="/articles/#ai-news-archive">返回 AI 新闻回顾系列</a></footer>
+</main>
+</body>
+</html>

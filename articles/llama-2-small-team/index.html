@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llama 2 发布，小团队能自己跑大模型了吗？ | 何浩然——AI产品经理进化中</title>
+<meta name="description" content="权重可以下载以后，许可、显存和日常维护才是小团队要算的账。">
+<meta property="og:title" content="Llama 2 发布，小团队能自己跑大模型了吗？">
+<meta property="og:description" content="权重可以下载以后，许可、显存和日常维护才是小团队要算的账。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hehaoran.com/articles/llama-2-small-team/cover.webp">
+<meta property="article:published_time" content="2026-12-10">
+<link rel="canonical" href="https://hehaoran.com/articles/llama-2-small-team/">
+<link rel="stylesheet" href="/articles/articles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="何浩然首页">何浩然</a>
+  <a href="/articles/">个人文章</a>
+</header>
+<main class="reading">
+  <article>
+    <h1>Llama 2 发布，小团队能自己跑大模型了吗？</h1>
+    <p class="article-date">新闻日期 <time datetime="2023-07-18">2023年7月18日</time> · 发布日期 <time datetime="2026-12-10">2026年12月10日</time></p>
+    <img class="cover" src="cover.webp" width="1410" height="600" alt="三块标注 7B、13B 和 70B 的模型芯片">
+    <div class="prose">
+<p><strong>模型文件能放到自己的机器上</strong>，谁来保证它明天早上还能回答问题？2023 年 7 月 18 日，Meta 发布 Llama 2。我最关心的是，小团队终于能接手哪一段工作，又得为此多接下哪些活。</p>
+<p>Meta 公布了 7B、13B、70B 三档模型，提供预训练版和面向对话的微调版。B 代表十亿参数。小团队可以先选一档，拿自己的材料验证效果。以前，改造一个大模型往往要从服务商提供的接口想办法。如今可以选择自己控制运行环境，也可以从 Azure 等渠道取得模型。</p>
+<h2>文件能下载，许可也得一起读</h2>
+<p>Meta 允许在许可条件下研究和商用。这里值得记住的是“许可条件”几个字。Llama 2 有专门的社区许可和可接受使用政策。再分发模型时有相应义务，许可还对发布日上一自然月月活超过 7 亿的特定产品或服务设了额外授权要求。</p>
+<p>小团队通常不会碰到那条规模门槛，但产品分发形式会影响要做的事。把模型用在公司内部的检索工具里，和把模型权重随软件一起交付给客户，是两种安排。阅读许可时，我会先把产品怎么跑、客户会收到什么写清楚，再逐项找与这个方案有关的条款。只记住“可以商用”，到了交付环节容易重做。</p>
+<h2>我会拿一份经常被问错的文档试</h2>
+<p>假设团队想做售后查询。我会先选一份频繁更新的退换货规则，准备几条只差一个条件的问题。订单过期一天能退吗？某类耗材拆封后还能换吗？把同类问题加进一套测试，能看出小模型是在引用规定，还是只写了一封语气友好的邮件。</p>
+<p>7B 的权重容易装进较有限的资源预算，70B 则给我一个检验答案质量的参照。按公开的参数规模估算，7B 用 16 位存储权重，权重本身就大约需要 14 GB。<strong>机器能加载权重只算第一步。</strong>长输入、同时来的请求，以及生成答案时占用的额外显存，都可能使一次成功的演示变成一项难维护的服务。实际怎么选？我会留下一页记录，写上模型版本、测试问题、机器规格，再分别测单人使用和集中提问。</p>
+<p>还有一件事容易被低估。即使推理留在自己的机器上，提问内容也可能写进应用日志。谁能看日志、什么时候清理、文档改版后怎么更新，仍要由团队决定。原先交给服务商的一部分工作，搬到了自己桌上。</p>
+<h2>什么情况下我会继续做下去？</h2>
+<p><strong>如果 7B 能给出可靠出处</strong>，答不准时能转给人，部署就值得往前走。如果团队要经常处理跨文档推理，我会在加机器之前先查出是检索漏了材料，还是模型拿到了材料仍然答错。前一个问题用更大的模型也未必省事。这个对照能让团队知道钱该花在哪儿。</p>
+<p>Llama 2 发布给了小团队一个实际选项。拿一份手边的材料，在能管得住的环境里验证模型。第二天还肯继续维护这套东西，才说明它有机会从试验变成产品。</p>
+<p><em>本文由 AI 基于新闻发布当日已公开的资料起草。文中设想用于说明分析思路。</em></p>
+<h2>官方来源</h2>
+<ul>
+<li><a href="https://ai.meta.com/blog/llama-2/">Meta｜Llama 2 发布公告</a></li>
+<li><a href="https://github.com/meta-llama/llama/blob/llama_v2/LICENSE">Meta｜Llama 2 社区许可</a></li>
+<li><a href="https://arxiv.org/abs/2307.09288v1">Meta｜Llama 2 论文</a></li>
+</ul>
+    </div>
+  </article>
+  <footer><a href="/articles/#ai-news-archive">返回 AI 新闻回顾系列</a></footer>
+</main>
+</body>
+</html>

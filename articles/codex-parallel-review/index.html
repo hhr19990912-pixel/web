@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 能同时接几件活，我该怎么验收？ | 何浩然——AI产品经理进化中</title>
+<meta name="description" content="多个线程可以一起做事，最终要验收的是合到一起的那一份改动。">
+<meta property="og:title" content="Codex 能同时接几件活，我该怎么验收？">
+<meta property="og:description" content="多个线程可以一起做事，最终要验收的是合到一起的那一份改动。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hehaoran.com/articles/codex-parallel-review/cover.webp">
+<meta property="article:published_time" content="2026-12-10">
+<link rel="canonical" href="https://hehaoran.com/articles/codex-parallel-review/">
+<link rel="stylesheet" href="/articles/articles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="何浩然首页">何浩然</a>
+  <a href="/articles/">个人文章</a>
+</header>
+<main class="reading">
+  <article>
+    <h1>Codex 能同时接几件活，我该怎么验收？</h1>
+    <p class="article-date">新闻日期 <time datetime="2026-02-02">2026年2月2日</time> · 发布日期 <time datetime="2026-12-10">2026年12月10日</time></p>
+    <img class="cover" src="cover.webp" width="1410" height="600" alt="三条独立的开发分支汇入一份待审查的工作">
+    <div class="prose">
+<p>把“补空状态”“加一个回归测试”“更新说明”同时交出去，三个线程都可能很快回到“完成”。我最担心的是，负责测试的线程沿用了旧字段，写说明的线程记下了新字段。单看每份结果都合理，合在一起却讲了两个版本的产品。</p>
+<p>2026 年 2 月 2 日，OpenAI 发布 macOS 版 Codex 桌面应用。它按项目组织独立线程，可以同时跟进多个编码任务。线程里能查看代码差异、针对改动评论，也可以打开编辑器继续手工处理。应用还内置了 Git worktree 支持。简单说，同一个 Git 仓库可以有几个分开的工作目录，让各任务的未提交改动各待在自己的地方。</p>
+<h2>派单时就写清谁依赖谁</h2>
+<p>我会先问三件事。谁负责决定字段叫什么？谁依赖这个答案？谁最后检查合在一起的结果？如果三个任务都要碰同一接口，我会先定接口，再让不同线程各自去验证。两个线程也可以独立尝试不同实现，不过需要明确最后只采用哪一条，不能把两份按完成先后顺手都合上。</p>
+<p><strong>适合先并发的是边界已经清楚的工作。</strong>比如让一个线程处理列表页的空状态，另一个核对现有导出格式。两边用同一版本作为起点，结束时给出改动范围和验证方法。我切回任意线程，都能顺着那里的记录看它当时用了什么前提。</p>
+<p>worktree 在这里解决的是工作目录的隔离。两个线程可以在不同目录改同一个文件，互不覆盖对方眼前的工作。准备把变更带回同一个版本时，双方可能仍然需要合并，还可能出现内容表面能合、行为已经打架的情况。两个线程用同一个数据库或写同一个外部服务，也不会因为代码目录分开就自动隔离。</p>
+<h2>最后一遍得看合在一起的版本</h2>
+<p>三份都显示完成以后，怎么查？<strong>先对需求，再看差异，最后走一遍实际使用流程。</strong>需求要能对应到差异里的改动，也要在合并后的页面上能看到效果。遇到测试报告，只看“通过”的字样不够。<strong>确认测试跑的是合并后的代码</strong>，环境和样例覆盖了这次改动。</p>
+<p>这套做法特别适合查隐性的相互影响。比如空状态现在提示重新导入，导出功能却把空表当成错误。单独测试时，每个线程可能各对一半。把一份空数据从导入走到导出，我才能发现产品在同一件事上给了两套答案。</p>
+<p>回到三个“完成”的线程。只要我还有精力看懂每一份差异，并把使用路径走到底，同时派活就有意义。我要是已经顾不上第三份测试从哪儿来，就先少开一个线程。桌面应用省下了切换任务的时间，省出来的那段，我想留给最终验收。</p>
+<p><em>本文由 AI 基于新闻发布当日已公开的资料起草。文中设想用于说明分析思路。</em></p>
+<h2>官方来源</h2>
+<ul>
+<li><a href="https://openai.com/index/introducing-the-codex-app/">OpenAI｜Codex 桌面应用发布公告</a></li>
+</ul>
+    </div>
+  </article>
+  <footer><a href="/articles/#ai-news-archive">返回 AI 新闻回顾系列</a></footer>
+</main>
+</body>
+</html>

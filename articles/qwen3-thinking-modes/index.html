@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3 给了我两个选项，什么时候该让 AI 多想一会儿？ | 何浩然——AI产品经理进化中</title>
+<meta name="description" content="把会议文字的排版和找矛盾分开，算算什么时候值得加推理预算。">
+<meta property="og:title" content="Qwen3 给了我两个选项，什么时候该让 AI 多想一会儿？">
+<meta property="og:description" content="把会议文字的排版和找矛盾分开，算算什么时候值得加推理预算。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hehaoran.com/articles/qwen3-thinking-modes/cover.webp">
+<meta property="article:published_time" content="2026-12-10">
+<link rel="canonical" href="https://hehaoran.com/articles/qwen3-thinking-modes/">
+<link rel="stylesheet" href="/articles/articles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="何浩然首页">何浩然</a>
+  <a href="/articles/">个人文章</a>
+</header>
+<main class="reading">
+  <article>
+    <h1>Qwen3 给了我两个选项，什么时候该让 AI 多想一会儿？</h1>
+    <p class="article-date">新闻日期 <time datetime="2025-04-29">2025年4月29日</time> · 发布日期 <time datetime="2026-12-10">2026年12月10日</time></p>
+    <img class="cover" src="cover.webp" width="1410" height="600" alt="同一份文档分别沿直线和折线路径到达结果">
+    <div class="prose">
+<p>同一段会议文字，前一句请 AI“分成三段”，后一句请它“把互相矛盾的决定找出来”。看上去都在处理一份材料。第一句有清楚的格式，第二句得核对前后说法，还得分辨谁说的话最后算数。2025 年 4 月 29 日，Qwen3 发布。我想用它的两个模式处理这两句，看省下的时间到底落在哪儿。</p>
+<p>Qwen 团队发布了两款混合专家模型和六款稠密模型，公告称开放权重采用 Apache 2.0 许可。让我更在意的是，<strong>同一个模型可以在思考和非思考模式之间切换</strong>。公告给了推理接口示例，也展示了用 <code>/think</code> 与 <code>/no_think</code> 表达偏好。部署方能控制是否启用思考，还可以为支持的用法设推理预算。</p>
+<h2>把慢用在分歧上</h2>
+<p>“分成三段”有直接的验收方式。扫一眼格式，再确认句子没有被改坏。即使每次少等的时间很短，一天里反复整理材料，等待也会叠起来。非思考模式可以先承担这些输入齐全、格式明确、返工便宜的工作。</p>
+<p>找会议纪要里的矛盾则值得多花一步。假设开头说由销售汇总需求，末尾改成了由运营收件。模型得分辨第二句是不是临时意见，最后到底有没有人确认。多花这一步要交回什么？给它思考时间后，我会要求最终答案列出两段原文的位置和无法判定的地方。能定位到原句，负责写纪要的人才知道该找谁确认。</p>
+<p>思考模式会把生成预算花到推理上，时间和算力要记进账里。多想后如果只是重复材料，审稿人的时间还会增加。判断值不值，我会把两次模式的结果一起看。谁漏了约束、谁把草案当成决定、谁列的原文更容易核对？真正有用的改进应该出现于这些地方。</p>
+<h2>每次都切换，也有使用成本</h2>
+<p>把两个开关原样交给用户，遇到每个任务都要先选一次。做成工具，我会用任务类型提供初始选项。格式改写先走快的路径。冲突检查允许用户加预算。<strong>两条路径仍用同一组保留样例验收</strong>，这样换了提示词以后，能看出是真提高了准确性，还是恰好适合某一批输入。</p>
+<p>整份纪要都值得慢慢看吗？一份材料也可以拆开做。先用快速模式标出段落和责任人，再对疑似冲突的三处做推理。这个办法给复杂段落留出了时间，也给审阅的人留下了一份对照表。碰到全文依赖很强的任务，则要把必要上下文补回去，免得切段时把决定和原委拆散。</p>
+<p>回到那份会议文字，我愿意等模型找出两处互相打架的原话。三段式排版，随手就该完成。Qwen3 把这个决定留给了使用者。哪一处应当多想，拿我能不能核对、返工重不重来决定，比把开关一直开着更省心。</p>
+<p><em>本文由 AI 基于新闻发布当日已公开的资料起草。文中设想用于说明分析思路。</em></p>
+<h2>官方来源</h2>
+<ul>
+<li><a href="https://qwenlm.github.io/blog/qwen3/">Qwen 团队｜Qwen3 发布公告</a></li>
+</ul>
+    </div>
+  </article>
+  <footer><a href="/articles/#ai-news-archive">返回 AI 新闻回顾系列</a></footer>
+</main>
+</body>
+</html>
