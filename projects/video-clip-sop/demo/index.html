@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#edf0f8">
-<meta name="description" content="全自动剪辑工作台。用示例素材体验选片、预览、封面确认和模拟排期。">
+<meta name="description" content="把课程、直播或访谈录像剪成竖屏短视频。用示例素材体验自动挑片、字幕预览和审核排期。">
 <title>全自动剪辑工作台</title>
-<link rel="stylesheet" href="workbench.css">
+<link rel="stylesheet" href="workbench.css?v=guide">
 <script defer src="workbench.js"></script>
 </head>
 <body>
@@ -14,16 +14,23 @@
   <a class="back" href="/#projects">← 个人作品</a>
 </header>
 <main class="workspace">
-  <div class="intro">
-    <div>
-      <h1>全自动剪辑工作台</h1>
-      <p>用一段示例录像走完选片、看片、封面和排期。</p>
+  <section class="intro" aria-labelledby="workbench-title">
+    <div class="intro-head">
+      <div>
+        <h1 id="workbench-title">全自动剪辑工作台</h1>
+        <p>把课程、直播或访谈的长录像，剪成带字幕的竖屏短视频。</p>
+      </div>
+      <a class="start-demo" href="#clips-title">从示例片段开始 <span aria-hidden="true">↓</span></a>
     </div>
-    <span class="demo-tag">交互演示</span>
-  </div>
+    <ol class="guide" aria-label="短视频制作流程">
+      <li><span aria-hidden="true">1</span><div><strong>给它一段长录像</strong><p>演示已备好一段 18 分 20 秒的录像。</p></div></li>
+      <li><span aria-hidden="true">2</span><div><strong>自动挑片、加字幕</strong><p>选一段候选片段，看看做成竖屏是什么样。</p></div></li>
+      <li><span aria-hidden="true">3</span><div><strong>确认成片、安排发布</strong><p>选封面，确认样片，再模拟排期。</p></div></li>
+    </ol>
+  </section>
   <div class="editor">
     <section class="library" aria-labelledby="clips-title">
-      <div class="pane-heading"><h2 id="clips-title">候选切片</h2><span id="clip-count"></span></div>
+      <div class="pane-heading"><h2 id="clips-title" tabindex="-1">候选片段</h2><span id="clip-count"></span></div>
       <div class="source-record">
         <span class="media-symbol" aria-hidden="true">▶</span>
         <div><strong>从问题到可试用的原型</strong><span>示例录像 · 18:20</span></div>
@@ -31,7 +38,7 @@
       <div class="segments" id="segments"></div>
     </section>
     <section class="viewer" aria-labelledby="viewer-title">
-      <div class="pane-heading"><h2 id="viewer-title">竖屏预览</h2><span>9:16</span></div>
+      <div class="pane-heading"><h2 id="viewer-title">竖屏短片预览</h2><span>9:16</span></div>
       <div class="monitor">
         <canvas class="frame" id="frame" width="360" height="640" role="img" aria-label="竖屏字幕样片"></canvas>
       </div>
@@ -67,7 +74,7 @@
       <div class="timeline-track" id="timeline"></div>
     </section>
   </div>
-  <p class="footnote">画面与字幕均为示例。排期保留在当前页面，确认后可下载。</p>
+  <p class="footnote">本页用预设片段演示剪辑流程。排期为模拟，确认后可下载排期单。</p>
 </main>
 </body>
 </html>
