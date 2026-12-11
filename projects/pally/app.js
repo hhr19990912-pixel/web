@@ -93,7 +93,7 @@ function desk() {
   const pending = pendingTasks();
   return `
     <section class="desk-head" aria-labelledby="overview-heading">
-      <div class="page-title"><span class="workspace-name">栖桥科技 · 示例团队</span><h1 id="overview-heading">工作总览</h1><p>核对助理整理的建议，再决定哪些进入下一步。</p></div>
+      <div class="page-title"><span class="workspace-name">栖桥科技 · 示例团队</span><h1 id="overview-heading">工作总览</h1><p>给 HR 处理招聘和人事待办。先打开审批收件箱，试着确认或退回一项面试安排。</p></div>
       <dl class="desk-metrics"><div><dt>待确认</dt><dd>${pending.length}</dd></div><div><dt>人才档案</dt><dd>${candidates.length}</dd></div><div><dt>招聘岗位</dt><dd>${jobs.length}</dd></div></dl>
     </section>
     <div class="desk-grid">

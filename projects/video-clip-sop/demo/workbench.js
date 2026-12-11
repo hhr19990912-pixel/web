@@ -14,6 +14,7 @@ const elements = Object.fromEntries([
   'frame', 'time', 'seek', 'cover', 'approve', 'segments', 'timeline', 'clip-count',
   'play', 'caption', 'schedule', 'download', 'schedule-state', 'schedule-form', 'when'
 ].map(id => [id, document.getElementById(id)]));
+const editor = document.querySelector('.editor');
 const ctx = elements.frame.getContext('2d');
 let currentClip = 0;
 let seconds = 0;
@@ -98,7 +99,7 @@ function drawFrame() {
 function stopPlayback() {
   cancelAnimationFrame(animationFrame);
   animationFrame = 0;
-  elements.play.textContent = seconds === duration ? '重播' : '播放';
+  elements.play.textContent = seconds === duration ? '重播样片' : '播放样片';
 }
 
 function tick(now) {
@@ -116,13 +117,20 @@ function showStatus(text, state = 'pending') {
   elements['schedule-state'].dataset.state = state;
 }
 
+function pointToReview() {
+  if (editor.dataset.next !== 'play') return;
+  editor.dataset.next = 'approve';
+  showStatus('选好封面，点「确认样片和封面」。');
+}
+
 function resetApproval() {
   queued = null;
   elements.approve.disabled = false;
-  elements.approve.textContent = '看片通过';
+  elements.approve.textContent = '确认样片和封面';
   elements.schedule.disabled = true;
   elements.download.disabled = true;
-  showStatus('等待看片通过');
+  editor.dataset.next = 'play';
+  showStatus('先播放样片，选好封面再确认。');
 }
 
 function selectClip(index) {
@@ -181,23 +189,28 @@ elements.play.addEventListener('click', () => {
   }
   if (seconds === duration) seconds = 0;
   startedAt = performance.now() - seconds * 1000;
-  elements.play.textContent = '暂停';
+  elements.play.textContent = '暂停样片';
+  pointToReview();
   animationFrame = requestAnimationFrame(tick);
 });
 elements.seek.addEventListener('input', () => {
   seconds = Number(elements.seek.value);
   stopPlayback();
   drawFrame();
+  pointToReview();
 });
 elements.cover.addEventListener('change', () => {
+  const playbackStarted = editor.dataset.next !== 'play';
   resetApproval();
+  if (playbackStarted) pointToReview();
   drawFrame();
 });
 elements.approve.addEventListener('click', () => {
   elements.approve.disabled = true;
-  elements.approve.textContent = '已通过看片';
+  elements.approve.textContent = '样片和封面已确认';
   elements.schedule.disabled = false;
-  showStatus('看片已通过，可以确认模拟排期。', 'ready');
+  editor.dataset.next = 'schedule';
+  showStatus('检查日期和时间，然后点「确认模拟排期」。', 'ready');
 });
 
 const tomorrow = new Date();
@@ -207,6 +220,7 @@ elements.when.addEventListener('input', () => {
   if (!queued && elements['schedule-state'].dataset.state !== 'error') return;
   queued = null;
   elements.download.disabled = true;
+  editor.dataset.next = 'schedule';
   showStatus('发布时间已修改，请确认模拟排期。');
 });
 elements['schedule-form'].addEventListener('submit', event => {
@@ -214,6 +228,7 @@ elements['schedule-form'].addEventListener('submit', event => {
   if (elements.schedule.disabled) return;
   const when = new Date(elements.when.value);
   if (!Number.isFinite(when.getTime()) || when.getTime() <= Date.now()) {
+    editor.dataset.next = 'schedule';
     showStatus('请选择未来的时间。', 'error');
     return;
   }
@@ -227,6 +242,7 @@ elements['schedule-form'].addEventListener('submit', event => {
     状态: '演示排期'
   };
   elements.download.disabled = false;
+  editor.dataset.next = 'download';
   showStatus('模拟排期已记录：' + queued.排期.replace('T', ' '), 'ready');
 });
 elements.download.addEventListener('click', () => {

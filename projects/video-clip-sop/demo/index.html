@@ -6,31 +6,24 @@
 <meta name="theme-color" content="#edf0f8">
 <meta name="description" content="把课程、直播或访谈录像剪成竖屏短视频。用示例素材体验自动挑片、字幕预览和审核排期。">
 <title>全自动剪辑工作台</title>
-<link rel="stylesheet" href="workbench.css?v=guide">
-<script defer src="workbench.js"></script>
+<link rel="stylesheet" href="workbench.css?v=amber">
+<script defer src="workbench.js?v=amber"></script>
 </head>
 <body>
 <header class="masthead">
   <a class="back" href="/#projects">← 个人作品</a>
 </header>
 <main class="workspace">
-  <section class="intro" aria-labelledby="workbench-title">
-    <div class="intro-head">
-      <div>
-        <h1 id="workbench-title">全自动剪辑工作台</h1>
-        <p>把课程、直播或访谈的长录像，剪成带字幕的竖屏短视频。</p>
-      </div>
-      <a class="start-demo" href="#clips-title">从示例片段开始 <span aria-hidden="true">↓</span></a>
+  <div class="intro">
+    <div>
+      <h1>全自动剪辑工作台</h1>
+      <p>选一段从长录像里挑出的片段，播放样片，确认后模拟排期。</p>
     </div>
-    <ol class="guide" aria-label="短视频制作流程">
-      <li><span aria-hidden="true">1</span><div><strong>给它一段长录像</strong><p>演示已备好一段 18 分 20 秒的录像。</p></div></li>
-      <li><span aria-hidden="true">2</span><div><strong>自动挑片、加字幕</strong><p>选一段候选片段，看看做成竖屏是什么样。</p></div></li>
-      <li><span aria-hidden="true">3</span><div><strong>确认成片、安排发布</strong><p>选封面，确认样片，再模拟排期。</p></div></li>
-    </ol>
-  </section>
-  <div class="editor">
+    <span class="demo-tag">交互演示</span>
+  </div>
+  <div class="editor" data-next="play">
     <section class="library" aria-labelledby="clips-title">
-      <div class="pane-heading"><h2 id="clips-title" tabindex="-1">候选片段</h2><span id="clip-count"></span></div>
+      <div class="pane-heading"><h2 id="clips-title">候选片段</h2><span id="clip-count"></span></div>
       <div class="source-record">
         <span class="media-symbol" aria-hidden="true">▶</span>
         <div><strong>从问题到可试用的原型</strong><span>示例录像 · 18:20</span></div>
@@ -43,7 +36,7 @@
         <canvas class="frame" id="frame" width="360" height="640" role="img" aria-label="竖屏字幕样片"></canvas>
       </div>
       <div class="player">
-        <button class="play" type="button" id="play">播放</button>
+        <button class="play" type="button" id="play">播放样片</button>
         <input type="range" id="seek" min="0" max="12" step=".1" value="0" aria-label="样片播放进度">
         <output id="time" for="seek">00:00 / 00:12</output>
       </div>
@@ -58,7 +51,7 @@
           <option value="mint">青绿 · 网格</option>
           <option value="peach">珊瑚 · 光圈</option>
         </select>
-        <button class="outline" type="button" id="approve">看片通过</button>
+        <button class="outline" type="button" id="approve">确认样片和封面</button>
       </div>
       <form id="schedule-form" class="control-group">
         <label for="when">模拟发布时间</label>
@@ -66,7 +59,7 @@
         <button class="primary" id="schedule" disabled>确认模拟排期</button>
         <button class="outline" type="button" id="download" disabled>下载排期单</button>
       </form>
-      <p class="status" id="schedule-state" role="status">等待看片通过</p>
+      <p class="status" id="schedule-state" role="status">先播放样片，选好封面再确认。</p>
     </section>
     <section class="timeline" aria-labelledby="timeline-title">
       <div class="pane-heading"><h2 id="timeline-title">原片时间轴</h2><span>点击色块切换片段</span></div>
