@@ -1,0 +1,29 @@
+/* Shared portfolio theme. Keep each demo's layout and state selectors. */
+:root {
+ color-scheme:dark;
+ --page:#070809; --bg:#070809; --surface:#131518; --panel:#101215; --paper:#14171a; --card:#171a1d; --panel-high:#202429;
+ --ink:#f4f5f6; --body:#d8dce0; --dark:#f4f5f6; --muted:#acb3bc; --faint:#959ea8; --line:#33383e; --line2:#292e33;
+ --accent:#c8f751; --accent-text:#d6ff83; --accent-soft:#222e16; --accent-hover:#e2ff98; --on-accent:#101408;
+ --green:var(--accent); --pine:#e2ffac; --lime:#29381b; --soft:#222b1a; --tint:#222e16; --ochre:#ffc389;
+ --blue:var(--accent); --blue-soft:#243117; --peach:#182c39; --amber-ink:#8ddaff; --monitor:#090b0d;
+ --deep:var(--accent); --navy:var(--accent); --navy2:#d9dee5; --gold:var(--accent); --gold-ink:#d2f987; --gold-soft:#243117;
+ --success:#89e8b5; --sage:#b7ed75; --lilac:#83ceff; --alert:#ff9890;
+ --ok:#85e7b6; --ok-bg:#133128; --warn:#ffcf81; --warn-bg:#392d17; --dead:#ff9a91; --dead-bg:#402325;
+ --att:#8bd6ff; --att-bg:#162d40; --def:#c4b1ff; --def-bg:#29213a;
+ accent-color:var(--accent);background-color:var(--page)
+}
+body{
+ min-height:100svh;background-color:var(--page);
+ background-image:radial-gradient(ellipse at 85% 0,rgba(170,230,69,.105),transparent 42%),radial-gradient(ellipse at 5% 65%,rgba(67,153,218,.05),transparent 40%),radial-gradient(#ffffff0e .8px,transparent 1px);
+ background-size:100% 100%,100% 100%,24px 24px;background-attachment:fixed;
+}
+::selection{color:#0b1007;background:#c8f751}
+:where(input,textarea,select,option){color:var(--ink);background:#101215}
+::placeholder{color:#939da7;opacity:1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:where(.panel,.desk-head,.editor,.phone,.blk,.steps,.card){box-shadow:inset 0 1px #ffffff08,0 12px 34px #0002}
+.navigation{background:#101215ed;backdrop-filter:blur(18px)}
+:where(button,a){transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s}
+button:enabled:hover{border-color:var(--accent)}
+button.primary:enabled,.editor[data-next=play] #play,.editor[data-next=approve] #approve,.editor[data-next=schedule] #schedule{box-shadow:0 0 22px #c8f75116}
+@media(prefers-reduced-motion:reduce){button,a{transition:none}}

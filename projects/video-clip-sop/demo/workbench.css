@@ -6,7 +6,7 @@
   --ink: #f4eee5;
   --muted: #c3c1be;
   --line: #495055;
-  --accent: #f6c078;
+  --accent: #c8f751;
   --accent-soft: #42382c;
   --accent-text: #ffcf91;
   --on-accent: #251b11;
@@ -79,7 +79,7 @@ h1 { font-size: clamp(29px, 4vw, 49px); letter-spacing: -.055em; line-height: 1.
   color: var(--ink);
 }
 .segment:hover { background: var(--paper); border-color: var(--line); }
-.segment[aria-pressed="true"] { background: var(--accent-soft); border-color: #af8051; color: #f6c078; }
+.segment[aria-pressed="true"] { background: var(--accent-soft); border-color: #758f3f; color: #c8f751; }
 .segment .number { grid-area: num; align-self: center; font: 12px var(--mono); text-align: center; }
 .segment strong { grid-area: name; font-size: 14px; }
 .segment small { grid-area: stamp; color: var(--muted); font: 12px var(--mono); }
@@ -122,9 +122,9 @@ h1 { font-size: clamp(29px, 4vw, 49px); letter-spacing: -.055em; line-height: 1.
 .timeline .pane-heading { background: none; border: 0; padding: 0; min-height: 42px; }
 .timeline-ruler { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--muted); }
 .timeline-track { position: relative; height: 49px; margin-top: 6px; border: 1px solid var(--line); border-radius: 5px; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 25%), var(--page); }
-.timeline-clip { position: absolute; top: 3px; bottom: 3px; left: var(--offset); width: var(--length); min-width: 24px; padding: 0; border: 1px solid #98734f; border-radius: 3px; background: #483a2c; color: #f6c078; font: 700 12px var(--mono); }
+.timeline-clip { position: absolute; top: 3px; bottom: 3px; left: var(--offset); width: var(--length); min-width: 24px; padding: 0; border: 1px solid #758f3f; border-radius: 3px; background: #233019; color: #c8f751; font: 700 12px var(--mono); }
 .timeline-clip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.timeline-clip:not([aria-pressed="true"]):hover { background: #584535; }
+.timeline-clip:not([aria-pressed="true"]):hover { background: #344523; }
 .footnote { color: var(--muted); font-size: 13px; margin: 11px 0 0; }
 @media (max-width: 820px) {
   .editor { grid-template-columns: minmax(190px, .85fr) minmax(0, 1.4fr); grid-template-areas: "library viewer" "timeline timeline" "inspector inspector"; }
